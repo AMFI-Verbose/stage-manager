@@ -126,6 +126,24 @@ Space still means GO, so you can drive it by hand whenever you like.
 Crossing cues animate: the floor remembers where it stood at the previous cue and walks
 everyone from there, so a cue that moves three people looks like a move rather than a cut.
 
+## Buy list &amp; wardrobe
+
+Page 07 carries the production's own paperwork, typed in from the two sheets:
+
+- **Props to buy** — 27 lines in the order they appear on the buy list. Tap a line when the
+  thing is actually in the building; the header keeps the running total.
+- **Gap check** — reads the plan against the paperwork and says where they disagree: which
+  buy-list items share a word with a tracked prop, which tracked props nobody listed, which
+  wardrobe characters have no cast track, and which tracks the costume sheet has nothing for.
+- **Wardrobe** — 19 characters with performer, outfit, hair and jewellery, straight from the
+  costume sheet. Entries that also exist as a cast track are marked *in the plan*.
+
+Character spellings follow the costume sheet: the boy is **Kai**, not Kay. Older saves are
+renamed on load, so nothing you typed is lost.
+
+Everything here saves with the show and rides along in **Export**, so the buy list and the
+blocking live in one file.
+
 ## The demo show
 
 The Snow Queen — 5 acts, 11 scenes, 14 tracks (3 doubling roles), 13 props, 28 cues.
