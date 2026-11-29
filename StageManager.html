@@ -234,9 +234,10 @@ nav#nav{display:flex;flex-direction:column;gap:3px}
   display:grid;place-items:center;font:600 11px/1 var(--sans);color:var(--c,#444);box-shadow:0 2px 7px rgba(40,32,24,.15)}
 .floorwrap.small .ltok{width:30px;height:30px;font-size:8.5px;border-width:1.5px}
 .ltok.ok{box-shadow:0 0 0 3px #d7eee0}
-.ltok .llbl{position:absolute;top:100%;margin-top:3px;font:9px/1.2 var(--sans);color:#5b616b;background:rgba(255,255,255,.94);padding:0 3px;border-radius:3px;white-space:nowrap;max-width:86px;overflow:hidden;text-overflow:ellipsis}
-.ltok.edge-l .llbl{left:-20px;transform:none}
-.ltok.edge-r .llbl{left:auto;right:-20px;transform:none}
+.ltok .llbl{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);margin-bottom:5px;font:9px/1.2 var(--sans);color:#4d5461;background:rgba(255,255,255,.97);border:1px solid rgba(24,29,38,.10);box-shadow:0 1px 3px rgba(24,29,38,.07);padding:1px 5px;border-radius:4px;white-space:nowrap;max-width:92px;overflow:hidden;text-overflow:ellipsis}
+.ltok.edge-l .llbl{left:0;transform:none}
+.ltok.edge-r .llbl{left:auto;right:0;transform:none}
+.ltok.edge-l.edge-r .llbl{left:50%;right:auto;transform:translateX(-50%)}
 .floorwrap.small .ltok .llbl{display:none}
 .lprop{position:absolute;transform:translate(-50%,-50%);font:9px/1.3 var(--sans);color:#6b6151;background:#fff;border:1px solid #e0d8c8;border-left:2px solid #9a8a6e;
   border-radius:4px;padding:1px 4px;max-width:88px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
@@ -521,6 +522,38 @@ function seed(){
     {id:'q28',scene:'s11',type:'SFX',  desc:'Curtain call music, run to the top of the bows', trig:'Manual / ad-lib', dur:'loop', note:''}
   ];
 
+  /* the blocking that happens ON each cue — the run board replays these in order */
+  const beats = {
+    q2:'Gerda and Kay to downstage centre',
+    q3:'Kay crosses to downstage right; the Troll exits upstage right',
+    q4:'Grandmother to centre; Gerda and Kay to downstage left',
+    q5:'the Snow Queen enters from stage right; the Snow Queen to upstage centre',
+    q6:'Grandmother to stage left; Gerda to downstage right',
+    q7:'the Snow Queen crosses to stage left',
+    q8:'the Snow Queen to downstage centre; Kay to centre',
+    q9:'Kay exits; the Snow Queen exits',
+    q10:'Gerda to downstage centre; the Flower Chorus to downstage right',
+    q11:'Gerda crosses to downstage left',
+    q12:'the Old Woman to stage right; Gerda to centre',
+    q13:'the Flower Chorus to upstage left',
+    q14:'Gerda to downstage centre; the Old Woman to stage left',
+    q15:'the Prince to stage left; the Princess to stage right',
+    q16:'the Raven crosses to stage left',
+    q17:'the Robber Girl to centre; the Reindeer to upstage right',
+    q18:'the Raven exits stage left',
+    q19:'the Robber Girl crosses to downstage centre; Gerda to stage left',
+    q20:'the Lapp Woman to upstage centre',
+    q21:'the Lapp Woman crosses to centre',
+    q22:'the Finn Woman to upstage centre',
+    q23:'the Reindeer to stage right',
+    q24:'the Snow Queen to upstage centre',
+    q25:'Kay to centre; Gerda to downstage left',
+    q26:'Gerda crosses to centre; the Snow Queen exits upstage centre',
+    q27:'Grandmother to centre; Gerda and Kay to downstage centre',
+    q28:'everybody to marks'
+  };
+  cues.forEach(c=>{ if(beats[c.id]) c.mv = beats[c.id]; });
+
   const apps = APP_SEED.map(s => {
     const [scene, cast, zone] = s.split('|');
     return {scene, cast, on:true, zone};
@@ -598,6 +631,66 @@ function tfBack(x, y){
 }
 const MOVE_SPEED = [2.6, 1.5, 0.85];
 
+/* ---------- cue-driven blocking: the book moves the cast ---------- */
+function cueSeconds(c){
+  const m = /(\d+(?:\.\d+)?)/.exec(c.dur || '');
+  if(m) return Math.min(18, Math.max(3.5, Number(m[1])));
+  return c.dur === 'loop' ? 9 : 7;
+}
+
+function ptsList(pts){
+  return Object.keys(pts || {}).map(id=>{
+    const c = castOf(id);
+    return c ? {cast:c, x:pts[id].x, y:pts[id].y} : null;
+  }).filter(Boolean);
+}
+
+/* apply one line of movement text to a plain position map — no persistence, no DOM */
+function applyMovesTo(pts, raw, sceneId){
+  const steps = compileDirections(raw, Object.keys(pts));
+  steps.forEach(st=>{
+    if(!st.ok) return;
+    if(st.mode === 'exit'){ st.ids.forEach(id=>{ delete pts[id]; }); return; }
+    if(st.mode === 'layout'){
+      Object.keys(pts).forEach(k=>{ delete pts[k]; });
+      onStage(sceneId).forEach(p=>{ pts[p.cast.id] = {x:p.x, y:p.y}; });
+      return;
+    }
+    const ids = st.ids.slice().sort((a,b)=>(pts[a] ? pts[a].x : 50) - (pts[b] ? pts[b].x : 50));
+    const n = ids.length;
+    ids.forEach((id, k)=>{
+      const cur = pts[id] || {x:50, y:46};
+      const y = st.row != null ? st.row : (st.mode === 'enter' ? 46 : cur.y);
+      const sp = discSpan(y);
+      let x, yy = y;
+      if(st.col){
+        x = 50 + st.col * 0.84 * sp;
+        if(n > 1) yy = y + (k - (n - 1) / 2) * 3.2;
+      } else if(n > 1){
+        x = 50 + ((k - (n - 1) / 2) / Math.max(1, (n - 1) / 2)) * 0.6 * sp;
+      } else {
+        x = st.row != null ? 50 : cur.x;
+      }
+      const c = clampDisc(x, yy);
+      pts[id] = {x:c.x, y:c.y};
+    });
+  });
+}
+
+/* where everyone stands at this point in the book: every cue from the top of
+   the scene up to the one you are on, replayed in order — deterministic, so
+   stepping back replays exactly the same floor */
+function cuePtsFor(sceneId, upto){
+  const list = cueList();
+  const pts = {};
+  onStage(sceneId).forEach(p=>{ pts[p.cast.id] = {x:p.x, y:p.y}; });
+  for(let i = 0; i <= upto && i < list.length; i++){
+    const c = list[i];
+    if(c.scene === sceneId && c.mv) applyMovesTo(pts, c.mv, sceneId);
+  }
+  return pts;
+}
+
 function stagePts(sceneId){
   const m = {};
   onStage(sceneId).forEach(p=>{ m[p.cast.id] = {x:p.x, y:p.y}; });
@@ -606,6 +699,8 @@ function stagePts(sceneId){
 
 /* remember where everyone stood, so the next render can walk them across */
 let pendingFrom = null;
+let lastRun = null;    /* {key, pts} — the floor as it stood at the last rendered cue */
+let playTimer = null;
 function queueMove(fromId, toId){
   if(!UI.auto || !fromId || !toId || fromId === toId) return;
   pendingFrom = stagePts(fromId);
@@ -799,10 +894,11 @@ const NAV = [
   ['cuebook','Cue Sheet'],
   ['run','Run Show']
 ];
-let UI = {view:'overview', scene:'s1', propQ:'', propStatus:'all', cueType:'all', runIdx:0, started:null, executed:[], face:'d', mirror:false, auto:true, speed:1};
+let UI = {view:'overview', scene:'s1', propQ:'', propStatus:'all', cueType:'all', runIdx:0, started:null, executed:[], face:'d', mirror:false, auto:true, speed:1, playing:false};
 try{ const u = JSON.parse(localStorage.getItem(LS_UI)||'null'); if(u && u.view) UI = Object.assign(UI, u, {started:null}); }catch(e){}
 
 function go(view, scene){
+  if(view !== 'run' && UI.playing) stopPlay(true);
   if(view === 'stage' && scene && scene !== UI.scene) queueMove(UI.scene, scene);
   UI.view = view;
   try{ selected = (view === 'stage' && !scene) ? selected : null; }catch(err){}
@@ -819,6 +915,7 @@ function renderNav(){
 }
 
 function render(){
+  if(UI.view !== 'run' && UI.playing){ UI.playing = false; if(playTimer){ clearTimeout(playTimer); playTimer = null; } }
   const show = S.show;
   document.getElementById('show-title').textContent = show.title || 'Untitled production';
   document.getElementById('rail-show').innerHTML = esc(show.title||'—') + '<br><span class="dim2">' + esc(show.dates||'Date TBC') + '</span>';
@@ -1093,7 +1190,7 @@ function viewStage(){
           <div class="sec">Cues · ${sceneCues.length}</div>
           ${sceneCues.length ? sceneCues.map(c=>`<div class="cue-mini">
             <span class="no">${cueLabel(c)}</span>
-            <span class="tx">${esc(c.desc)}<br><span class="dim2" style="font-size:10.5px">${esc(c.trig)} · ${esc(c.dur||'—')}</span></span>
+            <span class="tx">${esc(c.desc)}<br><span class="dim2" style="font-size:10.5px">${esc(c.trig)} · ${esc(c.dur||'—')}</span>${c.mv?`<br><span class="dim2" style="font-size:10.5px">↳ ${esc(c.mv)}</span>`:''}</span>
           </div>`).join('') : '<div class="empty" style="padding:16px 0">No cues logged for this scene.</div>'}
         </div>
       </div>
@@ -1317,6 +1414,7 @@ function jumpRunScene(dir){
   let si = sceneIdx(cur.scene) + dir;
   while(si >= 0 && si < scenes.length && !list.some(c=>c.scene===scenes[si].id)) si += dir;
   if(si < 0 || si >= scenes.length){ toast(dir > 0 ? 'Last scene with cues.' : 'First scene with cues.'); return; }
+  if(UI.playing) stopPlay(true);
   const fi = list.findIndex(c=>c.scene===scenes[si].id);
   const fromScene = cur.scene;
   UI.runIdx = Math.max(0, fi);
@@ -1325,8 +1423,40 @@ function jumpRunScene(dir){
   render();
 }
 
-function liveFloor(sceneId, small){
-  const placed = onStage(sceneId);
+/* ---------- playback: let the book run itself ---------- */
+function playTick(){
+  playTimer = null;
+  if(!UI.playing || UI.view !== 'run') return;
+  const list = cueList();
+  if(!list.length || (UI.runIdx || 0) >= list.length) return;
+  const c = list[UI.runIdx];
+  playTimer = setTimeout(()=>{
+    playTimer = null;
+    if(!UI.playing || UI.view !== 'run') return;
+    goNext();
+    playTick();
+  }, (cueSeconds(c) + 0.4) * 1000);
+}
+
+function startPlay(){
+  if(UI.playing) return;
+  UI.playing = true;
+  render();
+  playTick();
+}
+
+function stopPlay(silent){
+  UI.playing = false;
+  if(playTimer){ clearTimeout(playTimer); playTimer = null; }
+  if(!silent) render();
+}
+
+function togglePlay(){
+  if(UI.playing) stopPlay(); else startPlay();
+}
+
+function liveFloor(sceneId, small, pts){
+  const placed = pts ? ptsList(pts) : onStage(sceneId);
   const marks  = pmarksIn(sceneId);
   const toks = placed.map(p=>{
     const a = appOf(sceneId, p.cast.id);
@@ -1343,6 +1473,14 @@ function liveFloor(sceneId, small){
     return `<span class="lprop" style="left:${v.x}%;top:${v.y}%;transform:${anchor}">${esc(nm)}</span>`;
   }).join('');
   return `<div class="floorwrap${small?' small':''}${UI.face==='u'?' up':''}"${small?'':' id="live-main"'}>${toks}${prs}</div>`;
+}
+
+function deltaFromPts(pts, toId){
+  const toIds = new Set(onStage(toId).map(p=>p.cast.id));
+  return {
+    enters: [...toIds].filter(id=>!pts[id]).map(id=>castOf(id).role),
+    exits:  Object.keys(pts).filter(id=>!toIds.has(id)).map(id=>castOf(id).role)
+  };
 }
 
 function blockingDelta(fromId, toId){
@@ -1367,6 +1505,7 @@ function viewRun(){
   if(!UI.started) UI.started = Date.now();
 
   if(idx >= list.length){
+    if(UI.playing){ UI.playing = false; if(playTimer){ clearTimeout(playTimer); playTimer = null; } }
     return `<div class="wrap" style="max-width:760px">
       <div class="gostage" style="text-align:center;padding:60px 30px">
         <div class="now">CURTAIN DOWN</div>
@@ -1384,12 +1523,20 @@ function viewRun(){
   const next = list[idx+1];
   const sc   = sceneOf(cue.scene);
   const act  = S.acts.find(a=>a.id===sc.act);
-  const placed = onStage(cue.scene);
-  const wings  = offStage(cue.scene);
+  const pts    = cuePtsFor(cue.scene, idx);
+  const placed = ptsList(pts);
+  const wings  = S.cast.filter(c=>!pts[c.id]);
   const checked = placed.filter(p=>{ const a = appOf(cue.scene, p.cast.id); return a && a.set; }).length;
   const nScene = sceneList()[sceneIdx(cue.scene) + 1];
-  const delta = nScene ? blockingDelta(cue.scene, nScene.id) : null;
+  const delta = nScene ? deltaFromPts(pts, nScene.id) : null;
   const done = UI.executed.slice().reverse().slice(0,5);
+  const movesHere = cue.mv ? compileDirections(cue.mv, Object.keys(pts)) : [];
+  const movesOk  = movesHere.filter(x=>x.ok).length;
+
+  /* animate the floor from wherever it was standing at the previous cue */
+  const runKey = cue.scene + '@' + idx;
+  if(lastRun && lastRun.key !== runKey) pendingFrom = lastRun.pts;
+  lastRun = {key:runKey, pts};
 
   return `<div class="wrap live">
     <div class="livehead">
@@ -1415,7 +1562,7 @@ function viewRun(){
           <span>Now on stage · ${checked}/${placed.length} checked</span>
           <button class="sp-btn" data-clearset="${cue.scene}" style="flex:0 0 auto">Clear checks</button>
         </div>
-        ${liveFloor(cue.scene)}
+        ${liveFloor(cue.scene, false, pts)}
         <div class="setrow">
           ${placed.map(p=>{
             const a = appOf(cue.scene, p.cast.id);
@@ -1447,6 +1594,11 @@ function viewRun(){
           <div style="font-size:15px;line-height:1.45;margin:8px 0 6px">${esc(cue.desc)}</div>
           <div class="dim2" style="font-size:11px">${esc(cue.trig)} · ${esc(cue.dur||'—')}</div>
           ${cue.note?`<div class="dim" style="font-size:11.5px;margin-top:8px;line-height:1.5">${esc(cue.note)}</div>`:''}
+          <div style="margin-top:13px;border-top:1px solid var(--line);padding-top:10px">
+            <div style="font:9px/1 var(--mono);letter-spacing:.16em;color:var(--dim2);margin-bottom:6px">BLOCKING ON THIS CUE</div>
+            <input class="inp" style="font-size:11.5px" data-k="cue" data-i="${cue.id}" data-f="mv" value="${esc(cue.mv||'')}" placeholder="Gerda crosses to downstage left">
+            <div class="dim2" style="font-size:10.5px;margin-top:6px">${cue.mv ? (movesOk ? 'Moves the floor on the GO.' : 'No name in that line matches this scene.') : 'Empty — nobody moves when this cue goes.'}</div>
+          </div>
         </div>
 
         ${nScene?`<div class="card">
@@ -1469,6 +1621,7 @@ function viewRun(){
     <div class="livefoot">
       <button class="gobtn" data-act="go">GO${next?' <span style="font-size:11px;font-weight:500;letter-spacing:.04em;opacity:.72">→ '+cueLabel(next)+'</span>':''}</button>
       <div class="livbar">
+        <button class="btn${UI.playing ? ' primary' : ''}" data-act="play">${UI.playing ? '❚❚ Pause the book' : '▶ Play the book'}</button>
         <button class="btn" data-act="runprev">◀ Previous scene</button>
         <button class="btn" data-act="back">↩ Back one cue</button>
         <button class="btn" data-act="runnext">Next scene ▶</button>
@@ -1579,6 +1732,9 @@ function startRun(fromIdx){
   UI.runIdx = fromIdx || 0;
   UI.executed = [];
   UI.started = Date.now();
+  lastRun = null;
+  UI.playing = false;
+  if(playTimer){ clearTimeout(playTimer); playTimer = null; }
   go('run');
 }
 
@@ -1595,6 +1751,7 @@ function goNext(){
 function goBack(){
   const list = cueList();
   if(!UI.runIdx) return;
+  if(UI.playing) stopPlay(true);
   const fromScene = list[UI.runIdx].scene;
   UI.runIdx--;
   UI.executed = UI.executed.slice(0, UI.runIdx);
@@ -1652,6 +1809,7 @@ document.addEventListener('click', e=>{
     else if(act==='lineup') lineUp();
     else if(act==='runmove') runDirections();
     else if(act==='undorun') undoRun();
+    else if(act==='play') togglePlay();
     else if(act==='runprev') jumpRunScene(-1);
     else if(act==='runnext') jumpRunScene(1);
     else if(act==='go') goNext();
@@ -1677,8 +1835,16 @@ document.addEventListener('click', e=>{
   }
   if(el.dataset.setactor){
     const sceneId = el.dataset.setscene || UI.scene;
-    const a = appOf(sceneId, el.dataset.setactor);
-    if(a){ a.set = !a.set; save(); render(); }
+    const id = el.dataset.setactor;
+    let a = appOf(sceneId, id);
+    if(!a){
+      const p = cuePtsFor(sceneId, Math.max(0, UI.runIdx || 0))[id];
+      a = {scene:sceneId, cast:id, on:true, x:(p ? p.x : 50), y:(p ? p.y : 46), set:true};
+      S.apps.push(a);
+    } else {
+      a.set = !a.set;
+    }
+    save(); render();
     return;
   }
   if(el.dataset.clearset){
@@ -1763,6 +1929,13 @@ document.addEventListener('change', e=>{
   if(el.dataset.speed){
     UI.speed = Number(el.value) || 0;
     persistUI(); render();
+    return;
+  }
+
+  if(el.dataset.k==='cue' && el.dataset.f==='mv'){
+    const sceneId = (cueList()[UI.runIdx||0] || {}).scene;
+    if(sceneId) lastRun = null;   /* replay from the top of the scene */
+    render();
     return;
   }
 
@@ -2010,11 +2183,38 @@ function dirCastIndex(){
 function dirMatch(text){
   const found = [];
   let rest = ' ' + text.toLowerCase().replace(/[’']s\b/g, '') + ' ';
+
+  /* exact names and role parts first */
   dirCastIndex().forEach(([key,c])=>{
     if(found.indexOf(c.id) >= 0) return;
     const esc = key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     const re = new RegExp('(^|[^a-z])' + esc + '([^a-z]|$)');
     if(re.test(rest)){ found.push(c.id); rest = rest.replace(re, '$1 '); }
+  });
+
+  /* then partial roles — “the robber girl” finds Little Robber Girl,
+     “the old woman” finds Old Woman of the Garden */
+  S.cast.forEach(c=>{
+    if(found.indexOf(c.id) >= 0) return;
+    const words = c.role.toLowerCase().split(/[\/,&]+/)
+      .flatMap(w=>w.trim().split(/\s+/))
+      .filter(w=>w && !['the','of','a','an'].includes(w));
+    let best = null;
+    words.forEach((_, i)=>{
+      for(let j = words.length; j > i; j--){
+        const seq = words.slice(i, j);
+        if(seq.length < 2) continue;
+        const esc = seq.join(' ').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        if(new RegExp('(^|[^a-z])' + esc + '([^a-z]|$)').test(rest)){
+          if(!best || seq.length > best.length) best = seq;
+          break;
+        }
+      }
+    });
+    if(best){
+      found.push(c.id);
+      rest = rest.replace(best.join(' '), ' ');
+    }
   });
   return found;
 }
@@ -2031,14 +2231,14 @@ function dirIntent(text){
   return {exit, enter, row, col, any: row != null || col !== 0};
 }
 
-function compileDirections(raw){
+function compileDirections(raw, stageIds){
   const lines = raw.split(/[\n\r;]+/).map(x=>x.trim().replace(/^[-•*\u2022]\s*/,'').replace(/^\d+[\.\)]\s*/,'')).filter(Boolean);
   return lines.map(line=>{
     const lower = line.toLowerCase();
     const whole = /\b(everyone|everybody|all|company|whole cast|the cast)\b/.test(lower);
     if(whole){
       const it = dirIntent(line);
-      const ids = onStage(UI.scene).map(p=>p.cast.id);
+      const ids = stageIds ? stageIds.slice() : onStage(UI.scene).map(p=>p.cast.id);
       if(it.exit) return {line, ids, mode:'exit', ok:true};
       if(/\b(marks|mark|places|reset|arrange|tidy|line up)\b/.test(lower)) return {line, ids, mode:'layout', ok:true};
       return {line, ids, mode:'move', row: it.row != null ? it.row : 46, col: it.col, ok:true};

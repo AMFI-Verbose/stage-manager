@@ -89,9 +89,42 @@ Everybody to marks
 
 Names resolve against roles and actors, doubling included — both `Reindeer` and `Snowflake`
 reach the same track, and articles are ignored, so `Snow Queen` and `The Snow Queen` both work.
-Places are `upstage / centre / downstage` × `left / right`, plus `enter`, `exit` and
-`to marks`. Lines the app cannot read stay in the log with a hint instead of guessing.
-**Undo run** reverts the whole batch at once.
+Partial roles work too: `the robber girl` finds *Little Robber Girl*, `the old woman` finds
+*Old Woman of the Garden*. Places are `upstage / centre / downstage` × `left / right`, plus
+`enter`, `exit` and `to marks`. Lines the app cannot read stay in the log with a hint instead
+of guessing. **Undo run** reverts the whole batch at once.
+
+## Blocking written into the book
+
+A scene is not one frozen picture. Every cue can carry its own blocking line, in the same
+language as above, and the floor moves as the cues go:
+
+```
+q3   Kay crosses to downstage right; the Troll exits upstage right
+q5   the Snow Queen enters from stage right; the Snow Queen to upstage centre
+q9   Kay exits; the Snow Queen exits
+```
+
+You write these in the run: the **Now cueing** card has a *Blocking on this cue* field, and
+anything you type takes effect the next time the floor redraws. The stage page lists each
+cue's beat under the cue text, so the plan reads as a sequence rather than a snapshot.
+
+Two rules make it trustworthy backstage:
+
+- **Replay, not drift.** The floor for cue *n* is rebuilt from the scene's author marks plus
+  every blocking line up to that cue. Go forward, go back, jump a scene — the same cue always
+  gives the same floor. Nothing accumulates, nothing needs saving.
+- **People can come and go mid-scene.** `enters` puts a body on the floor who was never in the
+  scene's cast list, `exits` takes one away, and `everybody to marks` resets the scene. The
+  wings list and the on-stage count follow along.
+
+**▶ Play the book** runs the whole show itself, using each cue's own duration as the beat
+(`loop` counts as 9 s, `—` as 7 s). Leave it on rehearsal speed and watch blocking resolve
+without touching anything; it pauses on end of show, on leaving the run, and on jumping scenes.
+Space still means GO, so you can drive it by hand whenever you like.
+
+Crossing cues animate: the floor remembers where it stood at the previous cue and walks
+everyone from there, so a cue that moves three people looks like a move rather than a cut.
 
 ## The demo show
 
