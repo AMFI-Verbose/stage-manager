@@ -138,7 +138,12 @@ Page 07 carries the production's own paperwork, typed in from the two sheets:
 - **Wardrobe** — 19 characters with performer, outfit, hair and jewellery, straight from the
   costume sheet. Entries that also exist as a cast track are marked *in the plan*.
 
-Character spellings follow the costume sheet: the boy is **Kai**, not Kay. Older saves are
+- **Company** — the script's own cast page: 23 parts with the gender the script gives
+  them (8 female, 7 male, 7 marked * for either), the performer where the paperwork names
+  one, and a note of which parts already sit on a cast track. Parts with no name yet read
+  *no name yet* rather than guessing.
+
+Character spellings follow the costume sheet and the script: the boy is **Kai**, not Kay. Older saves are
 renamed on load, so nothing you typed is lost.
 
 Everything here saves with the show and rides along in **Export**, so the buy list and the
