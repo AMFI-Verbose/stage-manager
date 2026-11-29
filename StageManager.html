@@ -267,6 +267,9 @@ nav#nav{display:flex;flex-direction:column;gap:3px}
 .crow .ppl{font-size:11.5px;color:var(--dim2)}
 .crow .ppl.todo{font-style:italic}
 .crow .planpin{font:8.5px/1 var(--mono);letter-spacing:.1em;color:var(--green);text-transform:uppercase}
+.crow .won{display:inline-block;font:8px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#3f7a58;border:1px solid #bfdccb;background:#eff8f2;border-radius:20px;padding:3px 6px;margin-left:7px}
+.crow .conote{grid-column:1/-1;font-size:10.5px;line-height:1.5;color:var(--dim2);font-style:italic;margin-top:-1px}
+.crow .conote b{font:8.5px/1 var(--mono);letter-spacing:.1em;font-style:normal;text-transform:uppercase;color:var(--dim2);margin-right:5px}
 @media (max-width:860px){.wrow{grid-template-columns:1fr;gap:4px}.crow{grid-template-columns:1fr 60px;row-gap:2px}.crow .ppl{grid-column:1/-1}}
 .floorwrap.small .ltok .llbl{display:none}
 .lprop{position:absolute;transform:translate(-50%,-50%);font:9px/1.3 var(--sans);color:#6b6151;background:#fff;border:1px solid #e0d8c8;border-left:2px solid #9a8a6e;
@@ -643,12 +646,13 @@ function seed(){
     ['Weeping Willow','e','Maria',1],
     ['Cawtrina','f','Thea Tong',0],
     ['Prince Erik','m','Daniel Zhang',0],
-    ['Blue Northern','e','Ellen Qian',1],
+    ['Blue Northern','e','Ellen Qian',1,'on','Staged as a character here, not a voice-over — the printed script has her V.O.'],
     ['Frostbite','e','Emma He',1],
     ['Gladys','f','Amy Gao',0],
     ['Randolph','m','Richard',0],
     ['Aurora Borealis','f','Maggie Wang',0]
-  ].map(([character, g, performer, star], i)=>({id:'y'+(i+1), no:i+1, character, g, performer, star:!!star}));
+  ].map(([character, g, performer, star, staged, note], i)=>
+    ({id:'y'+(i+1), no:i+1, character, g, performer, star:!!star, staged:staged||'', note:note||''}));
 
 
 
@@ -1530,7 +1534,8 @@ function viewLogistics(){
     return `<div class="crow">
       <span class="who">${esc(y.character)}${y.star?'<s>✻</s>':''}</span>
       <span class="gchip ${esc(String(y.g||'?'))}">${GENDER_LABEL[y.g]||'—'}</span>
-      <span class="ppl${y.performer?'':' todo'}">${y.performer?esc(y.performer):'no name yet'}${onPlan?' <span class="planpin">· in plan</span>':''}</span>
+      <span class="ppl${y.performer?'':' todo'}">${y.performer?esc(y.performer):'no name yet'}${onPlan?' <span class="planpin">· in plan</span>':''}${y.staged==='on'?'<span class="won">on stage</span>':''}</span>
+      ${y.note?`<div class="conote"><b>note</b>${esc(y.note)}</div>`:''}
     </div>`;
   }).join('');
 

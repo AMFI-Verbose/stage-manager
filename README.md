@@ -141,7 +141,10 @@ Page 07 carries the production's own paperwork, typed in from the two sheets:
 - **Company** — the script's own cast page: 23 parts with the gender the script gives
   them (8 female, 7 male, 7 marked * for either), the performer where the paperwork names
   one, and a note of which parts already sit on a cast track. Parts with no name yet read
-  *no name yet* rather than guessing.
+  *no name yet* rather than guessing. Where this production departs from the printed
+  script — Blue Northern is played by Ellen on stage, not as the script's V.O. — the part
+  carries an **on stage** tag and a note, so the difference is recorded rather than silently
+  "corrected".
 
 Character spellings follow the costume sheet and the script: the boy is **Kai**, not Kay. Older saves are
 renamed on load, so nothing you typed is lost.
