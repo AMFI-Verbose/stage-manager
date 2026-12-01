@@ -78,6 +78,8 @@ nav#nav{display:flex;flex-direction:column;gap:3px}
 .b-sfx{color:var(--blue);border-color:#c3d9f0;background:var(--blue-soft)}
 .b-lfx{color:var(--amber);border-color:#ecd9ab;background:var(--amber-soft)}
 .b-prop{color:var(--green);border-color:#c3e0cf;background:var(--green-soft)}
+.b-scr{color:var(--purple);border-color:#d6cbee;background:#f0ebfa}
+.scr-tag{display:inline-block;padding:1px 7px;border-radius:6px;font:9px/1.5 var(--mono);letter-spacing:.06em;color:var(--purple);background:#f0ebfa;margin-right:6px}
 .b-dim{color:var(--dim);border-color:var(--line2);background:transparent}
 .st{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;color:var(--dim)}
 .st i{width:8px;height:8px;border-radius:50%;display:inline-block}
@@ -255,9 +257,43 @@ nav#nav{display:flex;flex-direction:column;gap:3px}
   display:grid;place-items:center;font:600 11px/1 var(--sans);color:var(--c,#444);box-shadow:0 2px 7px rgba(40,32,24,.15)}
 .floorwrap.small .ltok{width:30px;height:30px;font-size:8.5px;border-width:1.5px}
 .ltok.ok{box-shadow:0 0 0 3px #d7eee0}
-.ltok .llbl{position:absolute;top:100%;margin-top:3px;font:9px/1.2 var(--sans);color:#5b616b;background:rgba(255,255,255,.94);padding:0 3px;border-radius:3px;white-space:nowrap;max-width:86px;overflow:hidden;text-overflow:ellipsis}
-.ltok.edge-l .llbl{left:-20px;transform:none}
-.ltok.edge-r .llbl{left:auto;right:-20px;transform:none}
+.ltok .llbl{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);margin-bottom:5px;font:9px/1.2 var(--sans);color:#4d5461;background:rgba(255,255,255,.97);border:1px solid rgba(24,29,38,.10);box-shadow:0 1px 3px rgba(24,29,38,.07);padding:1px 5px;border-radius:4px;white-space:nowrap;max-width:92px;overflow:hidden;text-overflow:ellipsis}
+.ltok.edge-l .llbl{left:0;transform:none}
+.ltok.edge-r .llbl{left:auto;right:0;transform:none}
+.ltok.edge-l.edge-r .llbl{left:50%;right:auto;transform:translateX(-50%)}
+.buyrow{display:flex;align-items:center;gap:11px;padding:5px 2px;line-height:1.35;border-bottom:1px solid var(--line);cursor:pointer;font-size:12.5px;color:var(--ink)}
+.buyrow:last-child{border-bottom:0}
+.buyrow .boxn{width:15px;height:15px;flex:0 0 15px;border:1px solid #c4cbd4;border-radius:3px;display:grid;place-items:center;font:10px/1 var(--sans);color:#fff}
+.buyrow .no{font:9px/1 var(--mono);color:var(--dim2);width:16px;flex:0 0 16px;text-align:right}
+.buyrow .nm{font-weight:500}
+.buyrow .tag{margin-left:auto;font:9px/1 var(--mono);letter-spacing:.1em;color:var(--dim2);text-transform:uppercase}
+.buyrow.on .boxn{background:var(--green);border-color:var(--green)}
+.buyrow.on .nm{color:var(--dim2);text-decoration:line-through}
+.buyrow.on .tag{color:var(--green)}
+.wrow{display:grid;grid-template-columns:190px 1fr;gap:16px;padding:10px 0;border-bottom:1px solid var(--line)}
+.wrow:last-child{border-bottom:0}
+.wrow .who{font-size:12.5px;font-weight:600;color:var(--ink)}
+.wrow .perf{font-size:11px;color:var(--dim2);margin-top:2px}
+.wrow .grp{display:inline-block;font:8.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim2);margin-top:4px}
+.wrow .look{font-size:12px;color:var(--ink2,#4d5461);line-height:1.6}
+.wrow .look b{font:8.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim2);margin-right:5px}
+.gaprow{font-size:12px;line-height:1.62;padding:5px 0;color:var(--ink2,#4d5461)}
+.dash{font:11px/1 var(--mono);color:var(--dim2)}
+.crow{display:grid;grid-template-columns:1fr 66px 1fr;gap:12px;align-items:baseline;padding:6px 0;border-bottom:1px solid var(--line);font-size:12.5px}
+.crow:last-child{border-bottom:0}
+.crow .who{font-weight:500;color:var(--ink)}
+.crow .who s{color:var(--dim2);text-decoration:none;font:9px/1 var(--mono);margin-left:5px;vertical-align:super}
+.crow .gchip{font:8.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim2);border:1px solid var(--line);border-radius:20px;padding:3px 6px;text-align:center;justify-self:start}
+.crow .gchip.f{color:#8a5a7a;border-color:#e3cdd8}
+.crow .gchip.m{color:#4a6480;border-color:#cfdae4}
+.crow .gchip.e{color:#8a6a2a;border-color:#e6d9bd}
+.crow .ppl{font-size:11.5px;color:var(--dim2)}
+.crow .ppl.todo{font-style:italic}
+.crow .planpin{font:8.5px/1 var(--mono);letter-spacing:.1em;color:var(--green);text-transform:uppercase}
+.crow .won{display:inline-block;font:8px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#3f7a58;border:1px solid #bfdccb;background:#eff8f2;border-radius:20px;padding:3px 6px;margin-left:7px}
+.crow .conote{grid-column:1/-1;font-size:10.5px;line-height:1.5;color:var(--dim2);font-style:italic;margin-top:-1px}
+.crow .conote b{font:8.5px/1 var(--mono);letter-spacing:.1em;font-style:normal;text-transform:uppercase;color:var(--dim2);margin-right:5px}
+@media (max-width:860px){.wrow{grid-template-columns:1fr;gap:4px}.crow{grid-template-columns:1fr 60px;row-gap:2px}.crow .ppl{grid-column:1/-1}}
 .floorwrap.small .ltok .llbl{display:none}
 .lprop{position:absolute;transform:translate(-50%,-50%);font:9px/1.3 var(--sans);color:#6b6151;background:#fff;border:1px solid #e0d8c8;border-left:2px solid #9a8a6e;
   border-radius:4px;padding:1px 4px;max-width:88px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
@@ -353,6 +389,7 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 @media (max-width:1040px){.cols,.runwrap{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:860px){.rail{width:68px;flex:0 0 68px;padding:16px 8px}.brand h1,.brand p,.navbtn .lab,.rail-foot{display:none}.navbtn{justify-content:center}.tb-title{max-width:40vw}.view{padding:24px 20px 60px}}
 .cue-print-scene{display:none}
+.cue-desc{font-size:13px;line-height:1.4}
 .screen-only{display:inline}
 @media print{
   html,body{height:auto;background:#fff;color:#111;overflow:visible}
@@ -371,11 +408,12 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
   .cuebook-tbl th:nth-child(4){width:112px;white-space:normal;line-height:1.25}
   .cuebook-tbl th:nth-child(5){width:58px}
   .cuebook-tbl th:nth-child(6){width:42px}
-  .cuebook-tbl td{padding:6px 7px;font-size:11px}
+  .cuebook-tbl td{padding:3px 6px;font-size:10px;line-height:1.25}
+  .cuebook-tbl .cue-desc{font-size:10px;line-height:1.3}
   .cuebook-tbl td:nth-child(3){min-width:0!important}
   .cuebook-tbl tr{break-inside:avoid;page-break-inside:avoid}
   .cuebook-tbl tr.cue-scene{display:none}
-  .cuebook-tbl .cue-print-scene{display:block;font:9.5px/1.5 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--dim2);margin-bottom:5px}
+  .cuebook-tbl .cue-print-scene{display:block;font:9px/1.25 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--dim2);margin-bottom:2px}
   .cuebook-tbl thead{display:table-header-group}
   .screen-only{display:none!important}
 }
@@ -433,144 +471,257 @@ const ZONE_XY = {
 const TRIGGERS = ['Standby / GO','Auto-follow','Cue on line','Manual / ad-lib'];
 const TYPES = {SFX:{label:'Sound',cls:'b-sfx',pfx:'SQ',dot:'var(--blue)'},
                LFX:{label:'Light',cls:'b-lfx',pfx:'LX',dot:'var(--amber)'},
-               PROP:{label:'Prop',cls:'b-prop',pfx:'PQ',dot:'var(--green)'}};
+               PROP:{label:'Prop',cls:'b-prop',pfx:'PQ',dot:'var(--green)'},
+               SCR:{label:'Screen',cls:'b-scr',pfx:'SC',dot:'var(--purple)'}};
+const SCR_GROUPS = ['Main','Side','Portable'];
 
 function seed(){
   const cast = [
-    {id:'c1', name:'Ava Lin',       role:'Gerda',                     color:'#7fd8c0', notes:'Lead — on stage in every scene'},
-    {id:'c2', name:'Noah Bennett',  role:'Kay',                       color:'#63b2ff', notes:'Splinter business in Act I; lift with rigging crew'},
-    {id:'c3', name:'Mira Sokolova', role:'The Snow Queen',            color:'#9aa7ff', notes:'Flown entrance in V.1 — cue with deck'},
-    {id:'c4', name:'Owen Blake',    role:'Grandmother / Storyteller',  color:'#a3b8cc', notes:'Frames the evening from the roof garden'},
-    {id:'c5', name:'Theo Park',     role:'The Troll',                 color:'#ff8f6b', notes:'Mirror rig — safetied by deck crew'},
-    {id:'c6', name:'Rosa Vega',     role:'Old Woman of the Garden',   color:'#f2b45c', notes:'Comedy; keeps the comb on a lanyard'},
-    {id:'c7', name:'Diego Rey',     role:'The Prince',                color:'#ffc94d', notes:''},
-    {id:'c8', name:'Grace Lin',     role:'The Princess',              color:'#f78fa7', notes:''},
-    {id:'c9', name:'Sam Okafor',    role:'The Raven',                 color:'#6fe0a8', notes:'Bird puppetry on the balcony rail'},
-    {id:'c10',name:'Priya Nair',    role:'Little Robber Girl',        color:'#d9a3ff', notes:'Fight captain — knife choreo'},
-    {id:'c11',name:'Zara Moss',     role:'Lapp Woman',                color:'#c9d76e', notes:''},
-    {id:'c12',name:'Ben Ito',       role:'Finn Woman',                color:'#7fc9c4', notes:'Puppet hands for the ice bowl'},
-    {id:'c13',name:'Eli Warner',    role:'Reindeer / Snowflake',      color:'#ffa06b', notes:'Reindeer head rig; doubles snowflake in V.1'},
-    {id:'c14',name:'Nina Cole',     role:'Flower Chorus / Roses',     color:'#b58bff', notes:'Doubles the river voices and the snowflakes'}
+    {id:'c1',  name:'Sarah Shan',  role:'Gerda',                  color:'#7fd8c0', notes:'Lead — crosses every scene'},
+    {id:'c2',  name:'George Wei',  role:'Kai',                    color:'#63b2ff', notes:'Mirror splinter business; frozen in the palace'},
+    {id:'c3',  name:'Regina',      role:'The Snow Queen / Vain Queen', color:'#9aa7ff', notes:'Transformation arc; medallion of mirror shards'},
+    {id:'c4',  name:'Sophia Chen', role:'Grandmother',             color:'#a3b8cc', notes:'Frames the evening from the cottage'},
+    {id:'c5',  name:'Uncast',       role:'Goblin',                 color:'#ff8f6b', notes:'Brews the distortion mirror; falls into the cauldron'},
+    {id:'c6',  name:'Daniel Zhang', role:'Prince Erik',            color:'#ffc94d', notes:'Lapland prince; swaps disguises with Gerda'},
+    {id:'c7',  name:'Matthew Zhuang', role:'Horace / Servant #3', color:'#7fc9c4', notes:'Court servant first, then daily outfit'},
+    {id:'c8',  name:'Emma',        role:'Servant #1',             color:'#6fe0a8', notes:'Court servant, mirror holder'},
+    {id:'c9',  name:'Uncast',       role:'Servant #2',             color:'#f2b45c', notes:'Court servant, scroll'},
+    {id:'c10', name:'Uncast',       role:'Handsome Servant',       color:'#d9a3ff', notes:'Goblin disguised delivery of the mirror'},
+    {id:'c11', name:'Jiayu',        role:'John',                   color:'#f78fa7', notes:'Village boy'},
+    {id:'c12', name:'Angela',       role:'Jan',                    color:'#b58bff', notes:'Village girl'},
+    {id:'c13', name:'Nicole Lu',    role:'Conjure Woman',          color:'#c9d76e', notes:'Garden magic, panpipe'},
+    {id:'c14', name:'Ashley He',    role:'Daffodil',               color:'#f2b45c', notes:'Flower chorus'},
+    {id:'c15', name:'Nicole Cao',   role:'Dandelion',              color:'#7fd8c0', notes:'Flower chorus'},
+    {id:'c16', name:'Amy Wei',      role:'Tiger Lily',             color:'#ff8f6b', notes:'Flower chorus'},
+    {id:'c17', name:'Maisie',       role:'Weeping Willow',          color:'#63b2ff', notes:'Flower chorus, willow'},
+    {id:'c18', name:'Thea Tong',    role:'Cawtrina Crow',          color:'#9aa7ff', notes:'Gerda guide north'},
+    {id:'c19', name:'Ellen Qian',   role:'Blue Norther',           color:'#ffa06b', notes:'Staged on stage (script V.O.); arctic wind'},
+    {id:'c20', name:'Emma He',      role:'Frostbite',              color:'#ffc94d', notes:'Freezing bite; attacks twice'},
+    {id:'c21', name:'Amy Gao',      role:'Gladys',                 color:'#f78fa7', notes:'Gypsy queen of the forest'},
+    {id:'c22', name:'Richard',      role:'Randolph',                color:'#a3b8cc', notes:'Reindeer guide'},
+    {id:'c23', name:'Maggie Wang',  role:'Aurora Borealis',        color:'#b58bff', notes:'Lady of the Lights'}
   ];
 
   const acts = [
-    {id:'a1', no:'I',   name:'The Mirror'},
-    {id:'a2', no:'II',  name:'The Sleigh'},
-    {id:'a3', no:'III', name:'The Garden Road'},
-    {id:'a4', no:'IV',  name:'Lapland'},
-    {id:'a5', no:'V',   name:'The Palace'}
+    {id:'a1', no:'I',  name:'Journey South'},
+    {id:'a2', no:'II', name:'The North'}
   ];
 
   const scenes = [
-    {id:'s1', act:'a1', no:'1', title:'The Troll’s Mirror', duration:'7 min',
-     synopsis:'High above the town the Troll builds a mirror that makes everything look ugly. It slips, shatters, and a splinter flies down into Kay’s eye.'},
-    {id:'s2', act:'a1', no:'2', title:'The Rose Garden', duration:'9 min',
-     synopsis:'Gerda and Kay tend the roses on the roof. Grandmother tells them about the Snow Queen; a white sleigh passes and Kay turns cruel.'},
-    {id:'s3', act:'a2', no:'1', title:'The First Snow', duration:'6 min',
-     synopsis:'Kay ties his sled to the white sleigh. The Snow Queen kisses him still, and the pair vanish into the snowfall.'},
-    {id:'s4', act:'a2', no:'2', title:'Gerda Sets Out', duration:'7 min',
-     synopsis:'Gerda offers her red shoes to the river and climbs into a strange boat. The current carries her away from home.'},
-    {id:'s5', act:'a3', no:'1', title:'The Woman Who Could Conjure', duration:'10 min',
-     synopsis:'An old woman in a flower garden combs Gerda’s hair until she forgets Kay. A rose on her hat brings all of it back.'},
-    {id:'s6', act:'a3', no:'2', title:'The Raven’s Castle', duration:'9 min',
-     synopsis:'A raven mistakes Gerda for a princess and smuggles her into the castle. The Prince and Princess give her boots and a muff.'},
-    {id:'s7', act:'a3', no:'3', title:'The Robber Girl’s Camp', duration:'10 min',
-     synopsis:'Gerda is caught by the robber girl, who takes a shine to her and lends her the reindeer for the road north.'},
-    {id:'s8', act:'a4', no:'1', title:'The Lapp Woman’s Tent', duration:'7 min',
-     synopsis:'Under the northern lights the Lapp woman writes a letter on fish skin and sends them on to the Finn woman.'},
-    {id:'s9', act:'a4', no:'2', title:'The Finn Woman’s Ice Room', duration:'6 min',
-     synopsis:'The Finn woman reads the runes and says the strength is in Gerda herself — and in the reindeer’s patience.'},
-    {id:'s10',act:'a5', no:'1', title:'The Snow Queen’s Palace', duration:'12 min',
-     synopsis:'Kay tries to spell ETERNITY with ice letters and cannot. Gerda’s tears thaw him; the two run as the Queen returns.'},
-    {id:'s11',act:'a5', no:'2', title:'The Roses Again', duration:'8 min',
-     synopsis:'Home on the roof, the roses are in full bloom. Grandmother reads the psalm, and the two of them find they have grown.'}
+    {id:'s1', act:'a1', no:'1', title:'Cottage, Court & Cave', duration:'12 min',
+     synopsis:'Grandmother tells the Snow Queen legend. Flashback: the vain Queen, the banished Goblin, the distortion mirror; splinters turn the Queen into the Snow Queen. Back to the cottage for the lullaby; the Queen appears in the window.'},
+    {id:'s2', act:'a1', no:'2', title:'The Snowy Hill', duration:'7 min',
+     synopsis:'Snowball fight; a mirror splinter strikes Kai and he turns cruel. The crystal sleigh carries him off with the Snow Queen.'},
+    {id:'s3', act:'a1', no:'3', title:'The Conjure Woman Garden', duration:'10 min',
+     synopsis:'Talking flowers and the Conjure Woman; Cawtrina the Crow agrees to guide Gerda north.'},
+    {id:'s4', act:'a1', no:'4', title:'The Frozen Pond, Lapland', duration:'8 min',
+     synopsis:'Prince Erik and Horace; border maps and the Ice Pact warning. Erik and Gerda swap disguises; Gerda heads for Aurora.'},
+    {id:'s5', act:'a1', no:'5', title:'The Ice Wastes', duration:'6 min',
+     synopsis:'Kai dozes in the Queen sleigh; Blue Norther reports Gerda. Frostbite is sent to freeze the crow and the girl.'},
+    {id:'s6', act:'a1', no:'6', title:'Ambush on the Plain', duration:'7 min',
+     synopsis:'Frostbite freezes Cawtrina, Erik and Horace. The Queen discovers the disguise; the winds sweep the prisoners toward the palace tower.'},
+    {id:'s7', act:'a2', no:'1', title:'Forest Twilight', duration:'10 min',
+     synopsis:'Gladys the gypsy queen and Randolph the reindeer; the doll gypsies. Frostbite attacks; Randolph guides Gerda toward Aurora.'},
+    {id:'s8', act:'a2', no:'2', title:'The Northern Tundra', duration:'8 min',
+     synopsis:'The Snow Drifts lullaby; Aurora Borealis wakes them. She lights the sky and sends Gerda across the ice field to the iceberg palace.'},
+    {id:'s9', act:'a2', no:'3', title:'The Ice Palace', duration:'12 min',
+     synopsis:'The Queen ice hall; Gerda reaches frozen Kai. The allies gather; tears and warmth thaw the spell. Confirm mirror / ice-letter business against the licensed script.'}
   ];
 
   // scene | cast | zone  — anything not listed is in the wings for that scene
   const APP_SEED = [
-    's1|c5|USC','s1|c4|CS','s1|c1|DSL','s1|c2|DSR',
-    's2|c4|CS','s2|c1|DSL','s2|c2|DSR',
-    's3|c2|DSC','s3|c3|USC','s3|c1|DSL','s3|c4|USR',
-    's4|c1|DSC','s4|c4|CSL','s4|c14|DSR',
-    's5|c6|CS','s5|c1|DSC','s5|c14|USL',
-    's6|c9|CS','s6|c1|DSC','s6|c7|CSL','s6|c8|CSR',
-    's7|c10|CS','s7|c1|DSC','s7|c13|USR','s7|c9|DSL',
-    's8|c11|USL','s8|c1|DSC','s8|c13|CS',
-    's9|c12|USL','s9|c1|DSC','s9|c13|CS',
-    's10|c3|USC','s10|c2|CS','s10|c1|DSC','s10|c14|USL','s10|c13|USR',
-    's11|c4|CS','s11|c1|DSC','s11|c2|DSR','s11|c14|USL'
+    's1|c4|CS','s1|c1|DSL','s1|c2|DSR','s1|c3|USC','s1|c8|USR','s1|c9|CSR','s1|c7|CSL','s1|c10|USL','s1|c5|DSC',
+    's2|c1|CS','s2|c2|CSR','s2|c11|DSL','s2|c12|DSR','s2|c3|USR',
+    's3|c13|USC','s3|c1|DSC','s3|c16|USL','s3|c15|CSL','s3|c14|DSL','s3|c17|USR','s3|c18|CSR',
+    's4|c6|USL','s4|c7|CSL','s4|c19|USL','s4|c1|DSR','s4|c18|CSR',
+    's5|c3|USC','s5|c2|CS','s5|c19|USR','s5|c20|CSR',
+    's6|c20|USL','s6|c3|USL','s6|c18|CS','s6|c6|CSR','s6|c7|CSL',
+    's7|c1|DSC','s7|c21|CS','s7|c22|USR','s7|c20|USL','s7|c3|USL',
+    's8|c1|CS','s8|c22|USL','s8|c23|USC',
+    's9|c3|USC','s9|c2|CS','s9|c1|DSC','s9|c18|USR','s9|c6|CSR','s9|c7|CSL','s9|c22|USL','s9|c23|DSL','s9|c21|DSR'
   ];
 
   const props = [
-    {id:'p1', name:'The Troll’s Mirror', cat:'Set dressing', qty:1, status:'Needs work',
-     loc:'Deck — mirror rig, USL', scenes:['s1'], notes:'Breakaway shards; two spare panels in the bay.'},
-    {id:'p2', name:'Kay’s Sled', cat:'Set', qty:1, status:'Ready',
-     loc:'Wings — SR', scenes:['s3'], notes:'Rope handle re-taped every other night.'},
-    {id:'p3', name:'Red Shoes', cat:'Costume prop', qty:2, status:'Ready',
-     loc:'Wardrobe — rail 3', scenes:['s2','s4'], notes:'One pair goes to the river. Keep the spare dry.'},
-    {id:'p4', name:'The Rose Bush', cat:'Set dressing', qty:1, status:'Ready',
-     loc:'Deck — rostrum B', scenes:['s2','s11'], notes:'Magnetic blooms; swap to full bloom for the finale.'},
-    {id:'p5', name:'The Old Woman’s Comb', cat:'Hand prop', qty:1, status:'Ready',
-     loc:'Prop table — tray A', scenes:['s5'], notes:'Lanyard on the handle; it gets swung about.'},
-    {id:'p6', name:'The Raven’s Letter', cat:'Hand prop', qty:1, status:'Ready',
-     loc:'Prop table — tray B', scenes:['s6'], notes:''},
-    {id:'p7', name:'The Princess’s Crown', cat:'Costume', qty:1, status:'Needs work',
-     loc:'Wardrobe — box 4', scenes:['s6'], notes:'Stone loose on the left side; jeweller booked.'},
-    {id:'p8', name:'The Robber Girl’s Knife', cat:'Weapon', qty:1, status:'Ready',
-     loc:'Weapons rack', scenes:['s7'], notes:'Blunt steel. Fight captain calls the draw.'},
-    {id:'p9', name:'The Reindeer’s Harness', cat:'Set', qty:1, status:'In use',
-     loc:'Wings — SL', scenes:['s7','s8','s9'], notes:'Quick-release buckle for the exit into V.1.'},
-    {id:'p10',name:'The Fish-skin Letter', cat:'Hand prop', qty:1, status:'Ready',
-     loc:'Prop table — tray C', scenes:['s8'], notes:'Parchment copy underneath for the close-up.'},
-    {id:'p11',name:'The Finn Woman’s Bowl', cat:'Hand prop', qty:1, status:'Ready',
-     loc:'Prop table — tray C', scenes:['s9'], notes:'Steam from a hidden kettle; check the tube before the half.'},
-    {id:'p12',name:'The Snow Queen’s Sceptre', cat:'Hand prop', qty:1, status:'Ready',
-     loc:'Prop table — tray A', scenes:['s3','s10'], notes:'Blue LED in the crystal; battery swap at the interval.'},
-    {id:'p13',name:'Ice Letters — ETERNITY', cat:'Set dressing', qty:8, status:'Needs work',
-     loc:'Deck — ice tray, USR', scenes:['s10'], notes:'Foam letters. The second “N” is still missing.'}
+    {id:'p1',  name:'Rocking Chair', cat:'Furniture', qty:1, status:'Ready', loc:'Deck — USL', scenes:['s1'], notes:'Grandmother preset.'},
+    {id:'p2',  name:'Scroll', cat:'Hand prop', qty:1, status:'Ready', loc:'Prop table — tray A', scenes:['s1'], notes:'Court flashback.'},
+    {id:'p3',  name:'Deck of Cards', cat:'Hand prop', qty:1, status:'Ready', loc:'Prop table — tray A', scenes:['s1'], notes:'Slams down just once, per the book.'},
+    {id:'p4',  name:'Cauldron + Stirring Stick', cat:'Set dressing', qty:1, status:'Ready', loc:'Cave area — USL', scenes:['s1'], notes:'Bubbling brew; stick for mixing.'},
+    {id:'p5',  name:'Baby Doll', cat:'Hand prop', qty:1, status:'Ready', loc:'Prop table — tray B', scenes:['s1'], notes:'The Queen infant son.'},
+    {id:'p6',  name:'Hand Mirror', cat:'Hand prop', qty:1, status:'Ready', loc:'Prop table — tray A', scenes:['s1'], notes:'Held by Servant 1.'},
+    {id:'p7',  name:'Large Hand Mirror', cat:'Hand prop', qty:1, status:'Ready', loc:'Prop table — tray A', scenes:['s1'], notes:'Larger mirror for the preening Queen.'},
+    {id:'p8',  name:'Knitting Needles + Muffler', cat:'Hand prop', qty:1, status:'Ready', loc:'Grandmother stool', scenes:['s1'], notes:'Muffler passed to Kai.'},
+    {id:'p9',  name:'Fake Candles x2', cat:'Set dressing', qty:2, status:'Ready', loc:'Mantel', scenes:['s1'], notes:'Practical flame LEDs.'},
+    {id:'p10', name:'Workbench + Mixtures', cat:'Set dressing', qty:1, status:'Needs work', loc:'Cave — USL', scenes:['s1'], notes:'Alchemy bench and potion trays.'},
+    {id:'p11', name:'White Cloth — Snow Cover', cat:'Set dressing', qty:1, status:'Ready', loc:'Wings', scenes:['s2'], notes:'Draped over the sleigh / Kai.'},
+    {id:'p12', name:'Flowers + Pots', cat:'Set dressing', qty:1, status:'Ready', loc:'Garden deck', scenes:['s3'], notes:'Potted blooms around the gate.'},
+    {id:'p13', name:'Panpipe', cat:'Hand prop', qty:1, status:'Ready', loc:'Conjure Woman', scenes:['s3'], notes:'Plays the flower spells.'},
+    {id:'p14', name:'Agate Gate / Door', cat:'Set dressing', qty:1, status:'Ready', loc:'Upstage centre', scenes:['s3'], notes:'Fenceless gate, CONJUREGATE sign.'},
+    {id:'p15', name:'Large Flower Petals', cat:'Costume prop', qty:4, status:'Ready', loc:'Flower actors', scenes:['s3'], notes:'One petal set per flower character.'},
+    {id:'p16', name:'Queen Staff', cat:'Hand prop', qty:1, status:'Ready', loc:'Prop table — tray A', scenes:['s6','s9'], notes:'Raised for the wind spells.'},
+    {id:'p17', name:'Gloves', cat:'Costume prop', qty:1, status:'Ready', loc:'Gerda coat', scenes:['s7'], notes:'Handed over in the forest deal.'},
+    {id:'p18', name:'Mufflers x3', cat:'Costume prop', qty:3, status:'Ready', loc:'Wardrobe — rail', scenes:['s2','s4'], notes:'Gerda, Kai, Erik.'},
+    {id:'p19', name:'Shovel', cat:'Hand prop', qty:1, status:'Ready', loc:'Wings — SL', scenes:['s8'], notes:'Aurora shovel diplomacy.'},
+    {id:'p20', name:'Throne', cat:'Furniture', qty:1, status:'Ready', loc:'Palace — upstage centre', scenes:['s9'], notes:'Queen ice throne.'},
+    {id:'p21', name:'Axe', cat:'Hand prop', qty:1, status:'Ready', loc:'Palace deck', scenes:['s9'], notes:''},
+    {id:'p22', name:'Disguise Coat (Gerda to Erik)', cat:'Costume prop', qty:1, status:'Ready', loc:'Wardrobe', scenes:['s4'], notes:'Swapped in the disguise exchange.'},
+    {id:'p23', name:'Mirror Shards (plastic)', cat:'Set dressing', qty:1, status:'Needs work', loc:'Prop tray', scenes:['s1','s2'], notes:'Breakaway shards; spare panels in the bay.'},
+    {id:'p24', name:'Breakable Mirror Medallion', cat:'Costume prop', qty:1, status:'Needs work', loc:'Queen neck', scenes:['s1','s9'], notes:'Remains of the magic mirror.'},
+    {id:'p25', name:'Snowballs (mound)', cat:'Set dressing', qty:1, status:'Ready', loc:'Deck — SR / SL', scenes:['s2'], notes:'Soft snowball pile.'},
+    {id:'p26', name:'Snow Mound x2', cat:'Set dressing', qty:2, status:'Ready', loc:'Deck', scenes:['s2'], notes:'Two dashed mounds on the hill plan.'},
+    {id:'p27', name:'Crystal Sleigh', cat:'Set dressing', qty:1, status:'Ready', loc:'Wings — SR', scenes:['s2','s5','s9'], notes:'Ice/crystal sleigh prop.'},
+    {id:'p28', name:'Ice Pillars', cat:'Set dressing', qty:4, status:'Ready', loc:'Palace deck', scenes:['s9'], notes:'Portable ice pillar set pieces.'},
+    {id:'p29', name:'Tree Silhouette Panels (portable LED)', cat:'Set dressing', qty:4, status:'Ready', loc:'Forest deck', scenes:['s7'], notes:'Portable LED panels showing trees, mixed with stumps.'},
+    {id:'p30', name:'Cave Eyes Panel (portable LED)', cat:'Set dressing', qty:1, status:'Ready', loc:'Cave — USL', scenes:['s1'], notes:'Green bloodshot eyes glowing in the dark.'},
+    {id:'p31', name:'Window Panel (portable LED)', cat:'Set dressing', qty:1, status:'Ready', loc:'Cottage window', scenes:['s1'], notes:'Snowfall, then the Queen apparition.'}
   ];
 
   const cues = [
-    {id:'q1', scene:'s1', type:'LFX',  desc:'House to half; cold blue preset on the rafters', trig:'Auto-follow', dur:'6 s', note:'FOH calls beginners first.'},
-    {id:'q2', scene:'s1', type:'SFX',  desc:'Troll’s workbench — creaks, scrapes, a low hum', trig:'Standby / GO', dur:'loop', note:''},
-    {id:'q3', scene:'s1', type:'SFX',  desc:'Mirror shatters — glass crash, then a splinter zip', trig:'Cue on line', dur:'5 s', note:'On the Troll: “let them look at themselves”.'},
-    {id:'q4', scene:'s2', type:'LFX',  desc:'Warm amber roof-garden wash; practicals on', trig:'Standby / GO', dur:'8 s', note:'Follows the roof set flying in.'},
-    {id:'q5', scene:'s2', type:'SFX',  desc:'Town below — distant bells, birdsong', trig:'Auto-follow', dur:'loop', note:''},
-    {id:'q6', scene:'s2', type:'PROP', desc:'Grandmother opens the storybook — preset on her stool', trig:'Cue on line', dur:'—', note:'She never lets go of it.'},
-    {id:'q7', scene:'s3', type:'SFX',  desc:'Sleigh bells approaching from SL, then passing', trig:'Standby / GO', dur:'8 s', note:'Doppler on the desk fader.'},
-    {id:'q8', scene:'s3', type:'LFX',  desc:'Snow Queen special — hard white top, blue floor', trig:'Cue on line', dur:'4 s', note:'On her first step downstage.'},
-    {id:'q9', scene:'s3', type:'PROP', desc:'Sceptre raised as Kay climbs into the sleigh', trig:'Manual / ad-lib', dur:'—', note:'Dresser holds the sled steady.'},
-    {id:'q10',scene:'s4', type:'LFX',  desc:'River bank — grey dawn, water gobo across the floor', trig:'Standby / GO', dur:'6 s', note:''},
-    {id:'q11',scene:'s4', type:'SFX',  desc:'Water lapping; the splash as the shoes go in', trig:'Cue on line', dur:'5 s', note:'Cue off Gerda’s second try.'},
-    {id:'q12',scene:'s5', type:'LFX',  desc:'Garden in bloom — saturated warm with a pink top', trig:'Standby / GO', dur:'10 s', note:'Bees in the haze.'},
-    {id:'q13',scene:'s5', type:'SFX',  desc:'Music box under the scene; birdsong in the tops', trig:'Auto-follow', dur:'loop', note:''},
-    {id:'q14',scene:'s5', type:'PROP', desc:'Comb drawn through Gerda’s hair on “such pretty curls”', trig:'Cue on line', dur:'—', note:'Mind the lanyard.'},
-    {id:'q15',scene:'s6', type:'LFX',  desc:'Castle — gold wash, chandelier practicals to 70%', trig:'Standby / GO', dur:'7 s', note:''},
-    {id:'q16',scene:'s6', type:'SFX',  desc:'Raven croak at the balcony; wings offstage', trig:'Cue on line', dur:'4 s', note:'Sam does the call live.'},
-    {id:'q17',scene:'s7', type:'LFX',  desc:'Campfire flicker — deep amber, smoke haze 30%', trig:'Standby / GO', dur:'8 s', note:'Keep the reindeer lit from SL.'},
-    {id:'q18',scene:'s7', type:'SFX',  desc:'Fire crackle; dogs barking offstage left', trig:'Auto-follow', dur:'loop', note:''},
-    {id:'q19',scene:'s7', type:'PROP', desc:'Knife drawn — safe grip, blade angled away; harness buckled', trig:'Cue on line', dur:'—', note:'Fight captain in the wings.'},
-    {id:'q20',scene:'s8', type:'LFX',  desc:'Tent — lantern glow inside, aurora beyond', trig:'Standby / GO', dur:'6 s', note:'Aurora gobo slowly rotating.'},
-    {id:'q21',scene:'s8', type:'PROP', desc:'Fish-skin letter written and handed to Gerda', trig:'Cue on line', dur:'—', note:'Ink pot preset on the tent floor.'},
-    {id:'q22',scene:'s9', type:'LFX',  desc:'Ice room — white-blue, low fog to 30%', trig:'Standby / GO', dur:'9 s', note:''},
-    {id:'q23',scene:'s9', type:'SFX',  desc:'Ice cracking; a low drone under the Finn Woman', trig:'Auto-follow', dur:'loop', note:'Duck it for the runes.'},
-    {id:'q24',scene:'s10',type:'LFX',  desc:'Palace — cold white top, blue side, aurora wash', trig:'Standby / GO', dur:'12 s', note:''},
-    {id:'q25',scene:'s10',type:'PROP', desc:'Ice letters laid for Kay to spell ETERNITY', trig:'Manual / ad-lib', dur:'—', note:'Two dressers, quiet shoes.'},
-    {id:'q26',scene:'s10',type:'SFX',  desc:'Thaw — drip, then a warm chord under the tears', trig:'Cue on line', dur:'6 s', note:'On Gerda’s first sob.'},
-    {id:'q27',scene:'s11',type:'LFX',  desc:'Sunrise through the roof garden; roses in full', trig:'Standby / GO', dur:'15 s', note:'Long fade; start it on the psalm.'},
-    {id:'q28',scene:'s11',type:'SFX',  desc:'Curtain call music, run to the top of the bows', trig:'Manual / ad-lib', dur:'loop', note:''}
+    {id:'q1',  scene:'s1', type:'LFX',  desc:'Cottage warm wash; fireplace practicals on', trig:'Standby / GO', dur:'8 s', note:'Grandmother cottage frame.', mv:'Grandmother to centre; Gerda and Kai to downstage centre'},
+    {id:'q2',  scene:'s1', type:'SCR',  scr:'Main', desc:'Main backdrop — cottage wall, falling snow through the picture window', trig:'Auto-follow', dur:'12 s', note:''},
+    {id:'q3',  scene:'s1', type:'SFX',  desc:'Baby crying offstage; cave potion bubbling', trig:'Cue on line', dur:'loop', note:''},
+    {id:'q4',  scene:'s1', type:'SCR',  scr:'Portable', desc:'Portable panel — Goblin green bloodshot eyes glowing in the dark cave', trig:'Cue on line', dur:'6 s', note:'', mv:'Goblin to upstage left'},
+    {id:'q5',  scene:'s1', type:'LFX',  desc:'Court flashback warm gold, then cold blue/silver transformation', trig:'Cue on line', dur:'10 s', note:'', mv:'the Snow Queen to upstage centre'},
+    {id:'q6',  scene:'s1', type:'SCR',  scr:'Side', desc:'Side screens — palace court interior (warm) and dark cave texture, switching with the flashbacks', trig:'Auto-follow', dur:'loop', note:''},
+    {id:'q7',  scene:'s1', type:'PROP',  desc:'Mirrors and scroll handed among the servants; baby doll passed to Servant 3', trig:'Cue on line', dur:'—', note:''},
+    {id:'q8',  scene:'s1', type:'SCR',  scr:'Portable', desc:'Portable window panel — Snow Queen apparition appears in the window', trig:'Cue on line', dur:'6 s', note:''},
+    {id:'q9',  scene:'s1', type:'SFX',  desc:'Wind howls under the window apparition', trig:'Cue on line', dur:'5 s', note:''},
+
+    {id:'q10', scene:'s2', type:'LFX',  desc:'Cold blue hill wash; snowfall light', trig:'Standby / GO', dur:'7 s', note:''},
+    {id:'q11', scene:'s2', type:'SFX',  desc:'Huge wind gusts tossing Kai', trig:'Cue on line', dur:'6 s', note:''},
+    {id:'q12', scene:'s2', type:'SCR',  scr:'Main', desc:'Main backdrop — snow-covered village hill, drifting snow', trig:'Auto-follow', dur:'loop', note:''},
+    {id:'q13', scene:'s2', type:'SCR',  scr:'Side', desc:'Side wings — snow-heavy trees framing the hill', trig:'Auto-follow', dur:'loop', note:''},
+    {id:'q14', scene:'s2', type:'SFX',  desc:'Mirror splinter zip, then wind as the particles strike Kai', trig:'Cue on line', dur:'5 s', note:'', mv:'Kai crosses to downstage right; Gerda to downstage left'},
+    {id:'q15', scene:'s2', type:'SFX',  desc:'Jingling bells approaching from SR; crystal sleigh passing', trig:'Standby / GO', dur:'8 s', note:'Doppler on the desk fader.'},
+    {id:'q16', scene:'s2', type:'PROP',  desc:'White snow-cover cloth over the sleigh; Kai muffler thrown down', trig:'Cue on line', dur:'—', note:'', mv:'the Snow Queen enters from stage right; Kai to centre'},
+    {id:'q17', scene:'s2', type:'SCR',  scr:'Main', desc:'Main backdrop — blizzard sweep as the sleigh carries Kai off SR', trig:'Cue on line', dur:'6 s', note:''},
+
+    {id:'q18', scene:'s3', type:'LFX',  desc:'Garden in bloom, saturated warm wash', trig:'Standby / GO', dur:'10 s', note:'Bees in the haze.'},
+    {id:'q19', scene:'s3', type:'SFX',  desc:'Crow cawing offstage; 20-second music lead-in', trig:'Auto-follow', dur:'loop', note:''},
+    {id:'q20', scene:'s3', type:'SCR',  scr:'Main', desc:'Main backdrop — enchanted blooming garden', trig:'Auto-follow', dur:'loop', note:''},
+    {id:'q21', scene:'s3', type:'SCR',  scr:'Side', desc:'Side screens — foliage and flower-color wings', trig:'Auto-follow', dur:'loop', note:''},
+    {id:'q22', scene:'s3', type:'PROP',  desc:'Panpipe spells; large flower petals handed to each flower character', trig:'Cue on line', dur:'—', note:'', mv:'the flowers to upstage centre; Cawtrina enters from stage right'},
+    {id:'q23', scene:'s3', type:'SFX',  desc:'Conjure Woman locating spell — muffled, blurred music', trig:'Cue on line', dur:'5 s', note:''},
+
+    {id:'q24', scene:'s4', type:'LFX',  desc:'Icy pond wash; gobo-blue on the Prince', trig:'Standby / GO', dur:'7 s', note:''},
+    {id:'q25', scene:'s4', type:'SCR',  scr:'Main', desc:'Main backdrop — frozen Lapland pond', trig:'Auto-follow', dur:'loop', note:''},
+    {id:'q26', scene:'s4', type:'SCR',  scr:'Side', desc:'Side wings — forest and ice reflections', trig:'Auto-follow', dur:'loop', note:''},
+    {id:'q27', scene:'s4', type:'SFX',  desc:'Wind howling; Blue Norther warning voice (staged on stage)', trig:'Cue on line', dur:'6 s', note:''},
+    {id:'q28', scene:'s4', type:'PROP',  desc:'Border map retrieved and read; disguise coat and muffler swapped between Erik and Gerda', trig:'Cue on line', dur:'—', note:'', mv:'Prince Erik to stage left; Gerda and Cawtrina to stage right'},
+    {id:'q29', scene:'s4', type:'SFX',  desc:'Wind gust as the maps are tossed in the air', trig:'Cue on line', dur:'4 s', note:''},
+
+    {id:'q30', scene:'s5', type:'LFX',  desc:'Barren tundra, cold white-blue; low fog', trig:'Standby / GO', dur:'9 s', note:''},
+    {id:'q31', scene:'s5', type:'SCR',  scr:'Main', desc:'Main backdrop — empty tundra with distant ice-palace silhouette', trig:'Auto-follow', dur:'loop', note:''},
+    {id:'q32', scene:'s5', type:'SCR',  scr:'Side', desc:'Side screens — blizzard fog rolling through', trig:'Auto-follow', dur:'loop', note:''},
+    {id:'q33', scene:'s5', type:'SFX',  desc:'Howling wind under the sleigh', trig:'Auto-follow', dur:'loop', note:''},
+    {id:'q34', scene:'s5', type:'PROP',  desc:'Queen staff raised; Kai wrapped in the snow cover', trig:'Cue on line', dur:'—', note:'', mv:'Kai to centre; the Snow Queen to upstage centre'},
+    {id:'q35', scene:'s5', type:'SFX',  desc:'Frostbite entrance growl', trig:'Cue on line', dur:'4 s', note:''},
+
+    {id:'q36', scene:'s6', type:'LFX',  desc:'Heavier blizzard plain, grey-blue', trig:'Standby / GO', dur:'8 s', note:''},
+    {id:'q37', scene:'s6', type:'SCR',  scr:'Main', desc:'Main backdrop — blizzard plain', trig:'Auto-follow', dur:'loop', note:''},
+    {id:'q38', scene:'s6', type:'SCR',  scr:'Side', desc:'Side storm wings toward the palace tower', trig:'Auto-follow', dur:'loop', note:''},
+    {id:'q39', scene:'s6', type:'SFX',  desc:'Wind howling; 30-second music intro', trig:'Auto-follow', dur:'loop', note:''},
+    {id:'q40', scene:'s6', type:'SFX',  desc:'Frostbite bites — stiffening freeze sounds, one by one', trig:'Cue on line', dur:'6 s', note:'', mv:'Cawtrina, Erik and Horace grouped centre; Frostbite enters from stage left'},
+    {id:'q41', scene:'s6', type:'PROP',  desc:'Queen staff raised for the wind spell that sweeps the prisoners off', trig:'Cue on line', dur:'—', note:''},
+
+    {id:'q42', scene:'s7', type:'LFX',  desc:'Dusk forest, deep blue-green shadow wash', trig:'Standby / GO', dur:'10 s', note:''},
+    {id:'q43', scene:'s7', type:'SCR',  scr:'Main', desc:'Main backdrop — dark twilight forest', trig:'Auto-follow', dur:'loop', note:''},
+    {id:'q44', scene:'s7', type:'SCR',  scr:'Side', desc:'Side screens — tree-line shadows into the wings', trig:'Auto-follow', dur:'loop', note:''},
+    {id:'q45', scene:'s7', type:'SCR',  scr:'Portable', desc:'Portable tree silhouette panels placed across the deck', trig:'Auto-follow', dur:'loop', note:''},
+    {id:'q46', scene:'s7', type:'SFX',  desc:'Frostbite roar; quick stiffening freeze sounds', trig:'Cue on line', dur:'5 s', note:''},
+    {id:'q47', scene:'s7', type:'PROP',  desc:'Gypsy dolls stood around the stumps; Randolph harness; gloves handed over', trig:'Cue on line', dur:'—', note:'', mv:'Gladys to centre; Randolph to upstage right; Gerda to downstage centre'},
+    {id:'q48', scene:'s7', type:'SFX',  desc:'Blizzard and snowdrift summoning wind, high-pitched harmony underneath', trig:'Cue on line', dur:'6 s', note:''},
+
+    {id:'q49', scene:'s8', type:'LFX',  desc:'Tundra dark; lights rise gradually as Aurora walks up', trig:'Standby / GO', dur:'12 s', note:''},
+    {id:'q50', scene:'s8', type:'SCR',  scr:'Main', desc:'Main backdrop — animated aurora borealis sky', trig:'Auto-follow', dur:'loop', note:''},
+    {id:'q51', scene:'s8', type:'SCR',  scr:'Side', desc:'Side screens — aurora ribbons and ice-field horizon', trig:'Auto-follow', dur:'loop', note:''},
+    {id:'q52', scene:'s8', type:'SFX',  desc:'Wind; Snow Drifts dissonant lullaby harmony', trig:'Cue on line', dur:'loop', note:'', mv:'Randolph to upstage left; Aurora to upstage centre'},
+    {id:'q53', scene:'s8', type:'PROP',  desc:'Aurora shovel used to drive off the Snow Drifts', trig:'Cue on line', dur:'—', note:''},
+    {id:'q54', scene:'s8', type:'SCR',  scr:'Main', desc:'Main backdrop — ice field and iceberg palace reveal on the horizon', trig:'Cue on line', dur:'8 s', note:''},
+
+    {id:'q55', scene:'s9', type:'LFX',  desc:'Ice hall — cold white top, blue sides, crystal wash', trig:'Standby / GO', dur:'12 s', note:''},
+    {id:'q56', scene:'s9', type:'SCR',  scr:'Main', desc:'Main backdrop — blue crystal ice hall, icicles, frozen columns', trig:'Auto-follow', dur:'loop', note:''},
+    {id:'q57', scene:'s9', type:'SCR',  scr:'Side', desc:'Side screens — ice pillars and mirror reflections', trig:'Auto-follow', dur:'loop', note:''},
+    {id:'q58', scene:'s9', type:'SCR',  scr:'Portable', desc:'Portable ice pillars placed on the palace deck', trig:'Auto-follow', dur:'loop', note:''},
+    {id:'q59', scene:'s9', type:'SFX',  desc:'Palace wind, distant blizzard', trig:'Auto-follow', dur:'loop', note:''},
+    {id:'q60', scene:'s9', type:'PROP',  desc:'Throne preset upstage centre; axe and red sled placed; medallion mirror shards', trig:'Cue on line', dur:'—', note:'', mv:'the Snow Queen to upstage centre; Kai to centre; Gerda to downstage centre'},
+    {id:'q61', scene:'s9', type:'SFX',  desc:'Thaw — drip, then a warm chord under Gerda tears', trig:'Cue on line', dur:'6 s', note:''},
+    {id:'q62', scene:'s9', type:'PROP',  desc:'Allies gather stage right: Cawtrina, Erik, Horace, Randolph, Aurora, Gladys', trig:'Cue on line', dur:'—', note:'', mv:'everybody to marks'}
   ];
 
   const apps = APP_SEED.map(s => {
     const [scene, cast, zone] = s.split('|');
     return {scene, cast, on:true, zone};
   });
+  /* the production's own paperwork: props to buy, and the costume sheet */
+  const buy = [
+    ['Rocking Chair'], ['Scroll'], ['Deck of Cards'], ['Cauldron + stirring stick'],
+    ['Baby'], ['Hand Mirror'], ['Large Hand Mirror'], ['Knitting Needles'],
+    ['Red Sled'], ['Fake candles ×2'], ['Workbench + mixtures'],
+    ['White cloth — “snow cover”'], ['Flowers + pots'], ['Panpipe'], ['Door'],
+    ['Large flower petals (chorus)'], ['Staff for the Snow Queen'], ['Gloves'],
+    ['Mufflers ×3 (Gerda, Kai, Erik)'], ['Shovel'], ['Throne'], ['Axe'],
+    ['Coat — Gerda puts it on Erik'], ['Plastic shards'],
+    ['Breakable mirror “medallion”'], ['Mound of “snowballs”'], ['Mound of snow ×2']
+  ].map(([name], i)=>({id:'b'+(i+1), no:i+1, name, done:false}));
+
+  const wardrobe = [
+    ['Main','Snow Queen','Regina','White or silver long cape, silver gloves, snowflake sequins, boots','Silver crystal-like crown, hair tinsel','Snowflake earrings, crystal necklace'],
+    ['Main','Gerda','Sarah Shan','Warm vintage dress, light coloured tights, leather shoes','Hair ties, hair clips','Simple pearl hair pin'],
+    ['Main','Kai','George Wei','Vintage shirt, coat, boots','Hat (to confirm)',''],
+    ['Main','Grandmother','Sophia Chen','Long dress (gentle colour), soft shoes','Grey fabric head scarf','Necklace, old style'],
+    ['Main','Prince Erik','Daniel Zhang','Navy coat, shirt, tight trousers, shoes','Crown (to confirm)','Thin gold necklace'],
+    ['Main','Aurora','Maggie Wang','Purple / blue gradient dress (multi-layer), gloves','Feather hair clips','Shiny necklace or ring'],
+    ['Fairy','Dandelion','Nicole Cao','Light yellow fluffy dress','White pom-pom clips / flower hat / ribbon','None needed'],
+    ['Fairy','Daffodil','Ashley He','Yellow and light green dress','Flower head band / leaf clips / flower hat',''],
+    ['Fairy','Weeping Willow','','Willow leaf green dress / brown trousers','Leaf crown',''],
+    ['Fairy','Tiger Lily','Amy Wei','Orange flower fairy dress','Head band or clips','Orange earrings or bracelets'],
+    ['Fairy','Cawtrina','Thea Tong','Grey fairy dress, shawl','Feather headbands / clips / crown','Earrings or necklaces'],
+    ['Fairy','Gladys','Amy','Purple or grey-blue dress (light colour)','Ribbon in a related colour','Light purple crystal pendant'],
+    ['Fairy','Conjure Woman','Nicole Lu','Dark purple / black long robe or dress','Witch hat','Bronze necklace'],
+    ['Supporting','Blue Norther','Ellen Qian','Ice blue cape and light colour dress, long gloves','Head band / feather clips','Silver necklace'],
+    ['Supporting','Jan / John','Angela / Jiayu','Cotton shirt, coat, trousers / short trousers, flat shoes','Fabric hairband for girls',''],
+    ['Supporting','Storytellers','Cynthia / Emma / Cecilia','Grey uniform / light blue set','',''],
+    ['Supporting','Servants','','Cream / grey cotton shirt, dark trousers, apron','',''],
+    ['Supporting','Horace','Matthew Zhuang','Servant outfit first, then daily outfit (enters with the Prince at the end)','',''],
+    ['Supporting','Randolph','Richard','Reindeer outfit (changed into it)','','Bell']
+  ].map(([group, character, performer, outfit, hair, acc], i)=>
+    ({id:'w'+(i+1), no:i+1, group, character, performer, outfit, hair, acc}));
+
+  /* the script's own cast page — gender and the * (either-gender) licence */
+  const company = [
+    ['Grandmother','f','Sophia Chen',0],
+    ['Gerda','f','Sarah Shan',0],
+    ['Kai','m','George Wei',0],
+    ['Goblin','e','',1],
+    ['Vain Queen / Snow Queen','f','Regina',0],
+    ['Servant #1','m','Emma',0],
+    ['Servant #2','?','',0],
+    ['Servant #3 / Horace','m','Matthew Zhuang',0],
+    ['Handsome Servant','m','',0],
+    ['John','m','',0],
+    ['Jan','f','Angela',0],
+    ['Conjure Woman','f','Nicole Lu',0],
+    ['Daffodil','e','Ashley He',1],
+    ['Dandelion','e','Nicole Cao',1],
+    ['Tiger Lily','e','Amy Wei',1],
+    ['Weeping Willow','e','Maria',1],
+    ['Cawtrina','f','Thea Tong',0],
+    ['Prince Erik','m','Daniel Zhang',0],
+    ['Blue Northern','e','Ellen Qian',1,'on','Staged as a character here, not a voice-over — the printed script has her V.O.'],
+    ['Frostbite','e','Emma He',1],
+    ['Gladys','f','Amy Gao',0],
+    ['Randolph','m','Richard',0],
+    ['Aurora Borealis','f','Maggie Wang',0]
+  ].map(([character, g, performer, star, staged, note], i)=>
+    ({id:'y'+(i+1), no:i+1, character, g, performer, star:!!star, staged:staged||'', note:note||''}));
+
+
 
   return {
     show:{title:'The Snow Queen', venue:'Black Box Theatre, Hiba Academy',
           director:'Ms. R. Adeyemi', dates:'10 – 12 Dec 2026',
-          notes:'Andersen, adapted for the round. 90 minutes, no interval — snow runs throughout.'},
-    acts, scenes, cast, apps, props, cues
+          notes:'Ruth Cantrell 1983 adaptation. 9 scenes, two acts. LED rig: main backdrop, L/R side screens, portable onstage panels. Snow runs throughout.'},
+    acts, scenes, cast, apps, props, cues, buy, wardrobe, company, ver:3
   };
 }
 
@@ -580,7 +731,7 @@ function blankShow(){
     show:{title:'Untitled production', venue:'', director:'', dates:'', notes:''},
     acts:[a1],
     scenes:[{id:uid('s'), act:a1.id, no:'1', title:'Scene 1', duration:'', synopsis:''}],
-    cast:[], apps:[], props:[], cues:[]
+    cast:[], apps:[], props:[], cues:[], buy:[], wardrobe:[], company:[], ver:2
   };
 }
 
@@ -659,6 +810,99 @@ function tfBack(x, y){
 }
 const MOVE_SPEED = [2.6, 1.5, 0.85];
 
+/* ---------- cue-driven blocking: the book moves the cast ---------- */
+function cueSeconds(c){
+  const m = /(\d+(?:\.\d+)?)/.exec(c.dur || '');
+  if(m) return Math.min(18, Math.max(3.5, Number(m[1])));
+  return c.dur === 'loop' ? 9 : 7;
+}
+
+function ptsList(pts){
+  return Object.keys(pts || {}).map(id=>{
+    const c = castOf(id);
+    return c ? {cast:c, x:pts[id].x, y:pts[id].y} : null;
+  }).filter(Boolean);
+}
+
+/* apply one line of movement text to a plain position map — no persistence, no DOM */
+function applyMovesTo(pts, raw, sceneId){
+  const steps = compileDirections(raw, Object.keys(pts));
+  steps.forEach(st=>{
+    if(!st.ok) return;
+    if(st.mode === 'exit'){ st.ids.forEach(id=>{ delete pts[id]; }); return; }
+    if(st.mode === 'layout'){
+      Object.keys(pts).forEach(k=>{ delete pts[k]; });
+      onStage(sceneId).forEach(p=>{ pts[p.cast.id] = {x:p.x, y:p.y}; });
+      return;
+    }
+    const ids = st.ids.slice().sort((a,b)=>(pts[a] ? pts[a].x : 50) - (pts[b] ? pts[b].x : 50));
+    const n = ids.length;
+    ids.forEach((id, k)=>{
+      const cur = pts[id] || {x:50, y:46};
+      const y = st.row != null ? st.row : (st.mode === 'enter' ? 46 : cur.y);
+      const sp = discSpan(y);
+      let x, yy = y;
+      if(st.col){
+        x = 50 + st.col * 0.84 * sp;
+        if(n > 1) yy = y + (k - (n - 1) / 2) * 3.2;
+      } else if(n > 1){
+        x = 50 + ((k - (n - 1) / 2) / Math.max(1, (n - 1) / 2)) * 0.6 * sp;
+      } else {
+        x = st.row != null ? 50 : cur.x;
+      }
+      const c = clampDisc(x, yy);
+      pts[id] = {x:c.x, y:c.y};
+    });
+  });
+}
+
+/* where everyone stands at this point in the book: every cue from the top of
+   the scene up to the one you are on, replayed in order — deterministic, so
+   stepping back replays exactly the same floor */
+function cuePtsFor(sceneId, upto){
+  const list = cueList();
+  const pts = {};
+  onStage(sceneId).forEach(p=>{ pts[p.cast.id] = {x:p.x, y:p.y}; });
+  for(let i = 0; i <= upto && i < list.length; i++){
+    const c = list[i];
+    if(c.scene === sceneId && c.mv) applyMovesTo(pts, c.mv, sceneId);
+  }
+  return pts;
+}
+
+/* everyone a cue line has moved by this cue, from the top of the scene down.
+   A written cue beats a recorded path for the actor it names. */
+function cueMovedIds(sceneId, upto){
+  const list = cueList();
+  const ids = S.cast.map(c=>c.id);
+  const out = new Set();
+  for(let i = 0; i <= upto && i < list.length; i++){
+    const c = list[i];
+    if(c.scene !== sceneId || !c.mv) continue;
+    compileDirections(c.mv, ids).forEach(st=>{ if(st.ok) st.ids.forEach(id=>out.add(id)); });
+  }
+  return out;
+}
+
+/* the first cue of the scene — the moment a recorded path is walked in */
+function isSceneEntryCue(cue){
+  if(!cue) return false;
+  return cueList().findIndex(c=>c.scene === cue.scene) === (UI.runIdx || 0);
+}
+
+/* a recorded path ends where the actor stops; after the walk they stay there
+   until a cue moves them */
+function applyPathEnds(pts, sceneId, upto){
+  const moved = cueMovedIds(sceneId, upto);
+  Object.keys(pts).forEach(id=>{
+    if(moved.has(id)) return;
+    const a = appOf(sceneId, id);
+    if(!a || !Array.isArray(a.path) || !a.path.length) return;
+    const end = a.path[a.path.length - 1];
+    pts[id] = {x:end.x, y:end.y};
+  });
+}
+
 function stagePts(sceneId){
   const m = {};
   onStage(sceneId).forEach(p=>{ m[p.cast.id] = {x:p.x, y:p.y}; });
@@ -667,6 +911,8 @@ function stagePts(sceneId){
 
 /* remember where everyone stood, so the next render can walk them across */
 let pendingFrom = null;
+let lastRun = null;    /* {key, pts} — the floor as it stood at the last rendered cue */
+let playTimer = null;
 function queueMove(fromId, toId){
   if(!UI.auto || !fromId || !toId || fromId === toId) return;
   pendingFrom = stagePts(fromId);
@@ -678,10 +924,7 @@ function playMove(){
   const dur = MOVE_SPEED[UI.speed] != null ? MOVE_SPEED[UI.speed] : 1.5;
   const nodes = document.querySelectorAll('#stage-canvas .actor-token, #live-main .ltok');
   const runCue = UI.view === 'run' ? currentRunCue() : null;
-  const pathIds = new Set(runCue ? onStage(runCue.scene).filter(p=>{
-    const a = appOf(runCue.scene, p.cast.id);
-    return a && Array.isArray(a.path) && a.path.length;
-  }).map(p=>p.cast.id) : []);
+  const pathIds = new Set(pathPlayableIds(runCue));
   Array.from(nodes).filter(el=>el.dataset.id).forEach((el, i)=>{
     if(el.closest('#live-main') && pathIds.has(el.dataset.id)) return;
     const tx = parseFloat(el.style.left), ty = parseFloat(el.style.top);
@@ -837,7 +1080,34 @@ function loadState(){
   }
   return null;
 }
-let S = loadState() || seed();
+let S = loadState();
+if(!S || (S.ver || 1) < 3) S = seed();
+
+/* older saves still say “Kai”; the production spells it “Kai” */
+if((S.ver || 1) < 2){
+  const OLD = 'K' + 'ay';
+  const fix = o => {
+    if(typeof o === 'string') return o.replace(new RegExp('\\b' + OLD + '\\b', 'g'), 'Kai');
+    if(Array.isArray(o)){ o.forEach((v,i)=>{ o[i] = fix(v); }); return o; }
+    if(o && typeof o === 'object'){ Object.keys(o).forEach(k=>{ o[k] = fix(o[k]); }); return o; }
+    return o;
+  };
+  fix(S);
+  S.ver = 2;
+}
+
+function ensureLogistics(){
+  if(!Array.isArray(S.buy) || !S.buy.length){
+    S.buy = (seed().buy || []).map(b=>Object.assign({}, b, {done:false}));
+  }
+  if(!Array.isArray(S.company) || !S.company.length){
+    S.company = (seed().company || []).map(y=>Object.assign({}, y));
+  }
+  if(!Array.isArray(S.wardrobe) || !S.wardrobe.length){
+    S.wardrobe = (seed().wardrobe || []).map(w=>Object.assign({}, w));
+  }
+}
+ensureLogistics();
 
 const deleteStack = [];
 let lastDeleteAt = 0;
@@ -924,10 +1194,11 @@ const NAV = [
   ['props','Props'],
   ['cues','Sound & Light'],
   ['cuebook','Cue Sheet'],
+  ['logistics','Buy list & wardrobe'],
   ['run','Run Show'],
   ['settings','Settings']
 ];
-let UI = {view:'overview', scene:'s1', propQ:'', propStatus:'all', cueType:'all', runIdx:0, started:null, executed:[], lang:'en', face:'d', mirror:false, auto:true, speed:1};
+let UI = {view:'overview', scene:'s1', propQ:'', propStatus:'all', cueType:'all', runIdx:0, started:null, executed:[], lang:'en', face:'d', mirror:false, auto:true, speed:1, playing:false};
 try{
   const u = JSON.parse(localStorage.getItem(LS_UI)||'null');
   if(u && u.view){
@@ -1232,6 +1503,56 @@ const ZH = {
   'nobody placed': '无人在场',
   'Called · {n}': '已执行 · {n}',
   'Nothing called yet.': '还没有执行任何提示。',
+  'BLOCKING ON THIS CUE': '本条提示的走位',
+  'Gerda crosses to downstage left': 'Gerda 走到左前',
+  'Moves the floor on the GO.': '按下 GO 时按这句移动台上的人。',
+  'No name in that line matches this scene.': '这句里的人名在本场对不上。',
+  'Empty — nobody moves when this cue goes.': '空着 —— 这条提示不移动任何人。',
+  '▶ Play the book': '▶ 自动走提示本',
+  '❚❚ Pause the book': '❚❚ 暂停',
+  'screen': '屏幕',
+  'Screen': '屏幕',
+  'LED screen cues': 'LED 屏幕提示',
+  'Main': '主屏',
+  'Side': '侧屏',
+  'Portable': '移动屏',
+  /* production office */
+  'Production office': '制作办公室',
+  'Buy list & wardrobe': '采购清单与服装',
+  '{props} props to source · {done} already got · {costumes} costumes on the sheet': '{props} 件道具待采购 · 已到 {done} 件 · 服装表 {costumes} 条',
+  'Props to buy': '待购道具',
+  'sourced': '已到',
+  '{n} left': '还差 {n}',
+  'From the production buy list. Tap a line when it is in the building.': '内容来自制作的采购清单。东西到手后点一下该行。',
+  'Gap check — paperwork vs plan': '核对 —— 单据与舞台计划',
+  '{n}/{total} of the buy list shares a word with a prop already tracked in a scene.': '采购清单里有 {n}/{total} 项能和场景里已登记的道具对上同一个词。',
+  'The plan carries {n} props that nobody put on the buy list: {names}.': '舞台计划里有 {n} 件道具没人写进采购清单：{names}。',
+  'Not tied to any scene yet: {names}': '还没落到具体场景的：{names}',
+  'and {n} more.': '，另有 {n} 项。',
+  'Wardrobe names {n} characters; {m} sit on a cast track in the plan': '服装表列了 {n} 个角色，其中 {m} 个能对上舞台计划里的演员条目',
+  '{n} do not: {names}': '，另外 {n} 个对不上：{names}',
+  'Tracks the costume sheet has nothing for: {names}.': '服装表上没有对应条目的演员：{names}。',
+  'Company parts with no costume line on the sheet: {names}.': '演员表里有、服装表上没写的角色：{names}。',
+  'Parts still uncast in the paperwork: {names}.': '单据上还没定演员的角色：{names}。',
+  'Company — cast of characters': '演员表',
+  '{n} parts · {f}♀ · {m}♂': '{n} 个角色 · {f}♀ · {m}♂',
+  '{n} either': '{n} 个不限性别',
+  "From the script's cast page. ✻ marks a part the script allows to be played by an actor of either gender.": '内容来自剧本的演员表。✻ 表示剧本允许这个角色由男演员或女演员出演。',
+  'Wardrobe': '服装',
+  '{n} not in the plan': '{n} 条不在计划里',
+  'all accounted for': '全部对上',
+  'uncast': '未定',
+  'in plan': '计划里',
+  'in the plan': '计划里',
+  'outfit': '服装',
+  'hair': '发型',
+  'acc': '配饰',
+  'note': '备注',
+  'no name yet': '待定',
+  'female': '女',
+  'male': '男',
+  'either': '不限',
+  'unmarked': '未标',
   /* actions and messages */
   'Placed on stage — drag the circle where you want it.': '已放到台上——拖动圆圈调整位置。',
   'Moved to the wings.': '已移到侧台。',
@@ -1325,6 +1646,7 @@ function saveUI(){
 }
 
 function go(view, scene){
+  if(view !== 'run' && UI.playing) stopPlay(true);
   if(pathMode && (view !== 'stage' || (scene && scene !== pathMode.scene))) pathMode = null;
   if(view === 'stage' && scene && scene !== UI.scene) queueMove(UI.scene, scene);
   UI.view = view;
@@ -1342,6 +1664,7 @@ function renderNav(){
 }
 
 function render(){
+  if(UI.view !== 'run' && UI.playing){ UI.playing = false; if(playTimer){ clearTimeout(playTimer); playTimer = null; } }
   const show = S.show;
   if(document.documentElement) document.documentElement.lang = UI.lang === 'zh' ? 'zh-CN' : 'en';
   document.title = T('Stage Manager — Rehearsal & Cue Book');
@@ -1352,7 +1675,7 @@ function render(){
   document.getElementById('tb-eyebrow').textContent = T('Production · {venue}', {venue: show.venue || T('Venue TBC')});
   renderNav();
   const views = {overview:viewOverview, stage:viewStage, cast:viewCast, props:viewProps,
-                 cues:viewCues, cuebook:viewCueBook, run:viewRun, settings:viewSettings};
+                 cues:viewCues, cuebook:viewCueBook, logistics:viewLogistics, run:viewRun, settings:viewSettings};
   const v = document.getElementById('view');
   v.innerHTML = (views[UI.view] || viewOverview)();
   if(UI.view === 'stage'){
@@ -1391,7 +1714,7 @@ function viewOverview(){
     <div class="kpi"><div class="k">${T('Scenes')}</div><div class="v">${scenes.length}</div><div class="s">${pl(S.acts.length,'act')} · ${scenes.reduce((n,s)=>n+ (parseInt(s.duration)||0),0)} ${T('min staged')}</div></div>
     <div class="kpi"><div class="k">${T('Company')}</div><div class="v">${people}</div><div class="s">${pl(S.cast.length,'track')} · ${S.cast.length - people + S.cast.filter(c=>/\/|&/.test(c.role)).length} ${T('doubling')}</div></div>
     <div class="kpi"><div class="k">${T('Props tracked')}</div><div class="v">${S.props.length}</div><div class="s">${notReady} ${T('need attention')}</div></div>
-    <div class="kpi"><div class="k">${T('Cues')}</div><div class="v">${S.cues.length}</div><div class="s">${T('sound')} ${S.cues.filter(c=>c.type==='SFX').length} · ${T('light')} ${S.cues.filter(c=>c.type==='LFX').length} · ${T('prop')} ${S.cues.filter(c=>c.type==='PROP').length}</div></div>
+    <div class="kpi"><div class="k">${T('Cues')}</div><div class="v">${S.cues.length}</div><div class="s">${T('sound')} ${S.cues.filter(c=>c.type==='SFX').length} · ${T('light')} ${S.cues.filter(c=>c.type==='LFX').length} · ${T('prop')} ${S.cues.filter(c=>c.type==='PROP').length} · ${T('screen')} ${S.cues.filter(c=>c.type==='SCR').length}</div></div>
   </div>`;
 
   const running = scenes.map(s=>{
@@ -1703,7 +2026,7 @@ function viewStage(){
           <div class="sec">${T('Cues · {n}', {n:sceneCues.length})}</div>
           ${sceneCues.length ? sceneCues.map(c=>`<div class="cue-mini">
             <span class="no">${cueLabel(c)}</span>
-            <span class="tx">${esc(c.desc)}<br><span class="dim2" style="font-size:10.5px">${T(c.trig)} · ${esc(c.dur||'—')}</span></span>
+            <span class="tx">${esc(c.desc)}<br><span class="dim2" style="font-size:10.5px">${T(c.trig)} · ${esc(c.dur||'—')}</span>${c.mv?`<br><span class="dim2" style="font-size:10.5px">↳ ${esc(c.mv)}</span>`:''}</span>
           </div>`).join('') : `<div class="empty" style="padding:16px 0">${T('No cues logged for this scene.')}</div>`}
         </div>
       </div>
@@ -1825,10 +2148,11 @@ function viewProps(){
    8. VIEW — SOUND & LIGHT CUE LIBRARY
    ================================================================== */
 function cueRow(c){
+  const scr = c.type==='SCR' ? `<select class="sel" data-k="cue" data-i="${c.id}" data-f="scr" style="width:104px;margin-right:8px">${SCR_GROUPS.map(g=>`<option ${c.scr===g?'selected':''}>${g}</option>`).join('')}</select>` : '';
   return `<tr>
     <td style="width:74px"><span class="badge ${TYPES[c.type].cls}">${cueLabel(c)}</span></td>
     <td style="width:96px;font-size:11.5px" class="mono dim">${sceneTag(c.scene)}</td>
-    <td style="min-width:260px"><input class="inp flat" data-k="cue" data-i="${c.id}" data-f="desc" value="${esc(c.desc)}"></td>
+    <td style="min-width:260px">${scr}<input class="inp flat" data-k="cue" data-i="${c.id}" data-f="desc" value="${esc(c.desc)}"></td>
     <td style="width:150px"><select class="sel" data-k="cue" data-i="${c.id}" data-f="trig" data-rerender>
       ${TRIGGERS.map(t=>`<option value="${t}" ${c.trig===t?'selected':''}>${T(t)}</option>`).join('')}
     </select></td>
@@ -1838,7 +2162,7 @@ function cueRow(c){
 }
 
 function viewCues(){
-  const groups = [['SFX','Sound cues'],['LFX','Lighting cues'],['PROP','Prop cues']];
+  const groups = [['SFX','Sound cues'],['LFX','Lighting cues'],['PROP','Prop cues'],['SCR','LED screen cues']];
   const body = groups.map(([type,label])=>{
     const list = cueList().filter(c=>c.type===type);
     return `<div class="card flush" style="margin-bottom:14px">
@@ -1861,7 +2185,8 @@ function viewCues(){
     <div class="card">
       <div class="sec">${T('Add a cue')}</div>
       <div style="display:flex;gap:10px;flex-wrap:wrap">
-        <select class="sel" id="ncq-type" style="width:120px"><option value="SFX">${T('Sound')}</option><option value="LFX">${T('Light')}</option><option value="PROP">${T('Prop')}</option></select>
+        <select class="sel" id="ncq-type" style="width:120px"><option value="SFX">${T('Sound')}</option><option value="LFX">${T('Light')}</option><option value="PROP">${T('Prop')}</option><option value="SCR">${T('Screen')}</option></select>
+        <select class="sel" id="ncq-scr" style="width:110px"><option value="Main">${T('Main')}</option><option value="Side">${T('Side')}</option><option value="Portable">${T('Portable')}</option></select>
         <select class="sel" id="ncq-scene" style="width:220px">${sceneList().map(s=>`<option value="${s.id}">${sceneTag(s.id)} · ${esc(s.title)}</option>`).join('')}</select>
         <input class="inp" id="ncq-desc" placeholder="${T('What happens on this cue')}" style="flex:1;min-width:220px">
         <select class="sel" id="ncq-trig" style="width:170px">${TRIGGERS.map(t=>`<option value="${t}">${T(t)}</option>`).join('')}</select>
@@ -1875,6 +2200,129 @@ function viewCues(){
 /* ==================================================================
    9. VIEW — CUE SHEET (execution order)
    ================================================================== */
+function tokensOf(str){
+  return String(str||'').toLowerCase().replace(/[^a-z0-9 ]/g,' ')
+    .split(/\s+/).filter(w=>w.length>2 && !['the','and','for','with','into','light'].includes(w));
+}
+function buyOwner(b){
+  const tk = tokensOf(b.name);
+  return S.props.find(p=>{
+    const pt = tokensOf(p.name);
+    return tk.some(w=>pt.includes(w));
+  });
+}
+function wardrobeTrack(w){
+  const parts = w.character.toLowerCase().split(/[\/&]/)
+    .map(x=>x.trim().replace(/s$/,'')).filter(Boolean);
+  return S.cast.find(c=>{
+    const role = c.role.toLowerCase();
+    return parts.some(pt=>role.includes(pt) || pt.includes(role.split(/[\/&]/)[0].trim().replace(/s$/,'')));
+  });
+}
+
+const GENDER_LABEL = {f:'female', m:'male', e:'either', '?':'unmarked'};
+function companyMatch(character){
+  const parts = String(character||'').toLowerCase().split(/[\/&]/).map(x=>x.trim().replace(/s$/,'')).filter(Boolean);
+  return S.company.find(y=>{
+    const ys = y.character.toLowerCase();
+    return parts.some(pt=>ys.includes(pt) || pt.includes(ys));
+  });
+}
+
+function viewLogistics(){
+  const buy = S.buy || [];
+  const wardrobe = S.wardrobe || [];
+  const done = buy.filter(b=>b.done).length;
+  const inPlan = buy.filter(b=>buyOwner(b)).length;
+
+  const missingProps = S.props.filter(p=>!buy.some(b=>buyOwner(b)===p));
+  const unmappedBuy = buy.filter(b=>!buyOwner(b));
+  const company = S.company || [];
+  const fN = company.filter(y=>y.g==='f').length;
+  const mN = company.filter(y=>y.g==='m').length;
+  const eN = company.filter(y=>y.star || y.g==='e').length;
+  const noCostume = company.filter(y=>!wardrobe.some(w=>companyMatch(w.character)===y));
+  const noPerson = company.filter(y=>!y.performer);
+
+  const cRows = company.map(y=>{
+    const onPlan = !!wardrobeTrack({character:y.character});
+    return `<div class="crow">
+      <span class="who">${esc(y.character)}${y.star?'<s>✻</s>':''}</span>
+      <span class="gchip ${esc(String(y.g||'?'))}">${y.g ? T(GENDER_LABEL[y.g]) : '—'}</span>
+      <span class="ppl${y.performer?'':' todo'}">${y.performer?esc(y.performer):T('no name yet')}${onPlan?' <span class="planpin">· '+T('in plan')+'</span>':''}${y.staged==='on'?'<span class="won">'+T('on stage')+'</span>':''}</span>
+      ${y.note?`<div class="conote"><b>${T('note')}</b>${esc(y.note)}</div>`:''}
+    </div>`;
+  }).join('');
+
+  const untracked = wardrobe.filter(w=>!wardrobeTrack(w));
+  const castWithout = S.cast.filter(c=>!wardrobe.some(w=>wardrobeTrack(w)===c));
+
+  const buyRows = buy.map(b=>`<div class="buyrow${b.done?' on':''}" data-buy="${b.id}">
+      <span class="boxn">${b.done?'✓':''}</span>
+      <span class="no">${b.no}</span>
+      <span class="nm">${esc(b.name)}</span>
+      <span class="tag">${b.done?T('sourced'):''}</span>
+    </div>`).join('');
+
+  const wRows = wardrobe.map(w=>`<div class="wrow">
+      <div>
+        <div class="who">${esc(w.character)}</div>
+        <div class="perf">${w.performer?esc(w.performer):'— '+T('uncast')+' —'}</div>
+        <div class="grp">${esc(w.group)}${wardrobeTrack(w)?' · '+T('in plan'):''}</div>
+      </div>
+      <div class="look">
+        <div><b>${T('outfit')}</b>${esc(w.outfit||'—')}</div>
+        ${w.hair?`<div><b>${T('hair')}</b>${esc(w.hair)}</div>`:''}
+        ${w.acc?`<div><b>${T('acc')}</b>${esc(w.acc)}</div>`:''}
+      </div>
+    </div>`).join('');
+
+  const more = n => T('and {n} more.', {n});
+  return `<div class="wrap">
+    <div class="pagehead">
+      <div><div class="sec">${T('Production office')}</div><div class="h2">${T('Buy list & wardrobe')}</div>
+      <div class="desc">${T('{props} props to source · {done} already got · {costumes} costumes on the sheet',
+        {props:buy.length, done, costumes:wardrobe.length})}</div></div>
+    </div>
+
+    <div class="card" style="padding:20px 22px">
+      <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:6px">
+        <div class="sec">${T('Props to buy')}</div>
+        <div class="dash">${done} / ${buy.length} ${T('sourced')}${done?` · ${T('{n} left', {n:buy.length-done})}`:''}</div>
+      </div>
+      <div class="dim2" style="font-size:11.5px;margin-bottom:10px">${T('From the production buy list. Tap a line when it is in the building.')}</div>
+      ${buyRows}
+    </div>
+
+    <div class="card" style="padding:20px 22px">
+      <div class="sec" style="margin-bottom:10px">${T('Gap check — paperwork vs plan')}</div>
+      <div class="gaprow">${T('{n}/{total} of the buy list shares a word with a prop already tracked in a scene.', {n:inPlan, total:buy.length})}${missingProps.length?` ${T('The plan carries {n} props that nobody put on the buy list: {names}.', {n:missingProps.length, names:missingProps.map(p=>esc(p.name)).join(', ')})}`:''}</div>
+      ${unmappedBuy.length?`<div class="gaprow">${T('Not tied to any scene yet: {names}', {names:unmappedBuy.slice(0,8).map(b=>esc(b.name)).join(', ')})}${unmappedBuy.length>8?' '+more(unmappedBuy.length-8):'.'}</div>`:''}
+      <div class="gaprow">${T('Wardrobe names {n} characters; {m} sit on a cast track in the plan', {n:wardrobe.length, m:wardrobe.length-untracked.length})}${untracked.length?`, ${T('{n} do not: {names}', {n:untracked.length, names:untracked.slice(0,7).map(w=>esc(w.character)).join(', ')})}${untracked.length>7?' '+more(untracked.length-7):'.'}`:'.'}</div>
+      ${castWithout.length?`<div class="gaprow">${T('Tracks the costume sheet has nothing for: {names}.', {names:castWithout.map(c=>esc(c.role)).join(', ')})}</div>`:''}
+      ${noCostume.length?`<div class="gaprow">${T('Company parts with no costume line on the sheet: {names}.', {names:noCostume.map(y=>esc(y.character)).join(', ')})}</div>`:''}
+      ${noPerson.length?`<div class="gaprow">${T('Parts still uncast in the paperwork: {names}.', {names:noPerson.map(y=>esc(y.character)).join(', ')})}</div>`:''}
+    </div>
+
+    <div class="card" style="padding:20px 22px">
+      <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:8px">
+        <div class="sec">${T('Company — cast of characters')}</div>
+        <div class="dash">${T('{n} parts · {f}♀ · {m}♂', {n:company.length, f:fN, m:mN})}${eN?` · ${T('{n} either', {n:eN})}`:''}</div>
+      </div>
+      <div class="dim2" style="font-size:11px;margin-bottom:8px">${T("From the script's cast page. ✻ marks a part the script allows to be played by an actor of either gender.")}</div>
+      ${cRows}
+    </div>
+
+    <div class="card" style="padding:20px 22px">
+      <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:8px">
+        <div class="sec">${T('Wardrobe')}</div>
+        <div class="dash">${untracked.length ? T('{n} not in the plan', {n:untracked.length}) : T('all accounted for')}</div>
+      </div>
+      ${wRows}
+    </div>
+  </div>`;
+}
+
 function viewCueBook(){
   let lastScene = null;
   const rows = cueList().map((c,i)=>{
@@ -1887,7 +2335,7 @@ function viewCueBook(){
     return head + `<tr style="${done?'opacity:.45':''}">
       <td style="width:70px"><span class="badge ${TYPES[c.type].cls}">${cueLabel(c)}</span></td>
       <td style="width:60px" class="mono dim2">${sceneTag(c.scene)}</td>
-      <td style="min-width:280px">${first?'<div class="cue-print-scene">'+sceneTag(c.scene)+' · '+esc(sceneTitle(c.scene))+' — '+esc((sceneOf(c.scene)||{}).duration||'')+'</div>':''}<div style="font-size:13px;line-height:1.4">${esc(c.desc)}</div>
+      <td style="min-width:280px">${first?'<div class="cue-print-scene">'+sceneTag(c.scene)+' · '+esc(sceneTitle(c.scene))+' — '+esc((sceneOf(c.scene)||{}).duration||'')+'</div>':''}<div class="cue-desc">${c.scr?`<span class="scr-tag">${esc(c.scr)}</span>`:''}${esc(c.desc)}</div>
         ${c.note?`<div class="dim2" style="font-size:10.5px;margin-top:2px">${esc(c.note)}</div>`:''}</td>
       <td style="width:130px" class="dim" >${T(c.trig)}</td>
       <td style="width:64px" class="mono dim2">${esc(c.dur||'—')}</td>
@@ -1929,6 +2377,7 @@ function jumpRunScene(dir){
   let si = sceneIdx(cur.scene) + dir;
   while(si >= 0 && si < scenes.length && !list.some(c=>c.scene===scenes[si].id)) si += dir;
   if(si < 0 || si >= scenes.length){ toast(T(dir > 0 ? 'Last scene with cues.' : 'First scene with cues.')); return; }
+  if(UI.playing) stopPlay(true);
   const fi = list.findIndex(c=>c.scene===scenes[si].id);
   const fromScene = cur.scene;
   UI.runIdx = Math.max(0, fi);
@@ -1937,8 +2386,40 @@ function jumpRunScene(dir){
   render();
 }
 
-function liveFloor(sceneId, small){
-  const placed = onStage(sceneId);
+/* ---------- playback: let the book run itself ---------- */
+function playTick(){
+  playTimer = null;
+  if(!UI.playing || UI.view !== 'run') return;
+  const list = cueList();
+  if(!list.length || (UI.runIdx || 0) >= list.length) return;
+  const c = list[UI.runIdx];
+  playTimer = setTimeout(()=>{
+    playTimer = null;
+    if(!UI.playing || UI.view !== 'run') return;
+    goNext();
+    playTick();
+  }, (cueSeconds(c) + 0.4) * 1000);
+}
+
+function startPlay(){
+  if(UI.playing) return;
+  UI.playing = true;
+  render();
+  playTick();
+}
+
+function stopPlay(silent){
+  UI.playing = false;
+  if(playTimer){ clearTimeout(playTimer); playTimer = null; }
+  if(!silent) render();
+}
+
+function togglePlay(){
+  if(UI.playing) stopPlay(); else startPlay();
+}
+
+function liveFloor(sceneId, small, pts){
+  const placed = pts ? ptsList(pts) : onStage(sceneId);
   const marks  = pmarksIn(sceneId);
   const toks = placed.map(p=>{
     const a = appOf(sceneId, p.cast.id);
@@ -1955,6 +2436,14 @@ function liveFloor(sceneId, small){
     return `<span class="lprop" style="left:${v.x}%;top:${v.y}%;transform:${anchor}">${esc(nm)}</span>`;
   }).join('');
   return `<div class="floorwrap${small?' small':''}${UI.face==='u'?' up':''}"${small?'':' id="live-main"'}>${toks}${prs}</div>`;
+}
+
+function deltaFromPts(pts, toId){
+  const toIds = new Set(onStage(toId).map(p=>p.cast.id));
+  return {
+    enters: [...toIds].filter(id=>!pts[id]).map(id=>castOf(id).role),
+    exits:  Object.keys(pts).filter(id=>!toIds.has(id)).map(id=>castOf(id).role)
+  };
 }
 
 function blockingDelta(fromId, toId){
@@ -1979,6 +2468,7 @@ function viewRun(){
   if(!UI.started){ UI.started = Date.now(); saveUI(); }
 
   if(idx >= list.length){
+    if(UI.playing){ UI.playing = false; if(playTimer){ clearTimeout(playTimer); playTimer = null; } }
     return `<div class="wrap" style="max-width:760px">
       <div class="gostage" style="text-align:center;padding:60px 30px">
         <div class="now">${T('CURTAIN DOWN')}</div>
@@ -1996,16 +2486,25 @@ function viewRun(){
   const next = list[idx+1];
   const sc   = sceneOf(cue.scene);
   const act  = S.acts.find(a=>a.id===sc.act);
-  const placed = onStage(cue.scene);
-  const wings  = offStage(cue.scene);
+  const pts    = cuePtsFor(cue.scene, idx);
+  applyPathEnds(pts, cue.scene, idx);
+  const placed = ptsList(pts);
+  const wings  = S.cast.filter(c=>!pts[c.id]);
   const checked = placed.filter(p=>{ const a = appOf(cue.scene, p.cast.id); return a && a.set; }).length;
   const nScene = sceneList()[sceneIdx(cue.scene) + 1];
-  const delta = nScene ? blockingDelta(cue.scene, nScene.id) : null;
+  const delta = nScene ? deltaFromPts(pts, nScene.id) : null;
   const done = UI.executed.slice().reverse().slice(0,5);
   const pathCount = placed.filter(p=>{
     const a = appOf(cue.scene, p.cast.id);
     return a && Array.isArray(a.path) && a.path.length;
   }).length;
+  const movesHere = cue.mv ? compileDirections(cue.mv, Object.keys(pts)) : [];
+  const movesOk  = movesHere.filter(x=>x.ok).length;
+
+  /* animate the floor from wherever it was standing at the previous cue */
+  const runKey = cue.scene + '@' + idx;
+  if(lastRun && lastRun.key !== runKey) pendingFrom = lastRun.pts;
+  lastRun = {key:runKey, pts};
 
   return `<div class="wrap live">
     <div class="livehead">
@@ -2035,7 +2534,7 @@ function viewRun(){
           </span>
         </div>
         ${pathCount ? `<div class="nextline" style="margin-top:2px"><span class="k">${T('PATHS')}</span><span>${pathCount === 1 ? T('One actor follows a recorded path.') : T('{n} actors follow a recorded path.', {n:pathCount})}</span></div>` : ''}
-        ${liveFloor(cue.scene)}
+        ${liveFloor(cue.scene, false, pts)}
         <div class="setrow">
           ${placed.map(p=>{
             const a = appOf(cue.scene, p.cast.id);
@@ -2049,7 +2548,7 @@ function viewRun(){
         <div class="card">
           <div class="sec">${T('Standby')}${next?' · '+cueLabel(next):''}</div>
           ${next?`<div class="badge ${TYPES[next.type].cls}" style="margin-bottom:8px">${T(TYPES[next.type].label).toUpperCase()}</div>
-            <div style="font-size:15px;line-height:1.45;margin:6px 0 8px">${esc(next.desc)}</div>
+            <div style="font-size:15px;line-height:1.45;margin:6px 0 8px">${next.scr?`<span class="scr-tag">${esc(next.scr)}</span>`:''}${esc(next.desc)}</div>
             <div class="dim2" style="font-size:11px">${T(next.trig)} · ${esc(next.dur||'—')} · ${T('scene {tag}', {tag:sceneTag(next.scene)})}</div>
             <div class="dim2" style="font-size:11px;margin-top:8px">${T('{n} after this one', {n:pl(list.length-idx-1,'cue')})}</div>`
             :`<div class="dim" style="font-size:13px">${T('Last cue of the show. Stand by for the call.')}</div>`}
@@ -2064,9 +2563,14 @@ function viewRun(){
         <div class="card">
           <div class="sec">${T('Now cueing')}</div>
           <div class="badge ${TYPES[cue.type].cls}">${T(TYPES[cue.type].label).toUpperCase()}</div>
-          <div style="font-size:15px;line-height:1.45;margin:8px 0 6px">${esc(cue.desc)}</div>
+          <div style="font-size:15px;line-height:1.45;margin:8px 0 6px">${cue.scr?`<span class="scr-tag">${esc(cue.scr)}</span>`:''}${esc(cue.desc)}</div>
           <div class="dim2" style="font-size:11px">${T(cue.trig)} · ${esc(cue.dur||'—')}</div>
           ${cue.note?`<div class="dim" style="font-size:11.5px;margin-top:8px;line-height:1.5">${esc(cue.note)}</div>`:''}
+          <div style="margin-top:13px;border-top:1px solid var(--line);padding-top:10px">
+            <div style="font:9px/1 var(--mono);letter-spacing:.16em;color:var(--dim2);margin-bottom:6px">${T('BLOCKING ON THIS CUE')}</div>
+            <input class="inp" style="font-size:11.5px" data-k="cue" data-i="${cue.id}" data-f="mv" value="${esc(cue.mv||'')}" placeholder="${T('Gerda crosses to downstage left')}">
+            <div class="dim2" style="font-size:10.5px;margin-top:6px">${cue.mv ? (movesOk ? T('Moves the floor on the GO.') : T('No name in that line matches this scene.')) : T('Empty — nobody moves when this cue goes.')}</div>
+          </div>
         </div>
 
         ${nScene?`<div class="card">
@@ -2089,6 +2593,7 @@ function viewRun(){
     <div class="livefoot">
       <button class="gobtn" data-act="go">GO${next?' <span style="font-size:11px;font-weight:500;letter-spacing:.04em;opacity:.72">→ '+cueLabel(next)+'</span>':''}</button>
       <div class="livbar">
+        <button class="btn${UI.playing ? ' primary' : ''}" data-act="play">${UI.playing ? T('❚❚ Pause the book') : T('▶ Play the book')}</button>
         <button class="btn" data-act="runprev">◀ ${T('Previous scene')}</button>
         <button class="btn" data-act="back">↩ ${T('Back one cue')}</button>
         <button class="btn" data-act="runnext">${T('Next scene')} ▶</button>
@@ -2120,6 +2625,7 @@ function clearRunAnimation(){
 function resetRunMotion(){
   clearRunAnimation();
   runScene = null;
+  pathKey = null;
 }
 function liveTokenEl(id){ return document.querySelector('#live-main .ltok[data-id="' + id + '"]'); }
 function setRunPosition(id, p){
@@ -2128,7 +2634,10 @@ function setRunPosition(id, p){
   if(el){ const v = tf(p.x, p.y); el.style.left = v.x + '%'; el.style.top = v.y + '%'; }
 }
 function applyRunPositions(){
+  const cue = currentRunCue();
+  const moved = cue ? cueMovedIds(cue.scene, UI.runIdx || 0) : null;
   Object.keys(runPositions).forEach(id=>{
+    if(moved && moved.has(id)) return;
     const el = liveTokenEl(id);
     if(el){ const p = runPositions[id], v = tf(p.x, p.y); el.style.left = v.x + '%'; el.style.top = v.y + '%'; }
   });
@@ -2139,18 +2648,31 @@ function countRunPaths(scene){
     return a && Array.isArray(a.path) && a.path.length;
   }).length;
 }
-function playRunPaths(scene){
+/* which recorded paths the run board walks at this cue: on the first cue of the
+   scene, and only for actors no cue line has moved since the scene began */
+function pathPlayableIds(cue, force){
+  if(!cue) return [];
+  if(!force && !isSceneEntryCue(cue)) return [];
+  const upto = UI.runIdx || 0;
+  const moved = cueMovedIds(cue.scene, upto);
+  const pts = cuePtsFor(cue.scene, upto);
+  return Object.keys(pts).filter(id=>{
+    const a = appOf(cue.scene, id);
+    return a && Array.isArray(a.path) && a.path.length && !moved.has(id);
+  });
+}
+function playRunPaths(scene, ids){
   clearRunAnimation();
   runScene = scene;
+  const from = cuePtsFor(scene, UI.runIdx || 0);
   const movers = [];
-  onStage(scene).forEach(p=>{
-    runPositions[p.cast.id] = {x:p.x, y:p.y};
-    const a = appOf(scene, p.cast.id);
-    const pts = a && Array.isArray(a.path) ? a.path : [];
-    if(pts.length){
-      movers.push({id:p.cast.id, start:{x:p.x, y:p.y},
-                   pts:pts.map(q=>({x:q.x, y:q.y})), delay:movers.length * 140});
-    }
+  (ids || []).forEach(id=>{
+    const a = appOf(scene, id);
+    if(!a || !Array.isArray(a.path) || !a.path.length) return;
+    const start = from[id] || {x:50, y:46};
+    runPositions[id] = {x:start.x, y:start.y};
+    movers.push({id, start:{x:start.x, y:start.y},
+                 pts:a.path.map(q=>({x:q.x, y:q.y})), delay:movers.length * 140});
   });
   if(!movers.length){ applyRunPositions(); return 0; }
   const now = Date.now(), segMs = 850;
@@ -2182,15 +2704,24 @@ function playRunPaths(scene){
 }
 function syncRunMotion(){
   const cue = currentRunCue();
-  if(!cue){ clearRunAnimation(); runScene = null; return; }
-  if(runScene !== cue.scene){ playRunPaths(cue.scene); }
-  else { applyRunPositions(); }
+  if(!cue){ clearRunAnimation(); runScene = null; pathKey = null; return; }
+  const key = cue.scene + '@' + (UI.runIdx || 0);
+  if(runScene !== cue.scene || pathKey !== key){
+    const replay = replayArmed; replayArmed = false;
+    const ids = pathPlayableIds(cue, replay);
+    pathKey = key;
+    if(ids.length){ playRunPaths(cue.scene, ids); }
+    else { clearRunAnimation(); runScene = cue.scene; }
+  } else {
+    applyRunPositions();
+  }
 }
 function replayRunPaths(){
   const cue = currentRunCue();
   if(!cue) return;
   if(!countRunPaths(cue.scene)){ toast(T('No recorded paths in this scene.')); return; }
   resetRunMotion();
+  replayArmed = true;
   render();
 }
 
@@ -2434,10 +2965,12 @@ function addProp(){
 function addCue(){
   const desc = document.getElementById('ncq-desc').value.trim();
   if(!desc){ toast(T('Describe what happens on the cue.')); return; }
-  S.cues.push({id:uid('q'), type:document.getElementById('ncq-type').value,
+  const type = document.getElementById('ncq-type').value;
+  S.cues.push({id:uid('q'), type,
     scene:document.getElementById('ncq-scene').value, desc,
     trig:document.getElementById('ncq-trig').value,
-    dur:document.getElementById('ncq-dur').value.trim(), note:''});
+    dur:document.getElementById('ncq-dur').value.trim(),
+    scr: type==='SCR' ? document.getElementById('ncq-scr').value : '', note:''});
   save(); render(); toast(T('Cue added.'));
 }
 
@@ -2446,6 +2979,9 @@ function startRun(fromIdx){
   UI.runIdx = fromIdx || 0;
   UI.executed = [];
   UI.started = Date.now();
+  lastRun = null;
+  UI.playing = false;
+  if(playTimer){ clearTimeout(playTimer); playTimer = null; }
   go('run');
 }
 
@@ -2463,6 +2999,7 @@ function goNext(){
 function goBack(){
   const list = cueList();
   if(!UI.runIdx) return;
+  if(UI.playing) stopPlay(true);
   const fromScene = list[UI.runIdx].scene;
   UI.runIdx--;
   UI.executed = UI.executed.slice(0, UI.runIdx);
@@ -2517,6 +3054,7 @@ document.addEventListener('click', e=>{
     else if(act==='lineup') lineUp();
     else if(act==='runmove') runDirections();
     else if(act==='undorun') undoRun();
+    else if(act==='play') togglePlay();
     else if(act==='runprev') jumpRunScene(-1);
     else if(act==='runnext') jumpRunScene(1);
     else if(act==='go') goNext();
@@ -2541,10 +3079,24 @@ document.addEventListener('click', e=>{
     toast(T(UI.auto ? 'Auto-move on — the cast walks to their marks.' : 'Auto-move off.'));
     return;
   }
+  if(el.dataset.buy){
+    const b = S.buy.find(x=>x.id===el.dataset.buy);
+    if(b){ b.done = !b.done; save(); render(); }
+    return;
+  }
+
   if(el.dataset.setactor){
     const sceneId = el.dataset.setscene || UI.scene;
-    const a = appOf(sceneId, el.dataset.setactor);
-    if(a){ a.set = !a.set; save(); render(); }
+    const id = el.dataset.setactor;
+    let a = appOf(sceneId, id);
+    if(!a){
+      const p = cuePtsFor(sceneId, Math.max(0, UI.runIdx || 0))[id];
+      a = {scene:sceneId, cast:id, on:true, x:(p ? p.x : 50), y:(p ? p.y : 46), set:true};
+      S.apps.push(a);
+    } else {
+      a.set = !a.set;
+    }
+    save(); render();
     return;
   }
   if(el.dataset.clearset){
@@ -2654,6 +3206,13 @@ document.addEventListener('change', e=>{
     return;
   }
 
+  if(el.dataset.k==='cue' && el.dataset.f==='mv'){
+    const sceneId = (cueList()[UI.runIdx||0] || {}).scene;
+    if(sceneId) lastRun = null;   /* replay from the top of the scene */
+    render();
+    return;
+  }
+
   if(el.id==='file'){
     const file = el.files && el.files[0];
     if(!file) return;
@@ -2751,7 +3310,7 @@ let tokDrag = null;
 let selected = null;
 let pathMode = null;
 const moveStack = [];
-let runScene = null, runAnim = null;
+let runScene = null, runAnim = null, pathKey = null, replayArmed = false;
 let runPositions = {};
 
 function rememberDelete(label, before, scene){
@@ -2943,10 +3502,14 @@ function dirCastIndex(){
   S.cast.forEach(c=>{
     idx.push([c.name.toLowerCase(), c]);
     c.role.toLowerCase().split(/[\/,&／，]+|\band\b|和|、|及|与/).forEach(pt=>{
-      let t = pt.trim();
+      const t = pt.trim();
       if(t.length > 1){
         idx.push([t, c]);
         if(t.indexOf('the ') === 0) idx.push([t.slice(4).trim(), c]);
+        /* single words too, so "the robber girl" can find Little Robber Girl */
+        t.split(/\s+/).forEach(w=>{
+          if(w.length > 1 && !['the','of','a','an'].includes(w)) idx.push([w, c]);
+        });
       }
     });
   });
@@ -2956,11 +3519,38 @@ function dirCastIndex(){
 function dirMatch(text){
   const found = [];
   let rest = ' ' + text.toLowerCase().replace(/[’']s\b/g, '') + ' ';
+
+  /* exact names and role parts first */
   dirCastIndex().forEach(([key,c])=>{
     if(found.indexOf(c.id) >= 0) return;
     const esc = key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     const re = new RegExp('(^|[^a-z])' + esc + '([^a-z]|$)');
     if(re.test(rest)){ found.push(c.id); rest = rest.replace(re, '$1 '); }
+  });
+
+  /* then partial roles — “the robber girl” finds Little Robber Girl,
+     “the old woman” finds Old Woman of the Garden */
+  S.cast.forEach(c=>{
+    if(found.indexOf(c.id) >= 0) return;
+    const words = c.role.toLowerCase().split(/[\/,&]+/)
+      .flatMap(w=>w.trim().split(/\s+/))
+      .filter(w=>w && !['the','of','a','an'].includes(w));
+    let best = null;
+    words.forEach((_, i)=>{
+      for(let j = words.length; j > i; j--){
+        const seq = words.slice(i, j);
+        if(seq.length < 2) continue;
+        const esc = seq.join(' ').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        if(new RegExp('(^|[^a-z])' + esc + '([^a-z]|$)').test(rest)){
+          if(!best || seq.length > best.length) best = seq;
+          break;
+        }
+      }
+    });
+    if(best){
+      found.push(c.id);
+      rest = rest.replace(best.join(' '), ' ');
+    }
   });
   return found;
 }
@@ -2991,7 +3581,7 @@ function dirIntent(text){
   return {exit, enter, row, col, any: row != null || col !== 0};
 }
 
-function compileDirections(raw){
+function compileDirections(raw, stageIds){
   const lines = raw.split(/[\n\r;]+/).map(x=>x.trim().replace(/^[-•*\u2022]\s*/,'').replace(/^\d+[\.\)]\s*/,'')).filter(Boolean);
   return lines.map(line=>{
     const lower = line.toLowerCase();
@@ -2999,7 +3589,7 @@ function compileDirections(raw){
                 || /(所有人|全体|大家|全部|全员|剧组)/.test(lower);
     if(whole){
       const it = dirIntent(line);
-      const ids = onStage(UI.scene).map(p=>p.cast.id);
+      const ids = stageIds ? stageIds.slice() : onStage(UI.scene).map(p=>p.cast.id);
       if(it.exit) return {line, ids, mode:'exit', ok:true};
       if(/\b(marks|mark|places|reset|arrange|tidy|line up)\b/.test(lower) || /(回位|归位|就位|标记点|集合|排位|整理)/.test(lower)) return {line, ids, mode:'layout', ok:true};
       return {line, ids, mode:'move', row: it.row != null ? it.row : 46, col: it.col, ok:true};

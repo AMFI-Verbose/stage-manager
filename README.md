@@ -18,7 +18,7 @@ right now?" sits in one view:
 - **Paths** — when the scene has recorded movement paths, the floor header shows the count and a
   **Replay movement** button; the actors with paths follow them when the scene begins.
 - **Wings** — everyone who is off stage right now, so you know who is waiting.
-- **Standby** — the next cue with its type (SQ / LX / PQ), trigger and duration, plus a **THEN**
+- **Standby** — the next cue with its type (SQ / LX / PQ / SC), trigger and duration, plus a **THEN**
   list of the two or three cues after it.
 - **Now cueing** — the cue you called, with its note.
 - **Next scene** — the oncoming scene's floor plan plus explicit **ENTERS / EXITS** lists,
@@ -61,9 +61,12 @@ and it applies to the run board too.
 **Props** — quantity, status (Ready / In use / Needs work / Missing / Struck), location, and the
 scenes that call them.
 
-**Sound & light** — all SFX and LFX cues, with triggers and durations.
+**Cue library** — all SFX, LFX, prop and LED screen cues, with triggers and durations. Screen
+cues carry a group tag: **Main** backdrop, **Side** L/R screens, or **Portable** onstage panel.
 
-**Cue sheet** — a printable running order; cue numbers are generated per type (SQ / LX / PQ).
+**Cue sheet** — a printable running order; cue numbers are generated per type (SQ / LX / PQ / SC).
+The print drops the buttons and the ▸ column, folds each scene label into its first row, and
+fits the whole book on two A4 pages (verified with the full 62-cue Snow Queen).
 
 **Settings** — switch the interface between English (the default) and Simplified Chinese. The
 choice is saved in this browser; the show, the demo and imported files keep their original text.
@@ -95,11 +98,12 @@ The Snow Queen exits
 Everybody to marks
 ```
 
-Names resolve against roles and actors, doubling included — both `Reindeer` and `Snowflake`
+Names resolve against roles and actors, doubling included — both `Reindeer` and `Randolph`
 reach the same track, and articles are ignored, so `Snow Queen` and `The Snow Queen` both work.
-Places are `upstage / centre / downstage` × `left / right`, plus `enter`, `exit` and
-`to marks`. Lines the app cannot read stay in the log with a hint instead of guessing.
-**Undo run** reverts the whole batch at once.
+Partial roles work too: `the robber girl` finds *Little Robber Girl*, `the old woman` finds
+*Old Woman of the Garden*. Places are `upstage / centre / downstage` × `left / right`, plus
+`enter`, `exit` and `to marks`. Lines the app cannot read stay in the log with a hint instead
+of guessing. **Undo run** reverts the whole batch at once.
 
 Chinese directions use the same parser: `Gerda 走到左前`, `Kay 退场`, `所有人回位`. Position
 words are `前 / 中 / 后` × `左 / 右`, plus `上场`, `退场` and `回位`.
@@ -114,16 +118,81 @@ Select an actor on the Scenes & stage floor, then use **Movement paths**:
 
 The path starts from the actor's current mark. It is stored per scene and actor (up to 30 points),
 travels with Export / Import, and **Clear path** removes it. **Preview path** plays it in the stage
-editor. In **Run show**, when a scene begins, actors with a path are placed at their mark and follow
-it; auto-move handles the rest. GO within the same scene does not restart it, and **Replay movement**
-plays the current scene again. **Copy blocking from…** copies paths too.
+editor. **Copy blocking from…** copies paths too.
 
-## The demo show
+In **Run show**, when a scene begins, actors with a path are placed at their mark and follow it;
+auto-move handles the rest. GO within the same scene does not restart it, and **Replay movement**
+plays the current scene again.
 
-The Snow Queen — 5 acts, 11 scenes, 14 tracks (3 doubling roles), 13 props, 28 cues.
-Every block above can be edited in the app; the demo is just seeded on first load.
-**Reset** rebuilds it, and **Export / Import** move a production as JSON. Import asks before
-replacing the current show.
+Paths and cue blocking share the same floor, so one has to give way. A path is walked on the first
+cue of its scene, starting from wherever the book puts that actor on that cue. Its last point is
+where the actor stands for the rest of the scene — until a cue line moves them: the written cue
+always beats the recording, and from that cue on the floor follows the book. If the scene's own
+opening cue already moves the actor, there is nothing to walk and the path is skipped.
+
+## Blocking written into the book
+
+A scene is not one frozen picture. Every cue can carry its own blocking line, in the same
+language as above, and the floor moves as the cues go:
+
+```
+q3   Kay crosses to downstage right; the Troll exits upstage right
+q5   the Snow Queen enters from stage right; the Snow Queen to upstage centre
+q9   Kay exits; the Snow Queen exits
+```
+
+You write these in the run: the **Now cueing** card has a *Blocking on this cue* field, and
+anything you type takes effect the next time the floor redraws. The stage page lists each
+cue's beat under the cue text, so the plan reads as a sequence rather than a snapshot.
+
+Two rules make it trustworthy backstage:
+
+- **Replay, not drift.** The floor for cue *n* is rebuilt from the scene's author marks plus
+  every blocking line up to that cue. Go forward, go back, jump a scene — the same cue always
+  gives the same floor. Nothing accumulates, nothing needs saving.
+- **People can come and go mid-scene.** `enters` puts a body on the floor who was never in the
+  scene's cast list, `exits` takes one away, and `everybody to marks` resets the scene. The
+  wings list and the on-stage count follow along.
+
+**▶ Play the book** runs the whole show itself, using each cue's own duration as the beat
+(`loop` counts as 9 s, `—` as 7 s). Leave it on rehearsal speed and watch blocking resolve
+without touching anything; it pauses on end of show, on leaving the run, and on jumping scenes.
+Space still means GO, so you can drive it by hand whenever you like.
+
+Crossing cues animate: the floor remembers where it stood at the previous cue and walks
+everyone from there, so a cue that moves three people looks like a move rather than a cut.
+
+## Buy list & wardrobe
+
+Page 07 carries the production's own paperwork, typed in from the two sheets:
+
+- **Props to buy** — 27 lines in the order they appear on the buy list. Tap a line when the
+  thing is actually in the building; the header keeps the running total.
+- **Gap check** — reads the plan against the paperwork and says where they disagree: which
+  buy-list items share a word with a tracked prop, which tracked props nobody listed, which
+  wardrobe characters have no cast track, and which tracks the costume sheet has nothing for.
+- **Wardrobe** — 19 characters with performer, outfit, hair and jewellery, straight from the
+  costume sheet. Entries that also exist as a cast track are marked *in the plan*.
+
+- **Company** — the script's own cast page: 23 parts with the gender the script gives
+  them (8 female, 7 male, 7 marked * for either), the performer where the paperwork names
+  one, and a note of which parts already sit on a cast track. Parts with no name yet read
+  *no name yet* rather than guessing. Where this production departs from the printed
+  script — Blue Northern is played by Ellen on stage, not as the script's V.O. — the part
+  carries an **on stage** tag and a note, so the difference is recorded rather than silently
+  "corrected".
+
+Character spellings follow the costume sheet and the script: the boy is **Kai**, not Kay. Older saves are
+renamed on load, so nothing you typed is lost.
+
+Everything here saves with the show and rides along in **Export**, so the buy list and the
+blocking live in one file.
+
+## The seeded show
+
+The Snow Queen (Ruth Cantrell 1983 adaptation) — 2 acts, 9 scenes, 23 tracks, 31 props, 62 cues
+(18 sound, 10 light, 10 prop, 24 screen). Every block above can be edited in the app; the seed
+is just the starting book.
 
 ## Data
 
