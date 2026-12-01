@@ -15,7 +15,7 @@ right now?" sits in one view:
   blocking marks, props as small tags. Under it, a row of name chips — tap one to check that
   actor off as they arrive; the disc gets a green ring. `Clear checks` resets the scene.
 - **Wings** — everyone who is off stage right now, so you know who is waiting.
-- **Standby** — the next cue with its type (SQ / LX / PQ), trigger and duration, plus a **THEN**
+- **Standby** — the next cue with its type (SQ / LX / PQ / SC), trigger and duration, plus a **THEN**
   list of the two or three cues after it.
 - **Now cueing** — the cue you called, with its note.
 - **Next scene** — the oncoming scene's floor plan plus explicit **ENTERS / EXITS** lists,
@@ -56,9 +56,10 @@ and it applies to the run board too.
 **Props** — quantity, status (Ready / In use / Needs work / Missing / Struck), location, and the
 scenes that call them.
 
-**Sound & light** — all SFX and LFX cues, with triggers and durations.
+**Cue library** — all SFX, LFX, prop and LED screen cues, with triggers and durations. Screen
+cues carry a group tag: **Main** backdrop, **Side** L/R screens, or **Portable** onstage panel.
 
-**Cue sheet** — a printable running order; cue numbers are generated per type (SQ / LX / PQ).
+**Cue sheet** — a printable running order; cue numbers are generated per type (SQ / LX / PQ / SC).
 
 ## Moving people
 
@@ -87,7 +88,7 @@ The Snow Queen exits
 Everybody to marks
 ```
 
-Names resolve against roles and actors, doubling included — both `Reindeer` and `Snowflake`
+Names resolve against roles and actors, doubling included — both `Reindeer` and `Randolph`
 reach the same track, and articles are ignored, so `Snow Queen` and `The Snow Queen` both work.
 Partial roles work too: `the robber girl` finds *Little Robber Girl*, `the old woman` finds
 *Old Woman of the Garden*. Places are `upstage / centre / downstage` × `left / right`, plus
@@ -152,10 +153,11 @@ renamed on load, so nothing you typed is lost.
 Everything here saves with the show and rides along in **Export**, so the buy list and the
 blocking live in one file.
 
-## The demo show
+## The seeded show
 
-The Snow Queen — 5 acts, 11 scenes, 14 tracks (3 doubling roles), 13 props, 28 cues.
-Every block above can be edited in the app; the demo is just seeded on first load.
+The Snow Queen (Ruth Cantrell 1983 adaptation) — 2 acts, 9 scenes, 23 tracks, 31 props, 62 cues
+(18 sound, 10 light, 10 prop, 24 screen). Every block above can be edited in the app; the seed
+is just the starting book.
 
 ## Data
 
