@@ -57,8 +57,8 @@ and it applies to the run board too.
 scenes that call them.
 
 **Cue library** — all SFX, LFX, prop and LED screen cues, with triggers and durations. Screen
-cues carry a group tag (**Main** backdrop, **Side L**, **Side R**, or **Portable** onstage
-panel) and a slide ID such as `S8-M2`; the cue description states what the projection shows.
+cues carry a group tag (**Main** backdrop, **Side L**, or **Side R**) and a slide ID such as
+`S8-M2`; the cue description states what the projection shows.
 
 **Cue sheet** — a printable running order; cue numbers are generated per type (SQ / LX / PQ / SC).
 
@@ -157,8 +157,8 @@ blocking live in one file.
 ## The seeded show
 
 The Snow Queen (Ruth Cantrell 1983 adaptation) — 2 acts, 9 scenes, 23 tracks, 31 props, 70 cues
-(18 sound, 10 light, 10 prop, 32 screen). Each scene's **Projection & set design** card lists the
-Main backdrop PPT, side-screen content, portable panels, lighting, sound and set dressing. Every
+(18 sound, 10 light, 12 prop, 30 screen). Each scene's **Projection & set design** card lists the
+Main backdrop PPT, side-screen content, lighting, sound and set dressing. Every
 block above can be edited in the app; the seed is just the starting book.
 
 ## Data
