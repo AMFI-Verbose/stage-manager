@@ -431,7 +431,7 @@ const TYPES = {SFX:{label:'Sound',cls:'b-sfx',pfx:'SQ',dot:'var(--blue)'},
                LFX:{label:'Light',cls:'b-lfx',pfx:'LX',dot:'var(--amber)'},
                PROP:{label:'Prop',cls:'b-prop',pfx:'PQ',dot:'var(--green)'},
                SCR:{label:'Screen',cls:'b-scr',pfx:'SC',dot:'var(--purple)'}};
-const SCR_GROUPS = ['Main','Side','Portable'];
+const SCR_GROUPS = ['Main','Side L','Side R','Portable'];
 
 function seed(){
   const cast = [
@@ -467,23 +467,77 @@ function seed(){
 
   const scenes = [
     {id:'s1', act:'a1', no:'1', title:'Cottage, Court & Cave', duration:'12 min',
-     synopsis:'Grandmother tells the Snow Queen legend. Flashback: the vain Queen, the banished Goblin, the distortion mirror; splinters turn the Queen into the Snow Queen. Back to the cottage for the lullaby; the Queen appears in the window.'},
+     synopsis:'Grandmother tells the Snow Queen legend. Flashback: the vain Queen, the banished Goblin, the distortion mirror; splinters turn the Queen into the Snow Queen. Back to the cottage for the lullaby; the Queen appears in the window.',
+     dMain:'Slide S1-M1: cottage interior through a picture window, warm lamplight, falling snow outside. Flashback slides switch court (warm gold) and cave (dark, green).',
+     dSide:'Side screens mirror the flashbacks: court interior warm, cave texture dark; window apparition side.',
+     dPort:'Cave eyes panel USL (green bloodshot glow); portable window panel showing snowfall, then the Queen apparition.',
+     dLight:'Warm cottage wash, fireplace practicals; flashback gold → cold blue/silver transformation.',
+     dSound:'Baby crying offstage; cave brew bubbling; wind under the window apparition.',
+     dSet:'Rocking chair USL, mantel candles, cauldron cave USL, workbench; mirrors/scroll/baby doll business.'},
     {id:'s2', act:'a1', no:'2', title:'The Snowy Hill', duration:'7 min',
-     synopsis:'Snowball fight; a mirror splinter strikes Kai and he turns cruel. The crystal sleigh carries him off with the Snow Queen.'},
+     synopsis:'Snowball fight; a mirror splinter strikes Kai and he turns cruel. The crystal sleigh carries him off with the Snow Queen.',
+     dMain:'Slide S2-M1 (loop): village hill at dusk — snow cottages to frame left, grey-blue sky, drifting snow particles, distant fence line. Slide S2-M2 (on sleigh departure): full-frame blizzard sweep, horizontal white streaks, hill dissolves to whiteout; holds through Kai exit SR.',
+     dSide:'Side L: snow-heavy bare birches and low drift, falling snow, matched to M1. Side R: open slope and treeline where the sleigh enters SR; on M2 both sides flare white storm streaks.',
+     dPort:'No portable screens set. White cloth “snow cover” over the sleigh; two soft snow mounds DSL/DSR; snowball pile on the deck.',
+     dLight:'Cold blue hill wash with snowfall gobo; wind gusts lift white; departure cue: cold white top and blue side wash building to whiteout.',
+     dSound:'Huge wind gusts tossing Kai; wind + jingling bells Doppler from SR; mirror splinter zip; wind under the splinter strike.',
+     dSet:'Half-round hill: two dashed snow mounds, sleigh preset SR, muffler thrown down after the ride off.'},
     {id:'s3', act:'a1', no:'3', title:'The Conjure Woman Garden', duration:'10 min',
-     synopsis:'Talking flowers and the Conjure Woman; Cawtrina the Crow agrees to guide Gerda north.'},
+     synopsis:'Talking flowers and the Conjure Woman; Cawtrina the Crow agrees to guide Gerda north.',
+     dMain:'Slide S3-M1 (loop): enchanted blooming garden, saturated warm flowers, bees in the haze.',
+     dSide:'Side screens: foliage and flower-colour wings framing the gate.',
+     dPort:'Agate gate upstage centre; potted blooms; petal sets for the flower chorus.',
+     dLight:'Saturated warm bloom wash, soft bee haze.',
+     dSound:'Crow caw offstage; 20-second music lead-in; muffled blurred locating-spell music.',
+     dSet:'Garden gate US centre, flowers around the deck, panpipe spells.'},
     {id:'s4', act:'a1', no:'4', title:'The Frozen Pond, Lapland', duration:'8 min',
-     synopsis:'Prince Erik and Horace; border maps and the Ice Pact warning. Erik and Gerda swap disguises; Gerda heads for Aurora.'},
+     synopsis:'Prince Erik and Horace; border maps and the Ice Pact warning. Erik and Gerda swap disguises; Gerda heads for Aurora.',
+     dMain:'Slide S4-M1 (loop): frozen Lapland pond, blue ice reflections, low reeds.',
+     dSide:'Side wings: forest and ice reflections off the pond.',
+     dPort:'No portable screens; disguise coat and muffler swap.',
+     dLight:'Icy pond wash, gobo-blue on the Prince.',
+     dSound:'Wind howling; Blue Norther warning (staged on stage); gust as the maps toss in the air.',
+     dSet:'Pond half-round; map retrieved and read; coat/muffler exchange.'},
     {id:'s5', act:'a1', no:'5', title:'The Ice Wastes', duration:'6 min',
-     synopsis:'Kai dozes in the Queen sleigh; Blue Norther reports Gerda. Frostbite is sent to freeze the crow and the girl.'},
+     synopsis:'Kai dozes in the Queen sleigh; Blue Norther reports Gerda. Frostbite is sent to freeze the crow and the girl.',
+     dMain:'Slide S5-M1 (loop): barren white tundra, low horizon, faint ice-palace silhouette far US centre-right, wind-blown snow ribbons, pale grey-blue sky. Slide S5-M2 (Frostbite entry): steel-grey sky, denser blowing snow, palace silhouette sharpens.',
+     dSide:'Side L: wind-scoured ice ridge and fog; dark gust shadow where Frostbite enters SL. Side R: open southern waste, faint green-grey haze at the SR edge for Blue Norther exit.',
+     dPort:'Crystal sleigh preset SL per plate; snow cover draped over Kai in the sleigh.',
+     dLight:'Cold white-blue wash, low fog; streaking gobo across deck; Frostbite entry brings a cold rim from SL.',
+     dSound:'Howling wind under the sleigh (loop); Frostbite entrance growl.',
+     dSet:'Open waste: sleigh SL, preset centre group, no dressing beyond fog and projected ridges.'},
     {id:'s6', act:'a1', no:'6', title:'Ambush on the Plain', duration:'7 min',
-     synopsis:'Frostbite freezes Cawtrina, Erik and Horace. The Queen discovers the disguise; the winds sweep the prisoners toward the palace tower.'},
+     synopsis:'Frostbite freezes Cawtrina, Erik and Horace. The Queen discovers the disguise; the winds sweep the prisoners toward the palace tower.',
+     dMain:'Slide S6-M1 (loop, under 30s music intro): grey-blue open plain, palace tower on the USR horizon, horizontal blowing snow, overcast. Slide S6-M2 (wind spell): storm wall rolls Main SL→SR, tower looms through whiteout; projected snow stream drives SR to match the prisoners exit.',
+     dSide:'Side L: gust front and snow stream entering SL (FB + Queen entry side), dark gust shadow. Side R: palace tower edge and snow stream exit SR.',
+     dPort:'No portable screens; Queen staff prop only.',
+     dLight:'Heavy grey-blue blizzard wash; each freeze cue adds a blue rim on the victim; wind spell cuts a low white sweep across the deck.',
+     dSound:'Wind howling under a 30-second music intro; stiffening freeze sounds one by one; wind-spell sweep.',
+     dSet:'Open plain: prisoners grouped centre, FB/Queen enter SL, sweep off SR toward the tower.'},
     {id:'s7', act:'a2', no:'1', title:'Forest Twilight', duration:'10 min',
-     synopsis:'Gladys the gypsy queen and Randolph the reindeer; the doll gypsies. Frostbite attacks; Randolph guides Gerda toward Aurora.'},
+     synopsis:'Gladys the gypsy queen and Randolph the reindeer; the doll gypsies. Frostbite attacks; Randolph guides Gerda toward Aurora.',
+     dMain:'Slide S7-M1 (loop): dark twilight forest, deep blue-green, tree silhouettes across the back, fading dusk motes. After the Frostbite attack the Main darkens and snow mist creeps up from the bottom edge.',
+     dSide:'Side L: tree-line shadows into the wing; dark hollow for Frostbite SL entrance. Side R: forest path opening north — the exit direction for Randolph and Gerda.',
+     dPort:'Tree silhouette panels placed across midstage (screens/trees on the plate), mixed with stumps; gypsy dolls stood around them.',
+     dLight:'Dusk blue-green shadow wash; warm doll-glow accents; roar cue: cold white flash then quick-freeze blue rim.',
+     dSound:'Frostbite roar; quick freezing sounds; blizzard/snowdrift summoning wind with a high-pitched harmony underneath.',
+     dSet:'Forest half-round: reindeer harness, gloves handed over, dolls around stumps; tree panels midstage.'},
     {id:'s8', act:'a2', no:'2', title:'The Northern Tundra', duration:'8 min',
-     synopsis:'The Snow Drifts lullaby; Aurora Borealis wakes them. She lights the sky and sends Gerda across the ice field to the iceberg palace.'},
+     synopsis:'The Snow Drifts lullaby; Aurora Borealis wakes them. She lights the sky and sends Gerda across the ice field to the iceberg palace.',
+     dMain:'Slide S8-M1 (loop, dark): starry arctic night, flat ice-field horizon, dark green-black sky. S8-M2 (Aurora rise): animated aurora ribbons — green/violet/pink curtains pulsing as Aurora walks up; stars kept. S8-M3 (reveal): aurora fades to calm dawn ice field, iceberg palace revealed on the USR horizon, long ice path DS→palace.',
+     dSide:'Side L: ice-field horizon and drifting snow; Snow Drifts wing side. Side R: ice path and palace approach; Randolph and Gladys wait SR.',
+     dPort:'No portable screens; shovel prop for Aurora diplomacy.',
+     dLight:'Tundra dark; upstage lights rise gradually as Aurora walks the spiral; aurora wash matches ribbon colours; reveal adds a cold-warm top.',
+     dSound:'Wind; soft mossy music; dissonant lullaby harmony under the Snow Drifts; Aurora wake chord.',
+     dSet:'Spiral blocking: Gerda CS, Randolph USL, Aurora USC; three Snow Drifts DSL; shovel drives them off; lights follow her walk up.'},
     {id:'s9', act:'a2', no:'3', title:'The Ice Palace', duration:'12 min',
-     synopsis:'The Queen ice hall; Gerda reaches frozen Kai. The allies gather; tears and warmth thaw the spell. Confirm mirror / ice-letter business against the licensed script.'}
+     synopsis:'The Queen ice hall; Gerda reaches frozen Kai. The allies gather; tears and warmth thaw the spell. Confirm mirror / ice-letter business against the licensed script.',
+     dMain:'Slide S9-M1 (loop): blue crystal ice hall, icicles hanging, frozen columns behind the throne.',
+     dSide:'Side screens: ice pillars and mirror reflections flanking the hall.',
+     dPort:'Portable ice pillars on the palace deck (×4).',
+     dLight:'Ice hall: cold white top, blue sides, crystal wash; thaw cue fades to warm.',
+     dSound:'Palace wind, distant blizzard; thaw drip then warm chord under Gerda tears.',
+     dSet:'Throne US centre, axe and red sled, medallion mirror shards; allies gather SR.'}
   ];
 
   // scene | cast | zone  — anything not listed is in the wings for that scene
@@ -535,75 +589,83 @@ function seed(){
 
   const cues = [
     {id:'q1',  scene:'s1', type:'LFX',  desc:'Cottage warm wash; fireplace practicals on', trig:'Standby / GO', dur:'8 s', note:'Grandmother cottage frame.', mv:'Grandmother to centre; Gerda and Kai to downstage centre'},
-    {id:'q2',  scene:'s1', type:'SCR',  scr:'Main', desc:'Main backdrop — cottage wall, falling snow through the picture window', trig:'Auto-follow', dur:'12 s', note:''},
+    {id:'q2',  scene:'s1', type:'SCR',  scr:'Main', sl:'S1-M1', desc:'Main backdrop — cottage wall, falling snow through the picture window', trig:'Auto-follow', dur:'12 s', note:''},
     {id:'q3',  scene:'s1', type:'SFX',  desc:'Baby crying offstage; cave potion bubbling', trig:'Cue on line', dur:'loop', note:''},
-    {id:'q4',  scene:'s1', type:'SCR',  scr:'Portable', desc:'Portable panel — Goblin green bloodshot eyes glowing in the dark cave', trig:'Cue on line', dur:'6 s', note:'', mv:'Goblin to upstage left'},
+    {id:'q4',  scene:'s1', type:'SCR',  scr:'Portable', sl:'S1-P1', desc:'Portable panel — Goblin green bloodshot eyes glowing in the dark cave', trig:'Cue on line', dur:'6 s', note:'', mv:'Goblin to upstage left'},
     {id:'q5',  scene:'s1', type:'LFX',  desc:'Court flashback warm gold, then cold blue/silver transformation', trig:'Cue on line', dur:'10 s', note:'', mv:'the Snow Queen to upstage centre'},
-    {id:'q6',  scene:'s1', type:'SCR',  scr:'Side', desc:'Side screens — palace court interior (warm) and dark cave texture, switching with the flashbacks', trig:'Auto-follow', dur:'loop', note:''},
+    {id:'q6',  scene:'s1', type:'SCR',  scr:'Side L', sl:'S1-L1', desc:'Side screens — palace court interior (warm) and dark cave texture, switching with the flashbacks', trig:'Auto-follow', dur:'loop', note:''},
     {id:'q7',  scene:'s1', type:'PROP',  desc:'Mirrors and scroll handed among the servants; baby doll passed to Servant 3', trig:'Cue on line', dur:'—', note:''},
-    {id:'q8',  scene:'s1', type:'SCR',  scr:'Portable', desc:'Portable window panel — Snow Queen apparition appears in the window', trig:'Cue on line', dur:'6 s', note:''},
+    {id:'q8',  scene:'s1', type:'SCR',  scr:'Portable', sl:'S1-P2', desc:'Portable window panel — Snow Queen apparition appears in the window', trig:'Cue on line', dur:'6 s', note:''},
     {id:'q9',  scene:'s1', type:'SFX',  desc:'Wind howls under the window apparition', trig:'Cue on line', dur:'5 s', note:''},
 
     {id:'q10', scene:'s2', type:'LFX',  desc:'Cold blue hill wash; snowfall light', trig:'Standby / GO', dur:'7 s', note:''},
     {id:'q11', scene:'s2', type:'SFX',  desc:'Huge wind gusts tossing Kai', trig:'Cue on line', dur:'6 s', note:''},
-    {id:'q12', scene:'s2', type:'SCR',  scr:'Main', desc:'Main backdrop — snow-covered village hill, drifting snow', trig:'Auto-follow', dur:'loop', note:''},
-    {id:'q13', scene:'s2', type:'SCR',  scr:'Side', desc:'Side wings — snow-heavy trees framing the hill', trig:'Auto-follow', dur:'loop', note:''},
-    {id:'q14', scene:'s2', type:'SFX',  desc:'Mirror splinter zip, then wind as the particles strike Kai', trig:'Cue on line', dur:'5 s', note:'', mv:'Kai crosses to downstage right; Gerda to downstage left'},
-    {id:'q15', scene:'s2', type:'SFX',  desc:'Jingling bells approaching from SR; crystal sleigh passing', trig:'Standby / GO', dur:'8 s', note:'Doppler on the desk fader.'},
-    {id:'q16', scene:'s2', type:'PROP',  desc:'White snow-cover cloth over the sleigh; Kai muffler thrown down', trig:'Cue on line', dur:'—', note:'', mv:'the Snow Queen enters from stage right; Kai to centre'},
-    {id:'q17', scene:'s2', type:'SCR',  scr:'Main', desc:'Main backdrop — blizzard sweep as the sleigh carries Kai off SR', trig:'Cue on line', dur:'6 s', note:''},
+    {id:'q12', scene:'s2', type:'SCR',  scr:'Main', sl:'S2-M1', desc:'Main backdrop — snow-covered village hill, drifting snow', trig:'Auto-follow', dur:'loop', note:''},
+    {id:'q13', scene:'s2', type:'SCR',  scr:'Side L', sl:'S2-L1', desc:'Side L — snow-heavy bare birches, low drift, falling snow', trig:'Auto-follow', dur:'loop', note:''},
+    {id:'q14', scene:'s2', type:'SCR',  scr:'Side R', sl:'S2-R1', desc:'Side R — open slope and treeline, sleigh entry SR', trig:'Auto-follow', dur:'loop', note:''},
+    {id:'q15', scene:'s2', type:'SFX',  desc:'Mirror splinter zip, then wind as the particles strike Kai', trig:'Cue on line', dur:'5 s', note:'', mv:'Kai crosses to downstage right; Gerda to downstage left'},
+    {id:'q16', scene:'s2', type:'SFX',  desc:'Jingling bells approaching from SR; crystal sleigh passing', trig:'Standby / GO', dur:'8 s', note:'Doppler on the desk fader.'},
+    {id:'q17', scene:'s2', type:'PROP',  desc:'White snow-cover cloth over the sleigh; Kai muffler thrown down', trig:'Cue on line', dur:'—', note:'', mv:'the Snow Queen enters from stage right; Kai to centre'},
+    {id:'q18', scene:'s2', type:'SCR',  scr:'Main', sl:'S2-M2', desc:'Main backdrop — blizzard sweep as the sleigh carries Kai off SR', trig:'Cue on line', dur:'6 s', note:''},
 
-    {id:'q18', scene:'s3', type:'LFX',  desc:'Garden in bloom, saturated warm wash', trig:'Standby / GO', dur:'10 s', note:'Bees in the haze.'},
-    {id:'q19', scene:'s3', type:'SFX',  desc:'Crow cawing offstage; 20-second music lead-in', trig:'Auto-follow', dur:'loop', note:''},
-    {id:'q20', scene:'s3', type:'SCR',  scr:'Main', desc:'Main backdrop — enchanted blooming garden', trig:'Auto-follow', dur:'loop', note:''},
-    {id:'q21', scene:'s3', type:'SCR',  scr:'Side', desc:'Side screens — foliage and flower-color wings', trig:'Auto-follow', dur:'loop', note:''},
-    {id:'q22', scene:'s3', type:'PROP',  desc:'Panpipe spells; large flower petals handed to each flower character', trig:'Cue on line', dur:'—', note:'', mv:'the flowers to upstage centre; Cawtrina enters from stage right'},
-    {id:'q23', scene:'s3', type:'SFX',  desc:'Conjure Woman locating spell — muffled, blurred music', trig:'Cue on line', dur:'5 s', note:''},
+    {id:'q19', scene:'s3', type:'LFX',  desc:'Garden in bloom, saturated warm wash', trig:'Standby / GO', dur:'10 s', note:'Bees in the haze.'},
+    {id:'q20', scene:'s3', type:'SFX',  desc:'Crow cawing offstage; 20-second music lead-in', trig:'Auto-follow', dur:'loop', note:''},
+    {id:'q21', scene:'s3', type:'SCR',  scr:'Main', sl:'S3-M1', desc:'Main backdrop — enchanted blooming garden', trig:'Auto-follow', dur:'loop', note:''},
+    {id:'q22', scene:'s3', type:'SCR',  scr:'Side L', sl:'S3-L1', desc:'Side screens — foliage and flower-colour wings', trig:'Auto-follow', dur:'loop', note:''},
+    {id:'q23', scene:'s3', type:'PROP',  desc:'Panpipe spells; large flower petals handed to each flower character', trig:'Cue on line', dur:'—', note:'', mv:'the flowers to upstage centre; Cawtrina enters from stage right'},
+    {id:'q24', scene:'s3', type:'SFX',  desc:'Conjure Woman locating spell — muffled, blurred music', trig:'Cue on line', dur:'5 s', note:''},
 
-    {id:'q24', scene:'s4', type:'LFX',  desc:'Icy pond wash; gobo-blue on the Prince', trig:'Standby / GO', dur:'7 s', note:''},
-    {id:'q25', scene:'s4', type:'SCR',  scr:'Main', desc:'Main backdrop — frozen Lapland pond', trig:'Auto-follow', dur:'loop', note:''},
-    {id:'q26', scene:'s4', type:'SCR',  scr:'Side', desc:'Side wings — forest and ice reflections', trig:'Auto-follow', dur:'loop', note:''},
-    {id:'q27', scene:'s4', type:'SFX',  desc:'Wind howling; Blue Norther warning voice (staged on stage)', trig:'Cue on line', dur:'6 s', note:''},
-    {id:'q28', scene:'s4', type:'PROP',  desc:'Border map retrieved and read; disguise coat and muffler swapped between Erik and Gerda', trig:'Cue on line', dur:'—', note:'', mv:'Prince Erik to stage left; Gerda and Cawtrina to stage right'},
-    {id:'q29', scene:'s4', type:'SFX',  desc:'Wind gust as the maps are tossed in the air', trig:'Cue on line', dur:'4 s', note:''},
+    {id:'q25', scene:'s4', type:'LFX',  desc:'Icy pond wash; gobo-blue on the Prince', trig:'Standby / GO', dur:'7 s', note:''},
+    {id:'q26', scene:'s4', type:'SCR',  scr:'Main', sl:'S4-M1', desc:'Main backdrop — frozen Lapland pond', trig:'Auto-follow', dur:'loop', note:''},
+    {id:'q27', scene:'s4', type:'SCR',  scr:'Side L', sl:'S4-L1', desc:'Side wings — forest and ice reflections', trig:'Auto-follow', dur:'loop', note:''},
+    {id:'q28', scene:'s4', type:'SFX',  desc:'Wind howling; Blue Norther warning voice (staged on stage)', trig:'Cue on line', dur:'6 s', note:''},
+    {id:'q29', scene:'s4', type:'PROP',  desc:'Border map retrieved and read; disguise coat and muffler swapped between Erik and Gerda', trig:'Cue on line', dur:'—', note:'', mv:'Prince Erik to stage left; Gerda and Cawtrina to stage right'},
+    {id:'q30', scene:'s4', type:'SFX',  desc:'Wind gust as the maps are tossed in the air', trig:'Cue on line', dur:'4 s', note:''},
 
-    {id:'q30', scene:'s5', type:'LFX',  desc:'Barren tundra, cold white-blue; low fog', trig:'Standby / GO', dur:'9 s', note:''},
-    {id:'q31', scene:'s5', type:'SCR',  scr:'Main', desc:'Main backdrop — empty tundra with distant ice-palace silhouette', trig:'Auto-follow', dur:'loop', note:''},
-    {id:'q32', scene:'s5', type:'SCR',  scr:'Side', desc:'Side screens — blizzard fog rolling through', trig:'Auto-follow', dur:'loop', note:''},
-    {id:'q33', scene:'s5', type:'SFX',  desc:'Howling wind under the sleigh', trig:'Auto-follow', dur:'loop', note:''},
-    {id:'q34', scene:'s5', type:'PROP',  desc:'Queen staff raised; Kai wrapped in the snow cover', trig:'Cue on line', dur:'—', note:'', mv:'Kai to centre; the Snow Queen to upstage centre'},
-    {id:'q35', scene:'s5', type:'SFX',  desc:'Frostbite entrance growl', trig:'Cue on line', dur:'4 s', note:''},
+    {id:'q31', scene:'s5', type:'LFX',  desc:'Barren tundra, cold white-blue; low fog', trig:'Standby / GO', dur:'9 s', note:''},
+    {id:'q32', scene:'s5', type:'SCR',  scr:'Main', sl:'S5-M1', desc:'Main backdrop — empty tundra with distant ice-palace silhouette', trig:'Auto-follow', dur:'loop', note:''},
+    {id:'q33', scene:'s5', type:'SCR',  scr:'Side L', sl:'S5-L1', desc:'Side L — wind-scoured ice ridge and fog, dark gust shadow', trig:'Auto-follow', dur:'loop', note:''},
+    {id:'q34', scene:'s5', type:'SCR',  scr:'Side R', sl:'S5-R1', desc:'Side R — open southern waste, faint green-grey haze at the SR edge', trig:'Auto-follow', dur:'loop', note:''},
+    {id:'q35', scene:'s5', type:'SFX',  desc:'Howling wind under the sleigh', trig:'Auto-follow', dur:'loop', note:''},
+    {id:'q36', scene:'s5', type:'PROP',  desc:'Queen staff raised; Kai wrapped in the snow cover', trig:'Cue on line', dur:'—', note:'', mv:'Kai to centre; the Snow Queen to upstage centre'},
+    {id:'q37', scene:'s5', type:'SCR',  scr:'Main', sl:'S5-M2', desc:'Main backdrop — steel-grey sky, denser blowing snow, palace silhouette sharpens', trig:'Cue on line', dur:'5 s', note:''},
+    {id:'q38', scene:'s5', type:'SFX',  desc:'Frostbite entrance growl', trig:'Cue on line', dur:'4 s', note:''},
 
-    {id:'q36', scene:'s6', type:'LFX',  desc:'Heavier blizzard plain, grey-blue', trig:'Standby / GO', dur:'8 s', note:''},
-    {id:'q37', scene:'s6', type:'SCR',  scr:'Main', desc:'Main backdrop — blizzard plain', trig:'Auto-follow', dur:'loop', note:''},
-    {id:'q38', scene:'s6', type:'SCR',  scr:'Side', desc:'Side storm wings toward the palace tower', trig:'Auto-follow', dur:'loop', note:''},
-    {id:'q39', scene:'s6', type:'SFX',  desc:'Wind howling; 30-second music intro', trig:'Auto-follow', dur:'loop', note:''},
-    {id:'q40', scene:'s6', type:'SFX',  desc:'Frostbite bites — stiffening freeze sounds, one by one', trig:'Cue on line', dur:'6 s', note:'', mv:'Cawtrina, Erik and Horace grouped centre; Frostbite enters from stage left'},
-    {id:'q41', scene:'s6', type:'PROP',  desc:'Queen staff raised for the wind spell that sweeps the prisoners off', trig:'Cue on line', dur:'—', note:''},
+    {id:'q39', scene:'s6', type:'LFX',  desc:'Heavier blizzard plain, grey-blue', trig:'Standby / GO', dur:'8 s', note:''},
+    {id:'q40', scene:'s6', type:'SCR',  scr:'Main', sl:'S6-M1', desc:'Main backdrop — blizzard plain, palace tower on the USR horizon', trig:'Auto-follow', dur:'loop', note:''},
+    {id:'q41', scene:'s6', type:'SCR',  scr:'Side L', sl:'S6-L1', desc:'Side L — gust front and snow stream entering SL', trig:'Auto-follow', dur:'loop', note:''},
+    {id:'q42', scene:'s6', type:'SCR',  scr:'Side R', sl:'S6-R1', desc:'Side R — palace tower edge and snow stream exit SR', trig:'Auto-follow', dur:'loop', note:''},
+    {id:'q43', scene:'s6', type:'SFX',  desc:'Wind howling; 30-second music intro', trig:'Auto-follow', dur:'loop', note:''},
+    {id:'q44', scene:'s6', type:'SFX',  desc:'Frostbite bites — stiffening freeze sounds, one by one', trig:'Cue on line', dur:'6 s', note:'', mv:'Cawtrina, Erik and Horace grouped centre; Frostbite enters from stage left'},
+    {id:'q45', scene:'s6', type:'PROP',  desc:'Queen staff raised for the wind spell that sweeps the prisoners off', trig:'Cue on line', dur:'—', note:''},
+    {id:'q46', scene:'s6', type:'SCR',  scr:'Main', sl:'S6-M2', desc:'Main backdrop — storm wall rolls SL→SR, tower looms through whiteout, snow stream drives SR', trig:'Cue on line', dur:'6 s', note:''},
 
-    {id:'q42', scene:'s7', type:'LFX',  desc:'Dusk forest, deep blue-green shadow wash', trig:'Standby / GO', dur:'10 s', note:''},
-    {id:'q43', scene:'s7', type:'SCR',  scr:'Main', desc:'Main backdrop — dark twilight forest', trig:'Auto-follow', dur:'loop', note:''},
-    {id:'q44', scene:'s7', type:'SCR',  scr:'Side', desc:'Side screens — tree-line shadows into the wings', trig:'Auto-follow', dur:'loop', note:''},
-    {id:'q45', scene:'s7', type:'SCR',  scr:'Portable', desc:'Portable tree silhouette panels placed across the deck', trig:'Auto-follow', dur:'loop', note:''},
-    {id:'q46', scene:'s7', type:'SFX',  desc:'Frostbite roar; quick stiffening freeze sounds', trig:'Cue on line', dur:'5 s', note:''},
-    {id:'q47', scene:'s7', type:'PROP',  desc:'Gypsy dolls stood around the stumps; Randolph harness; gloves handed over', trig:'Cue on line', dur:'—', note:'', mv:'Gladys to centre; Randolph to upstage right; Gerda to downstage centre'},
-    {id:'q48', scene:'s7', type:'SFX',  desc:'Blizzard and snowdrift summoning wind, high-pitched harmony underneath', trig:'Cue on line', dur:'6 s', note:''},
+    {id:'q47', scene:'s7', type:'LFX',  desc:'Dusk forest, deep blue-green shadow wash', trig:'Standby / GO', dur:'10 s', note:''},
+    {id:'q48', scene:'s7', type:'SCR',  scr:'Main', sl:'S7-M1', desc:'Main backdrop — dark twilight forest, tree silhouettes, dusk motes', trig:'Auto-follow', dur:'loop', note:''},
+    {id:'q49', scene:'s7', type:'SCR',  scr:'Side L', sl:'S7-L1', desc:'Side L — tree-line shadows, dark hollow for Frostbite entry SL', trig:'Auto-follow', dur:'loop', note:''},
+    {id:'q50', scene:'s7', type:'SCR',  scr:'Side R', sl:'S7-R1', desc:'Side R — forest path opening north; exit for Randolph and Gerda', trig:'Auto-follow', dur:'loop', note:''},
+    {id:'q51', scene:'s7', type:'SCR',  scr:'Portable', sl:'S7-P1', desc:'Portable tree silhouette panels placed across the deck', trig:'Auto-follow', dur:'loop', note:''},
+    {id:'q52', scene:'s7', type:'SFX',  desc:'Frostbite roar; quick stiffening freeze sounds', trig:'Cue on line', dur:'5 s', note:''},
+    {id:'q53', scene:'s7', type:'PROP',  desc:'Gypsy dolls stood around the stumps; Randolph harness; gloves handed over', trig:'Cue on line', dur:'—', note:'', mv:'Gladys to centre; Randolph to upstage right; Gerda to downstage centre'},
+    {id:'q54', scene:'s7', type:'SFX',  desc:'Blizzard and snowdrift summoning wind, high-pitched harmony underneath', trig:'Cue on line', dur:'6 s', note:''},
 
-    {id:'q49', scene:'s8', type:'LFX',  desc:'Tundra dark; lights rise gradually as Aurora walks up', trig:'Standby / GO', dur:'12 s', note:''},
-    {id:'q50', scene:'s8', type:'SCR',  scr:'Main', desc:'Main backdrop — animated aurora borealis sky', trig:'Auto-follow', dur:'loop', note:''},
-    {id:'q51', scene:'s8', type:'SCR',  scr:'Side', desc:'Side screens — aurora ribbons and ice-field horizon', trig:'Auto-follow', dur:'loop', note:''},
-    {id:'q52', scene:'s8', type:'SFX',  desc:'Wind; Snow Drifts dissonant lullaby harmony', trig:'Cue on line', dur:'loop', note:'', mv:'Randolph to upstage left; Aurora to upstage centre'},
-    {id:'q53', scene:'s8', type:'PROP',  desc:'Aurora shovel used to drive off the Snow Drifts', trig:'Cue on line', dur:'—', note:''},
-    {id:'q54', scene:'s8', type:'SCR',  scr:'Main', desc:'Main backdrop — ice field and iceberg palace reveal on the horizon', trig:'Cue on line', dur:'8 s', note:''},
+    {id:'q55', scene:'s8', type:'LFX',  desc:'Tundra dark; lights rise gradually as Aurora walks up', trig:'Standby / GO', dur:'12 s', note:''},
+    {id:'q56', scene:'s8', type:'SCR',  scr:'Main', sl:'S8-M1', desc:'Main backdrop — starry arctic night, flat ice-field horizon, dark green-black sky', trig:'Auto-follow', dur:'loop', note:''},
+    {id:'q57', scene:'s8', type:'SCR',  scr:'Side L', sl:'S8-L1', desc:'Side L — ice-field horizon and drifting snow, Snow Drifts wing', trig:'Auto-follow', dur:'loop', note:''},
+    {id:'q58', scene:'s8', type:'SCR',  scr:'Side R', sl:'S8-R1', desc:'Side R — ice path and palace approach; Randolph and Gladys wait SR', trig:'Auto-follow', dur:'loop', note:''},
+    {id:'q59', scene:'s8', type:'SFX',  desc:'Wind; Snow Drifts dissonant lullaby harmony', trig:'Cue on line', dur:'loop', note:'', mv:'Randolph to upstage left; Aurora to upstage centre'},
+    {id:'q60', scene:'s8', type:'PROP',  desc:'Aurora shovel used to drive off the Snow Drifts', trig:'Cue on line', dur:'—', note:''},
+    {id:'q61', scene:'s8', type:'SCR',  scr:'Main', sl:'S8-M2', desc:'Main backdrop — animated aurora ribbons, green/violet/pink curtains pulsing as Aurora walks up', trig:'Cue on line', dur:'10 s', note:''},
+    {id:'q62', scene:'s8', type:'SCR',  scr:'Main', sl:'S8-M3', desc:'Main backdrop — aurora fades to dawn ice field, iceberg palace revealed USR, long ice path', trig:'Cue on line', dur:'8 s', note:''},
 
-    {id:'q55', scene:'s9', type:'LFX',  desc:'Ice hall — cold white top, blue sides, crystal wash', trig:'Standby / GO', dur:'12 s', note:''},
-    {id:'q56', scene:'s9', type:'SCR',  scr:'Main', desc:'Main backdrop — blue crystal ice hall, icicles, frozen columns', trig:'Auto-follow', dur:'loop', note:''},
-    {id:'q57', scene:'s9', type:'SCR',  scr:'Side', desc:'Side screens — ice pillars and mirror reflections', trig:'Auto-follow', dur:'loop', note:''},
-    {id:'q58', scene:'s9', type:'SCR',  scr:'Portable', desc:'Portable ice pillars placed on the palace deck', trig:'Auto-follow', dur:'loop', note:''},
-    {id:'q59', scene:'s9', type:'SFX',  desc:'Palace wind, distant blizzard', trig:'Auto-follow', dur:'loop', note:''},
-    {id:'q60', scene:'s9', type:'PROP',  desc:'Throne preset upstage centre; axe and red sled placed; medallion mirror shards', trig:'Cue on line', dur:'—', note:'', mv:'the Snow Queen to upstage centre; Kai to centre; Gerda to downstage centre'},
-    {id:'q61', scene:'s9', type:'SFX',  desc:'Thaw — drip, then a warm chord under Gerda tears', trig:'Cue on line', dur:'6 s', note:''},
-    {id:'q62', scene:'s9', type:'PROP',  desc:'Allies gather stage right: Cawtrina, Erik, Horace, Randolph, Aurora, Gladys', trig:'Cue on line', dur:'—', note:'', mv:'everybody to marks'}
+    {id:'q63', scene:'s9', type:'LFX',  desc:'Ice hall — cold white top, blue sides, crystal wash', trig:'Standby / GO', dur:'12 s', note:''},
+    {id:'q64', scene:'s9', type:'SCR',  scr:'Main', sl:'S9-M1', desc:'Main backdrop — blue crystal ice hall, icicles, frozen columns', trig:'Auto-follow', dur:'loop', note:''},
+    {id:'q65', scene:'s9', type:'SCR',  scr:'Side L', sl:'S9-L1', desc:'Side screens — ice pillars and mirror reflections', trig:'Auto-follow', dur:'loop', note:''},
+    {id:'q66', scene:'s9', type:'SCR',  scr:'Portable', sl:'S9-P1', desc:'Portable ice pillars placed on the palace deck', trig:'Auto-follow', dur:'loop', note:''},
+    {id:'q67', scene:'s9', type:'SFX',  desc:'Palace wind, distant blizzard', trig:'Auto-follow', dur:'loop', note:''},
+    {id:'q68', scene:'s9', type:'PROP',  desc:'Throne preset upstage centre; axe and red sled placed; medallion mirror shards', trig:'Cue on line', dur:'—', note:'', mv:'the Snow Queen to upstage centre; Kai to centre; Gerda to downstage centre'},
+    {id:'q69', scene:'s9', type:'SFX',  desc:'Thaw — drip, then a warm chord under Gerda tears', trig:'Cue on line', dur:'6 s', note:''},
+    {id:'q70', scene:'s9', type:'PROP',  desc:'Allies gather stage right: Cawtrina, Erik, Horace, Randolph, Aurora, Gladys', trig:'Cue on line', dur:'—', note:'', mv:'everybody to marks'}
   ];
 
   const apps = APP_SEED.map(s => {
@@ -679,7 +741,7 @@ function seed(){
     show:{title:'The Snow Queen', venue:'Black Box Theatre, Hiba Academy',
           director:'Ms. R. Adeyemi', dates:'10 – 12 Dec 2026',
           notes:'Ruth Cantrell 1983 adaptation. 9 scenes, two acts. LED rig: main backdrop, L/R side screens, portable onstage panels. Snow runs throughout.'},
-    acts, scenes, cast, apps, props, cues, buy, wardrobe, company, ver:3
+    acts, scenes, cast, apps, props, cues, buy, wardrobe, company, ver:4
   };
 }
 
@@ -688,7 +750,8 @@ function blankShow(){
   return {
     show:{title:'Untitled production', venue:'', director:'', dates:'', notes:''},
     acts:[a1],
-    scenes:[{id:uid('s'), act:a1.id, no:'1', title:'Scene 1', duration:'', synopsis:''}],
+    scenes:[{id:uid('s'), act:a1.id, no:'1', title:'Scene 1', duration:'', synopsis:'',
+      dMain:'', dSide:'', dPort:'', dLight:'', dSound:'', dSet:''}],
     cast:[], apps:[], props:[], cues:[], buy:[], wardrobe:[], company:[], ver:2
   };
 }
@@ -938,7 +1001,7 @@ function loadState(){
   return null;
 }
 let S = loadState();
-if(!S || (S.ver || 1) < 3) S = seed();
+if(!S || (S.ver || 1) < 4) S = seed();
 
 /* older saves still say “Kai”; the production spells it “Kai” */
 if((S.ver || 1) < 2){
@@ -952,6 +1015,9 @@ if((S.ver || 1) < 2){
   fix(S);
   S.ver = 2;
 }
+
+/* screen groups split: old generic “Side” lands on Side L */
+(S.cues||[]).forEach(c=>{ if(c.scr==='Side') c.scr='Side L'; });
 
 function ensureLogistics(){
   if(!Array.isArray(S.buy) || !S.buy.length){
@@ -999,6 +1065,12 @@ function cueList(){
 function cueLabel(cue){
   const peers = cueList().filter(c=>c.type===cue.type);
   return TYPES[cue.type].pfx + String(peers.indexOf(cue)+1).padStart(2,'0');
+}
+function scrTags(c){
+  let t = '';
+  if(c.sl)  t += `<span class="scr-tag">${esc(c.sl)}</span>`;
+  if(c.scr) t += `<span class="scr-tag">${esc(c.scr)}</span>`;
+  return t;
 }
 const sceneOf = id => S.scenes.find(s=>s.id===id);
 const castOf  = id => S.cast.find(c=>c.id===id);
@@ -1297,6 +1369,18 @@ function viewStage(){
             <div><label class="sec" style="margin:0 0 6px">Synopsis</label><textarea class="ta" data-k="scene" data-i="${sc.id}" data-f="synopsis">${esc(sc.synopsis||'')}</textarea></div>
           </div>
         </div>
+
+        <div class="card" style="margin-top:20px">
+          <div class="sec">Projection &amp; set design</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+            <div><label class="sec" style="margin:0 0 6px">Main backdrop PPT</label><textarea rows="2" class="ta" data-k="scene" data-i="${sc.id}" data-f="dMain">${esc(sc.dMain||'')}</textarea></div>
+            <div><label class="sec" style="margin:0 0 6px">Side screens L/R</label><textarea rows="2" class="ta" data-k="scene" data-i="${sc.id}" data-f="dSide">${esc(sc.dSide||'')}</textarea></div>
+            <div><label class="sec" style="margin:0 0 6px">Portable panels</label><textarea rows="2" class="ta" data-k="scene" data-i="${sc.id}" data-f="dPort">${esc(sc.dPort||'')}</textarea></div>
+            <div><label class="sec" style="margin:0 0 6px">Lighting</label><textarea rows="2" class="ta" data-k="scene" data-i="${sc.id}" data-f="dLight">${esc(sc.dLight||'')}</textarea></div>
+            <div><label class="sec" style="margin:0 0 6px">Sound / SFX</label><textarea rows="2" class="ta" data-k="scene" data-i="${sc.id}" data-f="dSound">${esc(sc.dSound||'')}</textarea></div>
+            <div><label class="sec" style="margin:0 0 6px">Set dressing &amp; blocking</label><textarea rows="2" class="ta" data-k="scene" data-i="${sc.id}" data-f="dSet">${esc(sc.dSet||'')}</textarea></div>
+          </div>
+        </div>
       </div>
 
       <div class="side">
@@ -1455,11 +1539,12 @@ function viewProps(){
    8. VIEW — SOUND & LIGHT CUE LIBRARY
    ================================================================== */
 function cueRow(c){
-  const scr = c.type==='SCR' ? `<select class="sel" data-k="cue" data-i="${c.id}" data-f="scr" style="width:104px;margin-right:8px">${SCR_GROUPS.map(g=>`<option ${c.scr===g?'selected':''}>${g}</option>`).join('')}</select>` : '';
+  const scr = c.type==='SCR' ? `<select class="sel" data-k="cue" data-i="${c.id}" data-f="scr" style="width:96px;margin-right:6px">${SCR_GROUPS.map(g=>`<option ${c.scr===g?'selected':''}>${g}</option>`).join('')}</select>` : '';
+  const sl  = c.type==='SCR' ? `<input class="inp flat mono" style="width:74px;margin-right:6px" data-k="cue" data-i="${c.id}" data-f="sl" value="${esc(c.sl||'')}" placeholder="slide">` : '';
   return `<tr>
     <td style="width:74px"><span class="badge ${TYPES[c.type].cls}">${cueLabel(c)}</span></td>
     <td style="width:96px;font-size:11.5px" class="mono dim">${sceneTag(c.scene)}</td>
-    <td style="min-width:260px">${scr}<input class="inp flat" data-k="cue" data-i="${c.id}" data-f="desc" value="${esc(c.desc)}"></td>
+    <td style="min-width:260px">${scr}${sl}<input class="inp flat" data-k="cue" data-i="${c.id}" data-f="desc" value="${esc(c.desc)}"></td>
     <td style="width:150px"><select class="sel" data-k="cue" data-i="${c.id}" data-f="trig" data-rerender>
       ${TRIGGERS.map(t=>`<option ${c.trig===t?'selected':''}>${t}</option>`).join('')}
     </select></td>
@@ -1493,7 +1578,8 @@ function viewCues(){
       <div class="sec">Add a cue</div>
       <div style="display:flex;gap:10px;flex-wrap:wrap">
         <select class="sel" id="ncq-type" style="width:120px"><option value="SFX">SFX</option><option value="LFX">LFX</option><option value="PROP">Prop</option><option value="SCR">Screen</option></select>
-        <select class="sel" id="ncq-scr" style="width:110px"><option value="Main">Main</option><option value="Side">Side</option><option value="Portable">Portable</option></select>
+        <select class="sel" id="ncq-scr" style="width:96px">${SCR_GROUPS.map(g=>`<option>${g}</option>`).join('')}</select>
+        <input class="inp mono" id="ncq-sl" style="width:78px" placeholder="slide">
         <select class="sel" id="ncq-scene" style="width:220px">${sceneList().map(s=>`<option value="${s.id}">${sceneTag(s.id)} · ${esc(s.title)}</option>`).join('')}</select>
         <input class="inp" id="ncq-desc" placeholder="What happens on this cue" style="flex:1;min-width:220px">
         <select class="sel" id="ncq-trig" style="width:170px">${TRIGGERS.map(t=>`<option>${t}</option>`).join('')}</select>
@@ -1639,7 +1725,7 @@ function viewCueBook(){
     return head + `<tr style="${done?'opacity:.45':''}">
       <td style="width:70px"><span class="badge ${TYPES[c.type].cls}">${cueLabel(c)}</span></td>
       <td style="width:60px" class="mono dim2">${sceneTag(c.scene)}</td>
-      <td style="min-width:280px"><div style="font-size:13px;line-height:1.4">${c.scr?`<span class="scr-tag">${esc(c.scr)}</span>`:''}${esc(c.desc)}</div>
+      <td style="min-width:280px"><div style="font-size:13px;line-height:1.4">${scrTags(c)}${esc(c.desc)}</div>
         ${c.note?`<div class="dim2" style="font-size:10.5px;margin-top:2px">${esc(c.note)}</div>`:''}</td>
       <td style="width:130px" class="dim" >${esc(c.trig)}</td>
       <td style="width:64px" class="mono dim2">${esc(c.dur||'—')}</td>
@@ -1843,7 +1929,7 @@ function viewRun(){
         <div class="card">
           <div class="sec">Standby${next?' · '+cueLabel(next):''}</div>
           ${next?`<div class="badge ${TYPES[next.type].cls}" style="margin-bottom:8px">${TYPES[next.type].label.toUpperCase()}</div>
-            <div style="font-size:15px;line-height:1.45;margin:6px 0 8px">${next.scr?`<span class="scr-tag">${esc(next.scr)}</span>`:''}${esc(next.desc)}</div>
+            <div style="font-size:15px;line-height:1.45;margin:6px 0 8px">${scrTags(next)}${esc(next.desc)}</div>
             <div class="dim2" style="font-size:11px">${esc(next.trig)} · ${esc(next.dur||'—')} · scene ${sceneTag(next.scene)}</div>
             <div class="dim2" style="font-size:11px;margin-top:8px">${list.length-idx-1} cue${list.length-idx-1===1?'':'s'} after this one</div>`
             :'<div class="dim" style="font-size:13px">Last cue of the show. Stand by for the call.</div>'}
@@ -1858,7 +1944,7 @@ function viewRun(){
         <div class="card">
           <div class="sec">Now cueing</div>
           <div class="badge ${TYPES[cue.type].cls}">${TYPES[cue.type].label.toUpperCase()}</div>
-          <div style="font-size:15px;line-height:1.45;margin:8px 0 6px">${cue.scr?`<span class="scr-tag">${esc(cue.scr)}</span>`:''}${esc(cue.desc)}</div>
+          <div style="font-size:15px;line-height:1.45;margin:8px 0 6px">${scrTags(cue)}${esc(cue.desc)}</div>
           <div class="dim2" style="font-size:11px">${esc(cue.trig)} · ${esc(cue.dur||'—')}</div>
           ${cue.note?`<div class="dim" style="font-size:11.5px;margin-top:8px;line-height:1.5">${esc(cue.note)}</div>`:''}
           <div style="margin-top:13px;border-top:1px solid var(--line);padding-top:10px">
@@ -1942,7 +2028,8 @@ function addScene(actId){
   if(!actId){ S.acts.push({id:uid('a'), no:'I', name:'Act I'}); actId = S.acts[0].id; }
   const inAct = sceneList().filter(s=>s.act===actId);
   const no = inAct.length ? Math.max.apply(null, inAct.map(s=>+s.no||0)) + 1 : 1;
-  const sc = {id:uid('s'), act:actId, no:String(no), title:'Scene ' + no, duration:'', synopsis:''};
+  const sc = {id:uid('s'), act:actId, no:String(no), title:'Scene ' + no, duration:'', synopsis:'',
+    dMain:'', dSide:'', dPort:'', dLight:'', dSound:'', dSet:''};
   S.scenes.push(sc); ensureApps(); save();
   UI.scene = sc.id; go('stage');
   toast('Scene ' + no + ' added — rename it below the stage.');
@@ -1993,7 +2080,9 @@ function addCue(){
     scene:document.getElementById('ncq-scene').value, desc,
     trig:document.getElementById('ncq-trig').value,
     dur:document.getElementById('ncq-dur').value.trim(),
-    scr: type==='SCR' ? document.getElementById('ncq-scr').value : '', note:''});
+    scr: type==='SCR' ? document.getElementById('ncq-scr').value : '',
+    sl:  type==='SCR' ? document.getElementById('ncq-sl').value.trim() : '',
+    note:''});
   save(); render(); toast('Cue added.');
 }
 
