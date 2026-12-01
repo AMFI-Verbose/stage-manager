@@ -105,7 +105,7 @@ Partial roles work too: `the robber girl` finds *Little Robber Girl*, `the old w
 `enter`, `exit` and `to marks`. Lines the app cannot read stay in the log with a hint instead
 of guessing. **Undo run** reverts the whole batch at once.
 
-Chinese directions use the same parser: `Gerda 走到左前`, `Kay 退场`, `所有人回位`. Position
+Chinese directions use the same parser: `Gerda 走到左前`, `Kai 退场`, `所有人回位`. Position
 words are `前 / 中 / 后` × `左 / 右`, plus `上场`, `退场` and `回位`.
 
 ## Movement paths
@@ -120,9 +120,9 @@ The path starts from the actor's current mark. It is stored per scene and actor 
 travels with Export / Import, and **Clear path** removes it. **Preview path** plays it in the stage
 editor. **Copy blocking from…** copies paths too.
 
-In **Run show**, when a scene begins, actors with a path are placed at their mark and follow it;
-auto-move handles the rest. GO within the same scene does not restart it, and **Replay movement**
-plays the current scene again.
+In **Run show**, when a scene begins, actors with a path are placed where the book has them on that
+cue and follow it; auto-move handles the rest. GO within the same scene does not restart it, and
+**Replay movement** plays it again.
 
 Paths and cue blocking share the same floor, so one has to give way. A path is walked on the first
 cue of its scene, starting from wherever the book puts that actor on that cue. Its last point is
@@ -136,9 +136,9 @@ A scene is not one frozen picture. Every cue can carry its own blocking line, in
 language as above, and the floor moves as the cues go:
 
 ```
-q3   Kay crosses to downstage right; the Troll exits upstage right
-q5   the Snow Queen enters from stage right; the Snow Queen to upstage centre
-q9   Kay exits; the Snow Queen exits
+LX01  Grandmother to centre; Gerda and Kai to downstage centre
+SQ04  Kai crosses to downstage right; Gerda to downstage left
+SQ05  the Snow Queen enters from stage right; Kai to centre
 ```
 
 You write these in the run: the **Now cueing** card has a *Blocking on this cue* field, and
