@@ -690,9 +690,9 @@ function seed(){
      dSet:'Forest half-round: physical tree silhouette panels and stumps across midstage; gypsy dolls around them; reindeer harness; gloves handed over.'},
     {id:'s8', act:'a2', no:'2', title:'The Northern Tundra', duration:'8 min',
      synopsis:'The Snow Drifts lullaby; Aurora Borealis wakes them. She lights the sky and sends Gerda across the ice field to the iceberg palace.',
-     dMain:'Slide S8-M1 (loop, dark): starry arctic night, flat ice-field horizon, dark green-black sky. S8-M2 (Aurora rise): animated aurora ribbons — green/violet/pink curtains pulsing as Aurora walks up; stars kept. S8-M3 (reveal): aurora fades to calm dawn ice field, iceberg palace revealed on the USR horizon, long ice path DS→palace.',
-     dSide:'Side L: ice-field horizon and drifting snow; Snow Drifts wing side. Side R: ice path and palace approach; Randolph and Gladys wait SR.',
-     dLight:'Tundra dark; upstage lights rise gradually as Aurora walks the spiral; aurora wash matches ribbon colours; reveal adds a cold-warm top.',
+     dMain:'One continuous arctic panorama spanning all three screens (slide S8-P1): flat ice-field horizon, starry green-black sky, green/violet/pink aurora ribbons across the whole span, iceberg palace on the right horizon with a long ice path DS→palace. No seams between screens; the Main shows the centre third.',
+     dSide:'Same panorama continued across the seam: Side L = left ice-field/drift wing (Snow Drifts side); Side R = right path and palace approach (Randolph and Gladys wait SR). Identical image, no cut or separate artwork on the sides.',
+     dLight:'Tundra dark; upstage lights rise gradually as Aurora walks the spiral; aurora wash matches ribbon colours; the wake chord brings a cold-warm top.',
      dSound:'Wind; soft mossy music; dissonant lullaby harmony under the Snow Drifts; Aurora wake chord.',
      dSet:'Spiral blocking: Gerda CS, Randolph USL, Aurora USC; three Snow Drifts DSL; shovel drives them off; lights follow her walk up.'},
     {id:'s9', act:'a2', no:'3', title:'The Ice Palace', duration:'12 min',
@@ -803,13 +803,11 @@ function seed(){
     {id:'q54', scene:'s7', type:'SFX',  desc:'Blizzard and snowdrift summoning wind, high-pitched harmony underneath', trig:'Cue on line', dur:'6 s', note:''},
 
     {id:'q55', scene:'s8', type:'LFX',  desc:'Tundra dark; lights rise gradually as Aurora walks up', trig:'Standby / GO', dur:'12 s', note:''},
-    {id:'q56', scene:'s8', type:'SCR',  scr:'Main', sl:'S8-M1', desc:'Main backdrop — starry arctic night, flat ice-field horizon, dark green-black sky', trig:'Auto-follow', dur:'loop', note:''},
-    {id:'q57', scene:'s8', type:'SCR',  scr:'Side L', sl:'S8-L1', desc:'Side L — ice-field horizon and drifting snow, Snow Drifts wing', trig:'Auto-follow', dur:'loop', note:''},
-    {id:'q58', scene:'s8', type:'SCR',  scr:'Side R', sl:'S8-R1', desc:'Side R — ice path and palace approach; Randolph and Gladys wait SR', trig:'Auto-follow', dur:'loop', note:''},
+    {id:'q56', scene:'s8', type:'SCR',  scr:'Main', sl:'S8-P1', desc:'Panorama centre third (Main backdrop) — flat ice-field horizon, starry green-black sky, aurora ribbons across the span, iceberg palace on the right horizon with long ice path', trig:'Auto-follow', dur:'loop', note:''},
+    {id:'q57', scene:'s8', type:'SCR',  scr:'Side L', sl:'S8-P1', desc:'Panorama left third (Side L) — ice-field horizon and drifting snow, Snow Drifts wing, continuous with the Main backdrop', trig:'Auto-follow', dur:'loop', note:''},
+    {id:'q58', scene:'s8', type:'SCR',  scr:'Side R', sl:'S8-P1', desc:'Panorama right third (Side R) — ice path and palace approach, Randolph and Gladys wait SR, continuous with the Main backdrop', trig:'Auto-follow', dur:'loop', note:''},
     {id:'q59', scene:'s8', type:'SFX',  desc:'Wind; Snow Drifts dissonant lullaby harmony', trig:'Cue on line', dur:'loop', note:''},
     {id:'q60', scene:'s8', type:'PROP',  desc:'Aurora shovel used to drive off the Snow Drifts', trig:'Cue on line', dur:'—', note:''},
-    {id:'q61', scene:'s8', type:'SCR',  scr:'Main', sl:'S8-M2', desc:'Main backdrop — animated aurora ribbons, green/violet/pink curtains pulsing as Aurora walks up', trig:'Cue on line', dur:'10 s', note:''},
-    {id:'q62', scene:'s8', type:'SCR',  scr:'Main', sl:'S8-M3', desc:'Main backdrop — aurora fades to dawn ice field, iceberg palace revealed USR, long ice path', trig:'Cue on line', dur:'8 s', note:''},
 
     {id:'q63', scene:'s9', type:'LFX',  desc:'Ice hall — cold white top, blue sides, crystal wash', trig:'Standby / GO', dur:'12 s', note:''},
     {id:'q64', scene:'s9', type:'SCR',  scr:'Main', sl:'S9-M1', desc:'Main backdrop — blue crystal ice hall, icicles, frozen columns', trig:'Auto-follow', dur:'loop', note:''},
@@ -901,7 +899,7 @@ function seed(){
     show:{title:'The Snow Queen', venue:'Black Box Theatre, Hiba Academy',
           director:'Ms. R. Adeyemi', dates:'10 – 12 Dec 2026',
           notes:'Ruth Cantrell 1983 adaptation. 9 scenes, two acts. LED rig: three large screens — main backdrop and L/R side screens. Snow runs throughout.'},
-    acts, scenes, cast, apps, props, cues, buy, wardrobe, company, ver:5
+    acts, scenes, cast, apps, props, cues, buy, wardrobe, company, ver:6
   };
 }
 
@@ -1176,7 +1174,7 @@ function loadState(){
   return null;
 }
 let S = loadState();
-if(!S || (S.ver || 1) < 5) S = seed();
+if(!S || (S.ver || 1) < 6) S = seed();
 
 /* Once every const and helper is live, hand each scene its opening tableau: the
    first blocking beat of that scene applied to an empty stage. */

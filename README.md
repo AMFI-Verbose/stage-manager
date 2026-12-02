@@ -158,9 +158,9 @@ direction in the nine scenes became a **beat** — 115 of them — and the run b
   over from the previous scene.
 - **The floor for B*n* is rebuilt** from that tableau plus every beat up to it. GO, back one,
   jump scene: the same beat always gives the same picture, and nothing accumulates.
-- **Design cues stay paperwork.** The 70 sound / light / prop / screen cues live on pages 05
+- **Design cues stay paperwork.** The 68 sound / light / prop / screen cues live on pages 05
   and 06 with their standby and duration; their blocking lines were removed, so no cue drives
-  the floor twice. Total book: 185 cues.
+  the floor twice. Total book: 183 cues.
 
 **People can be on stage and out of the light.** I.1 plays three areas on one set — cottage
 downstage, court upstage, cave in the corner — and they are separated by light, not by exits.
@@ -227,7 +227,9 @@ blocking live in one file.
 ## The seeded show
 
 The Snow Queen (Ruth Cantrell 1983 adaptation) — 2 acts, 9 scenes, 23 tracks, 31 props,
-70 design cues (18 sound, 10 light, 12 prop, 30 screen) and 115 blocking beats. Each scene's **Projection & set design** card lists the
+68 design cues (18 sound, 10 light, 12 prop, 28 screen) and 115 blocking beats. The II.2 tundra
+scene uses one continuous panorama (S8-P1) split across Main, Side L and Side R rather than
+separate side images. Each scene's **Projection & set design** card lists the
 Main backdrop PPT, side-screen content, lighting, sound and set dressing. Every
 block above can be edited in the app; the seed is just the starting book.
 
