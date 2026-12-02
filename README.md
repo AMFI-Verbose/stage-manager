@@ -185,6 +185,13 @@ I.1 runs three areas on one set, and the light does the separating — the app f
 - When the Goblin is first mentioned the light goes to the cave and **the eyes are a picture on
   the screen, no body**. The Goblin himself comes on later, **from stage left**, and only then
   is there a person in the cave.
+- He is **driven across into the cave by Servants 1 and 2** — taken by the arms out of the court
+  and walked to the stage-left corner where the caldron sits. He does not exit; the court dims
+  behind them and the servants step back into the dark.
+- **The Goblin and the Handsome Servant are one actor** (confirmed doubling): he drinks the
+  mixture, the cave goes out, quick change in the stage-left wing, and the Handsome Servant
+  walks straight back on from the same side. The legs in the caldron are a prop gag — they are
+  never the actor, so the change is never rushed.
 
 Where the script says something vague — "they cross", "the others go" — the beat uses one
 default: the person the line is about goes downstage centre, the group arcs upstage. That is
