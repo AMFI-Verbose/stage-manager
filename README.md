@@ -11,9 +11,15 @@ Open `StageManager.html` in any modern browser. No build step, no server, no dep
 **Run show** is the backstage screen. Everything you need to answer "who should be out there
 right now?" sits in one view:
 
-- **Now on stage** — the live floor for the scene you are in: actors as coloured discs at their
-  blocking marks, props as small tags. Under it, a row of name chips — tap one to check that
-  actor off as they arrive; the disc gets a green ring. `Clear checks` resets the scene.
+- **Now on stage** — the live floor for the scene you are in. Discs carry a **role code**
+  (`GER`, `SQ`, `S1`, `KAI`), not the actor's initials, so you read the character at a glance;
+  the colour matches the name chip below. Props show as small squares until you press **Props**.
+  Under the floor, a row of name chips — tap one to check that actor off as they arrive; the disc
+  gets a green ring. `Clear checks` resets the scene.
+- **NEXT·MOVE** — directly under the floor: dashed rings show where the people who move next
+  will stand, and one line names them. The app looks past cues that change nothing and tells you
+  how many cues ahead the next move is (`NEXT·MOVE ·3 cues`), so you can see feet about to move
+  before you call it.
 - **Wings** — everyone who is off stage right now, so you know who is waiting.
 - **Standby** — the next cue with its type (SQ / LX / PQ / SC), trigger and duration, plus a **THEN**
   list of the two or three cues after it.
@@ -77,24 +83,23 @@ You can also move people by hand. Drag a token, or click one and nudge it with t
 (hold Shift for 5% steps). ⌘/Ctrl Z undoes the last move, Delete sends the selected actor to
 the wings.
 
-Better still, type the blocking into **Movement directions** and press **Run moves**
-(⌘/Ctrl ↵ also works):
+Better still, use the **Blocking pad** in the scene sidebar — built so you never spell a name:
 
-```
-Snow Queen crosses to downstage left
-Gerda and Kay to centre
-Kay moves upstage
-Gerda enters from stage left
-The Snow Queen exits
-Everybody to marks
-```
+1. Tap the people. Chips come from your cast, filled with the role they play, so `Horace` and
+   `Servant #1` are separate buttons and nothing is inferred from what you type.
+2. Tap a place on the 3×3 pad — `US L / US C / US R`, `CS …`, `DS …`. House left/right follows the
+   `HOUSE ↓↑⇄` setting.
+3. Tap **Move here**, **Enter here**, **Exit**, or **To marks**. A dashed line above the buttons
+   shows the exact sentence that will be sent, so there is no hidden interpretation.
 
-Names resolve against roles and actors, doubling included — both `Reindeer` and `Randolph`
-reach the same track, and articles are ignored, so `Snow Queen` and `The Snow Queen` both work.
-Partial roles work too: `the robber girl` finds *Little Robber Girl*, `the old woman` finds
-*Old Woman of the Garden*. Places are `upstage / centre / downstage` × `left / right`, plus
-`enter`, `exit` and `to marks`. Lines the app cannot read stay in the log with a hint instead
-of guessing. **Undo run** reverts the whole batch at once.
+**Write line** puts that sentence straight into the chosen cue (`write to cue…`), so a move you
+rehearse becomes part of the book and replays on the GO. Two people sent to the same place are
+spread along it instead of stacking.
+
+Typing still works in cue blocking lines, and it is now **strict**: a line moves only the people
+it names, or nobody at all. `Servant 1 to DS left` moves Servant #1 and leaves Horace — Servant #3
+— alone; a role shared by two cast members (`servant` without a number) is refused with the
+candidates named rather than guessed. **Undo run** reverts the whole batch at once.
 
 ## Blocking written into the book
 
@@ -107,8 +112,9 @@ q5   the Snow Queen enters from stage right; the Snow Queen to upstage centre
 q9   Kay exits; the Snow Queen exits
 ```
 
-You write these in the run: the **Now cueing** card has a *Blocking on this cue* field, and
-anything you type takes effect the next time the floor redraws. The stage page lists each
+You write these while prepping, not while calling. The run shows the cue's blocking as
+read-only text, and the field sits folded under **edit blocking · prep only**. The blocking pad
+on the stage page writes them for you. The stage page lists each
 cue's beat under the cue text, so the plan reads as a sequence rather than a snapshot.
 
 Two rules make it trustworthy backstage:

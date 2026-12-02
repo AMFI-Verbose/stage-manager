@@ -193,6 +193,19 @@ nav#nav{display:flex;flex-direction:column;gap:3px}
 .side{min-width:0;display:flex;flex-direction:column;gap:16px}
 
 .dirbox{width:100%;min-height:92px;resize:vertical;font:12.5px/1.62 var(--sans);border-radius:10px}
+.padwho{display:flex;flex-wrap:wrap;gap:4px;max-height:132px;overflow-y:auto;padding:6px;border:1px solid var(--line);border-radius:9px;background:#fcfaf6}
+.padchip{font:11px/1 var(--base);padding:7px 9px;border-radius:7px;border:1px solid var(--line);background:#fff;color:var(--ink2);cursor:pointer;white-space:nowrap}
+.padchip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.padgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:9px}
+.padcell{height:42px;border:1px solid var(--line);border-radius:8px;background:#fff;cursor:pointer;font:10px/1 var(--mono);letter-spacing:.08em;color:var(--ink2)}
+.padcell span{font:9px/1 var(--mono);letter-spacing:.1em;color:var(--dim2)}
+.padcell i{font:12px/1 var(--mono);font-style:normal}
+.padcell.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.padcell.on span{color:rgba(255,255,255,.7)}
+.padprev{margin-top:9px;padding:8px 10px;border-radius:8px;background:#fbf8f2;border:1px dashed var(--line);font:12px/1.4 var(--base);color:var(--ink2)}
+.padacts{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:9px}
+.padsave{display:flex;gap:6px;margin-top:7px}
+.padsave select{flex:1}
 .dirbar{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
 .dirchips{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
 .dirchip{padding:4px 10px;border-radius:20px;border:1px solid var(--line2);background:#fff;font:10.5px/1.55 var(--sans);color:var(--dim);cursor:pointer;white-space:nowrap}
@@ -235,8 +248,12 @@ nav#nav{display:flex;flex-direction:column;gap:3px}
 .ltok{position:absolute;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;background:#fff;border:2px solid var(--c,#888);
   display:grid;place-items:center;font:600 11px/1 var(--sans);color:var(--c,#444);box-shadow:0 2px 7px rgba(40,32,24,.15)}
 .floorwrap.small .ltok{width:30px;height:30px;font-size:8.5px;border-width:1.5px}
+.ltok.coded{font:10px/1 var(--mono);letter-spacing:.02em}
 .ltok.ok{box-shadow:0 0 0 3px #d7eee0}
 .ltok .llbl{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);margin-bottom:5px;font:9px/1.2 var(--sans);color:#4d5461;background:rgba(255,255,255,.97);border:1px solid rgba(24,29,38,.10);box-shadow:0 1px 3px rgba(24,29,38,.07);padding:1px 5px;border-radius:4px;white-space:nowrap;max-width:92px;overflow:hidden;text-overflow:ellipsis}
+.ltok.lbl-below .llbl{bottom:auto;top:100%;margin-bottom:0;margin-top:5px}
+.ltok.lbl-right .llbl{left:calc(100% + 4px);bottom:auto;top:50%;transform:translateY(-50%)}
+.ltok.lbl-left .llbl{right:calc(100% + 4px);left:auto;bottom:auto;top:50%;transform:translateY(-50%)}
 .ltok.edge-l .llbl{left:0;transform:none}
 .ltok.edge-r .llbl{left:auto;right:0;transform:none}
 .ltok.edge-l.edge-r .llbl{left:50%;right:auto;transform:translateX(-50%)}
@@ -274,6 +291,7 @@ nav#nav{display:flex;flex-direction:column;gap:3px}
 .crow .conote b{font:8.5px/1 var(--mono);letter-spacing:.1em;font-style:normal;text-transform:uppercase;color:var(--dim2);margin-right:5px}
 @media (max-width:860px){.wrow{grid-template-columns:1fr;gap:4px}.crow{grid-template-columns:1fr 60px;row-gap:2px}.crow .ppl{grid-column:1/-1}}
 .floorwrap.small .ltok .llbl{display:none}
+.lpropdot{position:absolute;width:7px;height:7px;border-radius:2px;background:#c9bda4;border:1px solid #a89b80;transform:translate(-50%,-50%);opacity:.55}
 .lprop{position:absolute;transform:translate(-50%,-50%);font:9px/1.3 var(--sans);color:#6b6151;background:#fff;border:1px solid #e0d8c8;border-left:2px solid #9a8a6e;
   border-radius:4px;padding:1px 4px;max-width:88px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .floorwrap.small .lprop{font-size:8px;max-width:60px}
@@ -284,6 +302,19 @@ nav#nav{display:flex;flex-direction:column;gap:3px}
 .chipbtn i{width:7px;height:7px;border-radius:2px;background:var(--c,#888);flex:0 0 7px}
 .chipbtn.ok{background:#f1f9f4;border-color:#93c3a6;color:#2c6746}
 .chipbtn.ok .tick{font-size:10px;color:#2c6746}
+.lghost{position:absolute;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;border:1.5px dashed rgba(24,29,38,.30);display:grid;place-items:center;font:10px/1 var(--mono);color:rgba(24,29,38,.42);z-index:3;pointer-events:none}
+.floorwrap.small .lghost{width:26px;height:26px;font-size:7px}
+.lghost em{font-style:normal;font-size:13px;opacity:.5}
+.lghost.out{border-color:rgba(190,60,50,.35);color:rgba(190,60,50,.55)}
+.mvread{display:flex;gap:9px;align-items:baseline;font-size:12px;line-height:1.5}
+.mvread .k{font:9px/1.5 var(--mono);letter-spacing:.14em;color:var(--dim2);flex:0 0 52px}
+.mvread .v{color:var(--ink)}
+.prepedit{margin-top:8px;border-top:1px dashed var(--line);padding-top:7px}
+.prepedit summary{font:9px/1.6 var(--mono);letter-spacing:.12em;color:var(--dim2);cursor:pointer;list-style:none}
+.nextmove{margin-top:12px;padding:11px 14px;border-radius:10px;background:#fbf8f2;border:1px solid var(--line);display:flex;gap:12px;align-items:baseline}
+.nextmove .k{font:9px/1.5 var(--mono);letter-spacing:.14em;color:var(--dim2);flex:0 0 54px}
+.nextmove .v{font-size:14px;line-height:1.45;color:var(--ink)}
+.nextmove .v b{font-weight:600}
 .livbar{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
 .livbar .btn{flex:1;min-width:118px;justify-content:center}
 .livefoot{position:sticky;bottom:0;margin-top:16px;padding:12px 2px 8px;background:linear-gradient(180deg,rgba(243,240,234,0),rgba(243,240,234,.94) 38%)}
@@ -1101,7 +1132,7 @@ const NAV = [
   ['logistics','Buy list &amp; wardrobe'],
   ['run','Run Show']
 ];
-let UI = {view:'overview', scene:'s1', propQ:'', propStatus:'all', cueType:'all', runIdx:0, started:null, executed:[], face:'d', mirror:false, auto:true, speed:1, playing:false};
+let UI = {view:'overview', scene:'s1', propQ:'', propStatus:'all', cueType:'all', runIdx:0, started:null, executed:[], face:'d', mirror:false, auto:true, speed:1, playing:false, padSel:[], padSpot:'50|0', padCue:'', props:false};
 try{ const u = JSON.parse(localStorage.getItem(LS_UI)||'null'); if(u && u.view) UI = Object.assign(UI, u, {started:null}); }catch(e){}
 
 function go(view, scene){
@@ -1258,6 +1289,10 @@ function tokProp(m){
 }
 
 function viewStage(){
+  const padPicked = UI.padSel || [];
+  const sp = String(UI.padSpot || '50|0').split('|');
+  const padSpot = {row: Number(sp[0]), col: Number(sp[1])};
+  const picked = padPicked;
   const scenes = sceneList();
   if(!sceneOf(UI.scene)) UI.scene = scenes[0] ? scenes[0].id : null;
   if(!UI.scene) return `<div class="wrap"><div class="card" style="text-align:center;padding:56px 20px">
@@ -1351,7 +1386,7 @@ function viewStage(){
           <div class="stage-band">${UI.face==='u' ? 'UPSTAGE · BACK WALL' : 'AUDIENCE · AROUND THE ARC'}${UI.mirror ? ' · MIRRORED' : ''}</div>
         </div>
         <div class="stage-hint">Plan view of the half-round floor — back wall behind the cast, audience around the arc. Use <b>HOUSE</b> to flip the plan (audience top or bottom) or mirror it, so it matches the side of the stage you are standing on.
-        <br> Drag a circle or a tag anywhere inside the curve; the position saves to this scene. Click a token to select it, nudge with the arrow keys (hold Shift for 5% steps), ⌘/Ctrl Z to undo. Or write a note in Movement directions and let the app walk the blocking for you.</div>
+        <br> Drag a circle or a tag anywhere inside the curve; the position saves to this scene. Click a token to select it, nudge with the arrow keys (hold Shift for 5% steps), ⌘/Ctrl Z to undo. Or use the blocking pad below: tap who, tap where, tap the action — the app walks them there.</div>
 
         <div class="card" style="margin-top:20px">
           <div class="sec">Scene details</div>
@@ -1375,16 +1410,28 @@ function viewStage(){
 
       <div class="side">
         <div class="card">
-          <div class="sec">Movement directions</div>
-          <textarea class="ta dirbox" id="dir-input" placeholder="Puck crosses to downstage left&#10;Titania and Bottom to centre&#10;Everyone to marks&#10;Theseus exits">${esc(UI.dirText||'')}</textarea>
-          <div class="dirbar">
-            <button class="btn primary sm" data-act="runmove">Run moves</button>
-            <button class="btn sm" data-act="undorun">Undo run</button>
+          <div class="sec">Blocking pad · tap, don’t type</div>
+          <div class="dim2" style="font-size:11px;line-height:1.5;margin-bottom:9px">Tap who → tap where → tap the action. Nothing to spell, nothing to mis-parse.</div>
+          <div class="padwho">${S.cast.map(c=>`<button class="padchip${picked.indexOf(c.id)>=0?' on':''}" data-padsel="${c.id}">${esc((c.role||'').split('/')[0].trim())}</button>`).join('')}</div>
+          <div class="padgrid">
+            ${[['upstage',26],['centre',50],['downstage',63]].map(([rn,ry])=>[['left',-1],['centre',0],['right',1]].map(([cn,cx])=>{
+              const on = padSpot.row===ry && padSpot.col===cx;
+              return `<button class="padcell${on?' on':''}" data-padspot="${ry}|${cx}">${rn==='upstage'?'US':rn==='downstage'?'DS':'CS'} ${cn==='left'?'L':cn==='right'?'R':'C'}</button>`;
+            }).join('')).join('')}
           </div>
-          <div class="dirchips">
-            <button class="dirchip" data-dirfill="Puck crosses to downstage left">cross DS left</button>
-            <button class="dirchip" data-dirfill="Puck crosses to upstage right">cross US right</button>
-            <button class="dirchip" data-dirfill="Everybody to marks">to marks</button>
+          <div class="padprev">${esc(padLine('move') || 'tap names, then a place')}</div>
+          <div class="padacts">
+            <button class="btn primary sm" data-padact="move">Move here</button>
+            <button class="btn sm" data-padact="enter">Enter here</button>
+            <button class="btn sm" data-padact="exit">Exit</button>
+            <button class="btn sm" data-padact="marks">To marks</button>
+          </div>
+          <div class="padsave">
+            <select class="sel sm" data-padcue="1">
+              <option value="">write to cue…</option>
+              ${cuesIn(sc.id).map(c=>`<option value="${c.id}" ${UI.padCue===c.id?'selected':''}>${cueLabel(c)} · ${esc(c.desc).slice(0,26)}</option>`).join('')}
+            </select>
+            <button class="btn sm ghost" data-padact="save">Write line</button>
           </div>
           <div class="dirout" id="dir-out"></div>
         </div>
@@ -1798,24 +1845,62 @@ function togglePlay(){
   if(UI.playing) stopPlay(); else startPlay();
 }
 
-function liveFloor(sceneId, small, pts){
+function roleTag(role){
+  const first = String(role||'').split('/')[0].trim().replace(/^(the|a|an)\s+/i,'');
+  const num = first.match(/#?\s*(\d+)$/);
+  if(num) return first.replace(num[0],'').trim()[0].toUpperCase() + num[1];
+  const words = first.split(/[^A-Za-z]+/).filter(Boolean);
+  if(!words.length) return '?';
+  if(words.length === 1) return words[0].slice(0,3).toUpperCase();
+  return (words[0][0] + words[1][0] + (words[2] ? words[2][0] : '')).toUpperCase().slice(0,3);
+}
+
+function liveFloor(sceneId, small, pts, ghosts, opts){
+  const o = opts || {};
   const placed = pts ? ptsList(pts) : onStage(sceneId);
+  const taken = [];
+  const gh = (ghosts||[]).map(g=>{
+    const v = tf(g.x, g.y);
+    const c = castOf(g.id);
+    return `<span class="lghost${g.exit?' out':''}" style="left:${v.x}%;top:${v.y}%">${g.exit?'<em>✕</em>':roleTag(c?c.role:'')}</span>`;
+  }).join('');
   const marks  = pmarksIn(sceneId);
-  const toks = placed.map(p=>{
-    const a = appOf(sceneId, p.cast.id);
+  const seen = [];
+  const vlist = placed.map(p=>{
     const v = tf(p.x, p.y);
+    let k = 0;
+    while(k < 6 && seen.some(sv=>Math.abs(sv.x - v.x) < 5.5 && Math.abs(sv.y - v.y) < 5.5)){ k++; v.x += 2.8; v.y += 1.2; }
+    seen.push({x:v.x, y:v.y});
+    return v;
+  });
+  const toks = placed.map((p,i)=>{
+    const a = appOf(sceneId, p.cast.id);
+    const v = vlist[i];
     const edge = v.x < 26 ? ' edge-l' : (v.x > 74 ? ' edge-r' : '');
     const short = p.cast.role.split('/')[0].trim();
-    return `<span class="ltok${a && a.set ? ' ok' : ''}${edge}" data-id="${p.cast.id}" style="left:${v.x}%;top:${v.y}%;--c:${p.cast.color}" title="${esc(p.cast.role)}">${initials(p.cast.name)}<span class="llbl">${esc(short)}</span></span>`;
+    const slots = [
+      {cls:'',             x:v.x,      y:v.y - 7},
+      {cls:' lbl-below',   x:v.x,      y:v.y + 7},
+      {cls:' lbl-right',   x:v.x + 12, y:v.y},
+      {cls:' lbl-left',    x:v.x - 12, y:v.y}
+    ];
+    const slot = slots.find(sl=>!taken.some(t=>Math.abs(t.x - sl.x) < 9 && Math.abs(t.y - sl.y) < 6)) || slots[0];
+    const pos = o.codes ? '' : slot.cls;
+    if(!o.codes) taken.push({x:slot.x, y:slot.y});
+    return `<span class="ltok${a && a.set ? ' ok' : ''}${edge}${pos}${o.codes ? ' coded' : ''}" data-id="${p.cast.id}" style="left:${v.x}%;top:${v.y}%;--c:${p.cast.color}" title="${esc(p.cast.role)}">${o.codes ? roleTag(short) : initials(p.cast.name)}${o.codes ? '' : '<span class="llbl">' + esc(short) + '</span>'}</span>`;
   }).join('');
-  const prs = marks.map(m=>{
+  const prs = o.hideProps ? marks.map(m=>{
+    const pr = propOf(m.prop); if(!pr) return '';
+    const v = tf(m.x, m.y);
+    return `<span class="lpropdot" style="left:${v.x}%;top:${v.y}%" title="${esc(pr.name)}"></span>`;
+  }).join('') : marks.map(m=>{
     const pr = propOf(m.prop); if(!pr) return '';
     const v = tf(m.x, m.y);
     const anchor = v.y > 88 ? 'translate(-50%,-100%)' : (v.y < 10 ? 'translate(-50%,0)' : 'translate(-50%,-50%)');
     const nm = pr.name.length > 14 ? pr.name.slice(0,13) + '…' : pr.name;
     return `<span class="lprop" style="left:${v.x}%;top:${v.y}%;transform:${anchor}">${esc(nm)}</span>`;
   }).join('');
-  return `<div class="floorwrap${small?' small':''}${UI.face==='u'?' up':''}"${small?'':' id="live-main"'}>${toks}${prs}</div>`;
+  return `<div class="floorwrap${small?' small':''}${UI.face==='u'?' up':''}"${small?'':' id="live-main"'}>${gh}${toks}${prs}</div>`;
 }
 
 function deltaFromPts(pts, toId){
@@ -1876,6 +1961,37 @@ function viewRun(){
   const movesHere = cue.mv ? compileDirections(cue.mv, Object.keys(pts)) : [];
   const movesOk  = movesHere.filter(x=>x.ok).length;
 
+  /* what the next cue does to this floor — drawn as dashed rings */
+  const ghosts = [];
+  const nextMoves = [];
+  let ghostAhead = 0, ghostPts = null;
+
+  /* Look past cues that change nothing: the SM wants the next time feet move,
+     not necessarily the very next cue number. */
+  for(let j = idx + 1; j < list.length && list[j].scene === cue.scene; j++){
+    const np = cuePtsFor(list[j].scene, j);
+    const changed = Object.keys(np).some(id=>{
+      const now = pts[id];
+      return !now || Math.abs(now.x-np[id].x) > 2 || Math.abs(now.y-np[id].y) > 2;
+    }) || Object.keys(pts).some(id=>!np[id]);
+    if(changed){ ghostPts = np; ghostAhead = j - idx; break; }
+  }
+
+  if(ghostPts){
+    Object.keys(ghostPts).forEach(id=>{
+      const now = pts[id], to = ghostPts[id];
+      const c = castOf(id);
+      if(!now){ ghosts.push({id, x:to.x, y:to.y}); nextMoves.push((c||{}).role + ' enters'); return; }
+      if(Math.abs(now.x-to.x) > 2 || Math.abs(now.y-to.y) > 2){
+        ghosts.push({id, x:to.x, y:to.y});
+        nextMoves.push((c||{}).role);
+      }
+    });
+    Object.keys(pts).forEach(id=>{
+      if(!ghostPts[id]){ ghosts.push({id, x:pts[id].x, y:pts[id].y, exit:true}); nextMoves.push((castOf(id)||{}).role + ' exits'); }
+    });
+  }
+
   /* animate the floor from wherever it was standing at the previous cue */
   const runKey = cue.scene + '@' + idx;
   if(lastRun && lastRun.key !== runKey) pendingFrom = lastRun.pts;
@@ -1903,9 +2019,13 @@ function viewRun(){
       <div class="card floorcard">
         <div class="sec" style="display:flex;justify-content:space-between;align-items:center;gap:10px">
           <span>Now on stage · ${checked}/${placed.length} checked</span>
-          <button class="sp-btn" data-clearset="${cue.scene}" style="flex:0 0 auto">Clear checks</button>
+          <div style="display:flex;gap:6px;flex:0 0 auto">
+            <button class="sp-btn${UI.props?' on':''}" data-act="props" title="Show prop names on the floor">Props</button>
+            <button class="sp-btn" data-clearset="${cue.scene}">Clear checks</button>
+          </div>
         </div>
-        ${liveFloor(cue.scene, false, pts)}
+        ${liveFloor(cue.scene, false, pts, ghosts, {hideProps:!UI.props, codes:true})}
+        ${nextMoves.length?`<div class="nextmove"><span class="k">NEXT·MOVE${ghostAhead>1?' ·'+ghostAhead+' cues':''}</span><span class="v">${nextMoves.slice(0,6).map(x=>`<b>${esc(x)}</b>`).join(' &nbsp;·&nbsp; ')}${nextMoves.length>6?` &nbsp;·&nbsp; +${nextMoves.length-6}`:''}</span></div>`:''}
         <div class="setrow">
           ${placed.map(p=>{
             const a = appOf(cue.scene, p.cast.id);
@@ -1938,9 +2058,11 @@ function viewRun(){
           <div class="dim2" style="font-size:11px">${esc(cue.trig)} · ${esc(cue.dur||'—')}</div>
           ${cue.note?`<div class="dim" style="font-size:11.5px;margin-top:8px;line-height:1.5">${esc(cue.note)}</div>`:''}
           <div style="margin-top:13px;border-top:1px solid var(--line);padding-top:10px">
-            <div style="font:9px/1 var(--mono);letter-spacing:.16em;color:var(--dim2);margin-bottom:6px">BLOCKING ON THIS CUE</div>
-            <input class="inp" style="font-size:11.5px" data-k="cue" data-i="${cue.id}" data-f="mv" value="${esc(cue.mv||'')}" placeholder="Gerda crosses to downstage left">
-            <div class="dim2" style="font-size:10.5px;margin-top:6px">${cue.mv ? (movesOk ? 'Moves the floor on the GO.' : 'No name in that line matches this scene.') : 'Empty — nobody moves when this cue goes.'}</div>
+            <div class="mvread"><span class="k">BLOCKING</span><span class="v">${cue.mv ? esc(cue.mv) : 'Nobody moves on this cue.'}</span></div>
+            <details class="prepedit"><summary>edit blocking · prep only</summary>
+              <input class="inp" style="font-size:11.5px;margin-top:8px" data-k="cue" data-i="${cue.id}" data-f="mv" value="${esc(cue.mv||'')}" placeholder="Gerda crosses to downstage left">
+              <div class="dim2" style="font-size:10.5px;margin-top:6px">${cue.mv ? (movesOk ? 'Reads clean — moves the floor on the GO.' : 'No name in that line matches this scene.') : 'Empty — nobody moves when this cue goes.'}</div>
+            </details>
           </div>
         </div>
 
@@ -2128,10 +2250,25 @@ function filterPropRows(){
    12. EVENT WIRING
    ================================================================== */
 document.addEventListener('click', e=>{
-  const el = e.target.closest('[data-view],[data-act],[data-addscene],[data-delscene],[data-place],[data-send],[data-delcast],[data-delprop],[data-delcue],[data-rmprop],[data-rmpropscene],[data-jump]');
+  const el = e.target.closest('[data-view],[data-act],[data-addscene],[data-delscene],[data-place],[data-send],[data-delcast],[data-delprop],[data-delcue],[data-rmprop],[data-rmpropscene],[data-jump],[data-padsel],[data-padspot],[data-padact]');
   if(!el) return;
 
   if(el.dataset.view){ go(el.dataset.view, el.dataset.scene); return; }
+
+  if(el.dataset.padsel){
+    const id = el.dataset.padsel;
+    UI.padSel = UI.padSel || [];
+    const at = UI.padSel.indexOf(id);
+    if(at >= 0) UI.padSel.splice(at, 1); else UI.padSel.push(id);
+    persistUI(); render();
+    return;
+  }
+  if(el.dataset.padspot){
+    UI.padSpot = el.dataset.padspot;
+    persistUI(); render();
+    return;
+  }
+  if(el.dataset.padact){ padAct(el.dataset.padact); return; }
 
   if(el.dataset.act){
     const act = el.dataset.act;
@@ -2155,6 +2292,7 @@ document.addEventListener('click', e=>{
     else if(act==='startrun') startRun(0);
     else if(act==='autoarrange') autoArrange();
     else if(act==='lineup') lineUp();
+    else if(act==='props'){ UI.props = !UI.props; persistUI(); render(); }
     else if(act==='runmove') runDirections();
     else if(act==='undorun') undoRun();
     else if(act==='play') togglePlay();
@@ -2353,6 +2491,7 @@ document.addEventListener('change', e=>{
 
 document.addEventListener('input', e=>{
   if(e.target && e.target.id === 'dir-input') UI.dirText = e.target.value;
+  if(e.target && e.target.dataset && e.target.dataset.padcue){ UI.padCue = e.target.value; persistUI(); }
 });
 document.addEventListener('keydown', e=>{
   if(e.target && e.target.id === 'dir-input' && (e.metaKey || e.ctrlKey) && e.key === 'Enter'){
@@ -2519,56 +2658,53 @@ function tokenEl(kind, id){
   return document.querySelector('[data-kind="' + kind + '"][data-id="' + id + '"]');
 }
 
-function dirCastIndex(){
-  const idx = [];
-  S.cast.forEach(c=>{
-    idx.push([c.name.toLowerCase(), c]);
-    c.role.toLowerCase().split(/[\/,&]+|\band\b/).forEach(pt=>{
-      pt.trim().split(/\s+/).forEach(w=>{
-        if(w.length > 1 && !['the','of','a','an'].includes(w)) idx.push([w, c]);
-      });
-    });
+function dirKeys(c){
+  const keys = [];
+  const add = k => {
+    const t = String(k||'').toLowerCase().replace(/[’']/g,'').replace(/\s+/g,' ').trim();
+    if(t && t.length > 1 && !['the','a','an','of','and','&'].includes(t)) keys.push(t);
+  };
+  const NOS = ['one','two','three','four','five','six','seven','eight','nine'];
+  add(c.name);
+  if(c.name) add(String(c.name).split(/\s+/)[0]);
+  String(c.role||'').split(/[\/,&]+|\band\b/).forEach(part=>{
+    const p = part.trim();
+    if(!p) return;
+    add(p);                                       // servant #3
+    add(p.replace(/#/g,' '));                     // servant 3
+    add(p.replace(/#\s*(\d+)/g, (m,n)=>' '+NOS[+n-1]));  // servant three
+    add(p.split(/\s+/)[0]);                       // servant  (only safe if nobody else shares it)
   });
-  return idx.sort((a,b)=>b[0].length - a[0].length);
+  return keys;
 }
 
 function dirMatch(text){
-  const found = [];
-  let rest = ' ' + text.toLowerCase().replace(/[’']s\b/g, '') + ' ';
+  let rest = ' ' + String(text).toLowerCase().replace(/[’']s\b/g,'').replace(/\s+/g,' ') + ' ';
+  const hits = [];
+  const bad  = [];
 
-  /* exact names and role parts first */
-  dirCastIndex().forEach(([key,c])=>{
-    if(found.indexOf(c.id) >= 0) return;
-    const esc = key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    const re = new RegExp('(^|[^a-z])' + esc + '([^a-z]|$)');
-    if(re.test(rest)){ found.push(c.id); rest = rest.replace(re, '$1 '); }
-  });
+  /* every key, with the full list of people who answer to it */
+  const index = new Map();
+  S.cast.forEach(c=>dirKeys(c).forEach(k=>{
+    if(!index.has(k)) index.set(k, []);
+    if(index.get(k).indexOf(c) < 0) index.get(k).push(c);
+  }));
+  const keys = [...index.keys()].sort((a,b)=>b.length - a.length);
 
-  /* then partial roles — “the robber girl” finds Little Robber Girl,
-     “the old woman” finds Old Woman of the Garden */
-  S.cast.forEach(c=>{
-    if(found.indexOf(c.id) >= 0) return;
-    const words = c.role.toLowerCase().split(/[\/,&]+/)
-      .flatMap(w=>w.trim().split(/\s+/))
-      .filter(w=>w && !['the','of','a','an'].includes(w));
-    let best = null;
-    words.forEach((_, i)=>{
-      for(let j = words.length; j > i; j--){
-        const seq = words.slice(i, j);
-        if(seq.length < 2) continue;
-        const esc = seq.join(' ').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-        if(new RegExp('(^|[^a-z])' + esc + '([^a-z]|$)').test(rest)){
-          if(!best || seq.length > best.length) best = seq;
-          break;
-        }
-      }
-    });
-    if(best){
-      found.push(c.id);
-      rest = rest.replace(best.join(' '), ' ');
+  keys.forEach(k=>{
+    if(!rest.includes(k)) return;
+    const re = new RegExp('(^|[^a-z0-9])' + k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&') + '([^a-z0-9]|$)');
+    if(!re.test(rest)) return;
+    const owners = index.get(k);
+    const fresh = owners.filter(c=>hits.indexOf(c) < 0);
+    if(fresh.length === 1){ hits.push(fresh[0]); }
+    else if(fresh.length > 1){
+      bad.push({key:k, names: fresh.map(c=>c.role || c.name)});   /* refuse to guess */
     }
+    rest = rest.replace(re, '$1 ');
   });
-  return found;
+
+  return {ids: hits.map(c=>c.id), bad};
 }
 
 function dirIntent(text){
@@ -2595,7 +2731,13 @@ function compileDirections(raw, stageIds){
       if(/\b(marks|mark|places|reset|arrange|tidy|line up)\b/.test(lower)) return {line, ids, mode:'layout', ok:true};
       return {line, ids, mode:'move', row: it.row != null ? it.row : 46, col: it.col, ok:true};
     }
-    const ids = dirMatch(line);
+    const m = dirMatch(line);
+    const ids = m.ids;
+    if(m.bad.length){
+      const near = m.bad[0];
+      return {line, ids:[], mode:'—', ok:false,
+              note:'“' + near.key + '” could be ' + near.names.join(' or ') + ' — say which'};
+    }
     if(!ids.length) return {line, ids:[], mode:'—', ok:false, note:'no character I recognise'};
     const it = dirIntent(line);
     if(it.exit)  return {line, ids, mode:'exit', ok:true};
@@ -2653,7 +2795,10 @@ function execStep(st, done){
         a.on = false;
         return;
       }
-      const t = stepTarget(a, st);
+      const base = stepTarget(a, st);
+      const cnt = ids.length;
+      const off = cnt > 1 ? (n - (cnt - 1) / 2) * (cnt > 3 ? 4.6 : 5.6) : 0;
+      const t = clampDisc(base.x + off, base.y + (cnt > 2 ? (n % 2 ? 2.5 : -2.5) : 0));
       if(!a.on){
         a.on = true;
         a.x = t.x < 50 ? -12 : 112;
@@ -2676,9 +2821,37 @@ function dirLine(st){
          '<span><b>' + esc(st.line) + '</b>' + (st.note ? ' <span style="color:var(--dim2)">— ' + esc(st.note) + '</span>' : '') + '</span></div>';
 }
 
-function runDirections(){
+function padLine(kind){
+  const people = (UI.padSel||[]).map(castOf).filter(Boolean);
+  if(kind !== 'marks' && !people.length) return '';
+  const sp = String(UI.padSpot || '50|0').split('|');
+  const row = Number(sp[0]), col = Number(sp[1]);
+  const rowW = row === 26 ? 'upstage' : row === 63 ? 'downstage' : 'centre';
+  const colW = col === -1 ? ' left' : col === 1 ? ' right' : ' centre';
+  const who = people.map(c=>(c.role||'').split('/')[0].trim()).join(' and ');
+  if(kind === 'marks') return 'everybody to marks';
+  if(kind === 'exit')  return who + ' exits';
+  if(kind === 'enter') return who + ' enters from ' + (col === -1 ? 'stage left' : col === 1 ? 'stage right' : 'upstage centre');
+  return who + ' to ' + rowW + colW;
+}
+
+function padAct(kind){
+  const line = padLine(kind === 'save' ? 'move' : kind);
+  if(!line){ toast('Tap who first — names come from the cast, so nothing gets guessed.'); return; }
+  if(kind === 'save'){
+    const c = S.cues.find(x=>x.id === UI.padCue);
+    if(!c){ toast('Pick a cue first, then the line writes into its GO.'); return; }
+    c.mv = (c.mv && c.mv.trim() ? c.mv.replace(/;\s*$/,'') + '; ' : '') + line;
+    save(); render();
+    toast('Written into ' + cueLabel(c) + ' — it plays on the GO.');
+    return;
+  }
+  runDirections(line);
+}
+
+function runDirections(text){
   if(dirRunning){ toast('Still moving — give it a second.'); return; }
-  const box = document.getElementById('dir-input');
+  const box = { value: text != null ? text : '', focus(){} };
   if(!box || !box.value.trim()){
     toast('Write a direction first, e.g. “Puck crosses to downstage left”.');
     if(box) box.focus();
