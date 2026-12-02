@@ -139,11 +139,11 @@ everyone from there, so a cue that moves three people looks like a move rather t
 
 The book is built from the licensed script (Ruth Cantrell's adaptation, the YouthPLAYS copy
 issued to Hiba Academy Shanghai) rather than from typed-in guesses. Every bracketed stage
-direction in the nine scenes became a **beat** — 108 of them — and the run board walks beats.
+direction in the nine scenes became a **beat** — 115 of them — and the run board walks beats.
 
 | Scene | Beats | Scene | Beats |
 |---|---|---|---|
-| I.1 Cottage, Court & Cave | 17 | II.1 Forest Twilight | 15 |
+| I.1 Cottage, Court & Cave | 24 | II.1 Forest Twilight | 15 |
 | I.2 The Snowy Hill | 15 | II.2 The Northern Tundra | 7 |
 | I.3 The Conjure Woman Garden | 12 | II.3 The Ice Palace | 20 |
 | I.4 The Frozen Pond, Lapland | 9 | | |
@@ -160,7 +160,7 @@ direction in the nine scenes became a **beat** — 108 of them — and the run b
   jump scene: the same beat always gives the same picture, and nothing accumulates.
 - **Design cues stay paperwork.** The 70 sound / light / prop / screen cues live on pages 05
   and 06 with their standby and duration; their blocking lines were removed, so no cue drives
-  the floor twice. Total book: 178 cues.
+  the floor twice. Total book: 185 cues.
 
 **People can be on stage and out of the light.** I.1 plays three areas on one set — cottage
 downstage, court upstage, cave in the corner — and they are separated by light, not by exits.
@@ -220,7 +220,7 @@ blocking live in one file.
 ## The seeded show
 
 The Snow Queen (Ruth Cantrell 1983 adaptation) — 2 acts, 9 scenes, 23 tracks, 31 props,
-70 design cues (18 sound, 10 light, 12 prop, 30 screen) and 108 blocking beats. Each scene's **Projection & set design** card lists the
+70 design cues (18 sound, 10 light, 12 prop, 30 screen) and 115 blocking beats. Each scene's **Projection & set design** card lists the
 Main backdrop PPT, side-screen content, lighting, sound and set dressing. Every
 block above can be edited in the app; the seed is just the starting book.
 
