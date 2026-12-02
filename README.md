@@ -189,8 +189,8 @@ I.1 runs three areas on one set, and the light does the separating — the app f
   and walked to the stage-left corner where the caldron sits. He does not exit; the court dims
   behind them and the servants step back into the dark.
 - **The Goblin and the Handsome Servant are one actor** (confirmed doubling): he drinks the
-  mixture, the cave goes out, quick change in the stage-left wing, and the Handsome Servant
-  walks straight back on from the same side. The legs in the caldron are a prop gag — they are
+  mixture, the cave goes out, he crosses in the blackout to the **stage-right wing**, and the
+  Handsome Servant walks on from stage right. The legs in the caldron are a prop gag — they are
   never the actor, so the change is never rushed.
 
 Where the script says something vague — "they cross", "the others go" — the beat uses one

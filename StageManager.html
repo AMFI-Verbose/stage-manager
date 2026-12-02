@@ -485,8 +485,8 @@ function seed(){
       ["The distorted hand", "Goblin to downstage left", "He puts his hand into the silver mixture and pulls it out hideous and cold — no feeling in it at all."],
       ["The mirror forms", "Goblin to centre left", "The cooled mixture has become a mirror showing only the cold, ugly side of life; he looks in it and screams."],
       ["The jewel frame", "Goblin to downstage left", "He starts to fashion a jewelled frame for it — the perfect gift for a vain Queen."],
-      ["The disguise", "Goblin exits to stage left", "He cannot hand it to her himself: his looks repulsed her. He drinks the mixture — flash — and lights out on the cave. Quick change in the stage-left wing — same actor."],
-      ["The gift arrives — the Handsome Servant", "Handsome Servant enters from stage left; lit The Snow Queen; lit Servant #1; lit Servant #2; lit Servant #3", "LX: court up. The Handsome Servant (the Goblin, changed) bows and hands S1 the gift; S2 starts to dismiss him, the Queen stops him because he is so handsome."],
+      ["The disguise", "Goblin exits to stage right", "He cannot hand it to her himself: his looks repulsed her. He drinks the mixture — flash — and lights out on the cave; he crosses in the blackout behind the cottage pool to the stage-right wing. Quick change there."],
+      ["The gift arrives — the Handsome Servant", "Handsome Servant enters from stage right; lit The Snow Queen; lit Servant #1; lit Servant #2; lit Servant #3", "LX: court up. The Handsome Servant (the Goblin, changed) bows and hands S1 the gift; S2 starts to dismiss him, the Queen stops him because he is so handsome."],
       ["The mirror breaks", "Handsome Servant to upstage left; The Snow Queen to centre stage", "The Queen hands the baby to S3, opens the present, looks in the mirror. LX: flicker and distorted sound. She drops it; pieces land in her eyes, ears and heart; she falls."],
       ["Servants rush to her", "Servant #1 to centre left; Servant #2 to centre stage; Servant #3 to centre right", "They catch her as the lights go out on the court."],
       ["The legs in the caldron", "dark The Snow Queen; dark Servant #1; dark Servant #2; dark Servant #3; dark Handsome Servant", "LX: cave up, empty of the Goblin — he is already in the stage-left wing changing. The legs in the caldron are the prop gag, frozen solid. Lights out."],
@@ -612,12 +612,12 @@ function seed(){
     {id:'c2',  name:'George Wei',  role:'Kai',                    color:'#63b2ff', notes:'Mirror splinter business; frozen in the palace'},
     {id:'c3',  name:'Regina',      role:'The Snow Queen / Vain Queen', color:'#9aa7ff', notes:'Transformation arc; medallion of mirror shards'},
     {id:'c4',  name:'Sophia Chen', role:'Grandmother',             color:'#a3b8cc', notes:'Frames the evening from the cottage'},
-    {id:'c5',  name:'Uncast',       role:'Goblin',                 color:'#ff8f6b', notes:'Brews the distortion mirror, driven into the cave by S1+S2. Doubling CONFIRMED: same actor as the Handsome Servant — drinks the mixture, quick change in the stage-left wing, re-enters as the handsome servant'},
+    {id:'c5',  name:'Uncast',       role:'Goblin',                 color:'#ff8f6b', notes:'Brews the distortion mirror, driven into the cave by S1+S2. Doubling CONFIRMED: same actor as the Handsome Servant — drinks the mixture, quick change in the stage-RIGHT wing, re-enters from stage right as the handsome servant'},
     {id:'c6',  name:'Daniel Zhang', role:'Prince Erik',            color:'#ffc94d', notes:'Lapland prince; swaps disguises with Gerda'},
     {id:'c7',  name:'Matthew Zhuang', role:'Horace / Servant #3', color:'#7fc9c4', notes:'Court servant first, then daily outfit'},
     {id:'c8',  name:'Emma',        role:'Servant #1',             color:'#6fe0a8', notes:'Court servant, mirror holder'},
     {id:'c9',  name:'Uncast',       role:'Servant #2',             color:'#f2b45c', notes:'Court servant, scroll'},
-    {id:'c10', name:'Uncast',       role:'Handsome Servant',       color:'#d9a3ff', notes:'Doubling CONFIRMED: the Goblin after the quick change in the stage-left wing, delivering the mirror. He never shares the stage with himself — the caldron legs are a prop'},
+    {id:'c10', name:'Uncast',       role:'Handsome Servant',       color:'#d9a3ff', notes:'Doubling CONFIRMED: the Goblin after the quick change in the stage-RIGHT wing, delivering the mirror. He never shares the stage with himself — the caldron legs are a prop'},
     {id:'c11', name:'Jiayu',        role:'John',                   color:'#f78fa7', notes:'Village boy'},
     {id:'c12', name:'Angela',       role:'Jan',                    color:'#b58bff', notes:'Village girl'},
     {id:'c13', name:'Nicole Lu',    role:'Conjure Woman',          color:'#c9d76e', notes:'Garden magic, panpipe'},
@@ -2142,7 +2142,7 @@ function viewRun(){
   /* what the next cue does to this floor — drawn as dashed rings */
   const ghosts = [];
   const nextMoves = [];
-  let ghostAhead = 0, ghostPts = null;
+  let ghostAhead = 0, ghostPts = null, ghostRaw = '';
 
   /* Look past cues that change nothing: the SM wants the next time feet move,
      not necessarily the very next cue number. */
@@ -2152,21 +2152,29 @@ function viewRun(){
       const now = pts[id];
       return !now || Math.abs(now.x-np[id].x) > 2 || Math.abs(now.y-np[id].y) > 2;
     }) || Object.keys(pts).some(id=>!np[id]);
-    if(changed){ ghostPts = np; ghostAhead = j - idx; break; }
+    if(changed){ ghostPts = np; ghostAhead = j - idx; ghostRaw = String(list[j].mv||''); break; }
   }
+
+  const wingFor = (role, fallbackX)=>{
+    const esc2 = String(role||'').replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+    const m = ghostRaw.match(new RegExp(esc2 + '\\s+exits?\\s+(?:to\\s+)?stage\\s+(left|right)','i'))
+           || ghostRaw.match(new RegExp(esc2 + '\\s+exits?\\s+(?:to\\s+)?(left|right)','i'));
+    if(m) return /left/i.test(m[1]) ? 97 : 3;
+    return fallbackX >= 50 ? 97 : 3;
+  };
 
   if(ghostPts){
     Object.keys(ghostPts).forEach(id=>{
       const now = pts[id], to = ghostPts[id];
       const c = castOf(id);
-      if(!now){ ghosts.push({id, x:to.x, y:to.y}); nextMoves.push((c||{}).role + ' enters'); return; }
+      if(!now){ ghosts.push({id, x:(to.x >= 55 ? 97 : (to.x <= 45 ? 3 : to.x)), y:to.y}); nextMoves.push((c||{}).role + ' enters'); return; }
       if(Math.abs(now.x-to.x) > 2 || Math.abs(now.y-to.y) > 2){
         ghosts.push({id, x:to.x, y:to.y});
         nextMoves.push((c||{}).role);
       }
     });
     Object.keys(pts).forEach(id=>{
-      if(!ghostPts[id]){ ghosts.push({id, x:pts[id].x, y:pts[id].y, exit:true}); nextMoves.push((castOf(id)||{}).role + ' exits'); }
+      if(!ghostPts[id]){ ghosts.push({id, x:wingFor((castOf(id)||{}).role, pts[id].x), y:pts[id].y, exit:true}); nextMoves.push((castOf(id)||{}).role + ' exits'); }
     });
   }
 
