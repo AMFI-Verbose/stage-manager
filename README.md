@@ -202,7 +202,7 @@ never during the show.
 
 Page 07 carries the production's own paperwork, typed in from the two sheets:
 
-- **Props to buy** — 27 lines in the order they appear on the buy list. Tap a line when the
+- **Props to buy** — 21 lines in the order they appear on the buy list. Tap a line when the
   thing is actually in the building; the header keeps the running total.
 - **Gap check** — reads the plan against the paperwork and says where they disagree: which
   buy-list items share a word with a tracked prop, which tracked props nobody listed, which
@@ -226,8 +226,11 @@ blocking live in one file.
 
 ## The seeded show
 
-The Snow Queen (Ruth Cantrell 1983 adaptation) — 2 acts, 9 scenes, 23 tracks, 31 props,
-68 design cues (18 sound, 10 light, 12 prop, 28 screen) and 115 blocking beats. The II.2 tundra
+The Snow Queen (Ruth Cantrell 1983 adaptation) — 2 acts, 9 scenes, 23 tracks, 22 props,
+68 design cues (18 sound, 10 light, 12 prop, 28 screen) and 115 blocking beats. Scenery reads
+through the three-screen projection and lighting; retired set pieces (pillars, tree panels,
+mounds, gate, pots, candles, workbench, window panel) are not built, and the kept props are
+action hand props plus the key furniture. The II.2 tundra
 scene uses one continuous panorama (S8-P1) split across Main, Side L and Side R rather than
 separate side images. Each scene's **Projection & set design** card lists the
 Main backdrop PPT, side-screen content, lighting, sound and set dressing. Every
