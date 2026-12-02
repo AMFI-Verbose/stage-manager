@@ -87,8 +87,9 @@ Better still, use the **Blocking pad** in the scene sidebar — built so you nev
 
 1. Tap the people. Chips come from your cast, filled with the role they play, so `Horace` and
    `Servant #1` are separate buttons and nothing is inferred from what you type.
-2. Tap a place on the 3×3 pad — `US L / US C / US R`, `CS …`, `DS …`. House left/right follows the
-   `HOUSE ↓↑⇄` setting.
+2. Tap a place on the 3×3 pad — `US L / US C / US R`, `CS …`, `DS …`. **These are stage
+   directions**: `DS L` is the actor's left, which is the right of the screen when the audience
+   is at the bottom. Say `house left` if you ever mean the audience's left instead.
 3. Tap **Move here**, **Enter here**, **Exit**, or **To marks**. A dashed line above the buttons
    shows the exact sentence that will be sent, so there is no hidden interpretation.
 
@@ -174,6 +175,16 @@ Anyone standing dark draws as a **dashed hollow ring** with their code, in grey.
 the on-stage count and they stay out of the wings list, because the SM still needs to know a
 body is there for a quick change or a cross in the dark. The header reads
 `3 lit · 6 standing dark · 14 in the wings`, and each name chip carries a `dark` tag.
+
+I.1 runs three areas on one set, and the light does the separating — the app follows it:
+
+- Gerda, Grandmother and Kai sit in an **orange fireplace pool** that stays up from the top of
+  the scene to its end. They never go dark, and they are never "off"; they are in the room.
+- When the story starts the light goes onto **the Snow Queen and the servants** — court up in
+  warm gold, cottage pool still holding behind them.
+- When the Goblin is first mentioned the light goes to the cave and **the eyes are a picture on
+  the screen, no body**. The Goblin himself comes on later, **from stage left**, and only then
+  is there a person in the cave.
 
 Where the script says something vague — "they cross", "the others go" — the beat uses one
 default: the person the line is about goes downstage centre, the group arcs upstage. That is

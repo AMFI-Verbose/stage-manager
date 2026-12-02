@@ -473,22 +473,22 @@ const SCR_GROUPS = ['Main','Side L','Side R'];
 function seed(){
   const BEATS = {
     's1': [
-      ["Cottage — the lullaby", "Grandmother to downstage left; Gerda to downstage right; Kai to downstage centre", "Cottage pool DS: rocking chair by the fireplace, window DSR. Gerda at the window, Kai on the floor with the jacks."],
-      ["Court flashback — warm gold", "The Snow Queen to upstage centre; Servant #2 to upstage left; Servant #3 to upstage right; dark Grandmother; dark Gerda; dark Kai", "LX: court comes up US, cottage pool goes out — the three stay where they are, in the dark, for the quick change."],
+      ["Cottage — the lullaby", "Grandmother to downstage left; Gerda to downstage right; Kai to downstage centre", "LX: orange fireplace pool on Gerda, Grandmother and Kai — this pool stays up until the end of the scene. LEDs: cottage interior, fire low."],
+      ["The story starts — court flashback", "The Snow Queen to upstage centre; Servant #2 to upstage left; Servant #3 to upstage right", "LX: court comes up in warm gold on the Queen and servants; cottage pool holds in orange, all three stay lit. The Queen holds the baby; S2 bows in with the scroll, S3 takes the baby."],
       ["The hand mirror", "Servant #1 enters from stage left", "S1 brings the large mirror; the Queen looks, hands it back, takes the baby again."],
-      ["Cave — the Goblin brews", "Goblin to downstage right; dark The Snow Queen; dark Servant #1; dark Servant #2; dark Servant #3", "LX: cave up in the SR corner, court out; green bloodshot eyes; cauldron bubbling."],
-      ["Mirror held up", "Servant #1 to upstage left; Servant #2 to upstage right; lit The Snow Queen; lit Servant #3; dark Goblin", "Court back up; the Queen makes S1 hold the mirror over the court."],
-      ["The distorted hand", "Goblin to upstage right; dark The Snow Queen; dark Servant #1; dark Servant #2; dark Servant #3", "Cave again: he pulls his hand out of the brew, warped; screams; starts the jewel frame."],
+      ["The Goblin is mentioned", "dark The Snow Queen; dark Servant #1; dark Servant #2; dark Servant #3", "LX: court falls away, the light goes to the cave corner — LED eyes picture only, no body yet. Cottage pool stays up. LEDs: goblin eyes fill the SR corner."],
+      ["Mirror held up", "lit The Snow Queen; lit Servant #1; lit Servant #2; lit Servant #3", "LX: court back up, eyes picture out. The Queen makes S1 hold the mirror over the court."],
+      ["The Goblin comes in — the distorted hand", "Goblin enters from stage left; dark The Snow Queen; dark Servant #1; dark Servant #2; dark Servant #3", "LX: cave up SL; he pulls his warped hand out of the brew, screams, starts the jewel frame. Cottage pool still up."],
       ["The gift arrives", "Handsome Servant enters from stage left; lit The Snow Queen; lit Servant #1; lit Servant #2; lit Servant #3; dark Goblin", "Court: a bow, a present. S2 tries to dismiss him; the Queen opens it and looks in the mirror."],
       ["The mirror breaks", "The Snow Queen to downstage centre", "LX: flicker and distorted sound; shards into eyes, ears and heart; she falls."],
       ["Servants rush to her", "Servant #1 to downstage centre; Servant #2 to downstage centre; Servant #3 to downstage centre", "They catch her as the court blacks out."],
-      ["The Goblin falls in", "Goblin to downstage right; dark The Snow Queen; dark Servant #1; dark Servant #2; dark Servant #3; dark Handsome Servant", "Cave: he repeats the brew, slips, legs sticking out of the cauldron frozen."],
+      ["The Goblin falls in", "Goblin to downstage left; dark The Snow Queen; dark Servant #1; dark Servant #2; dark Servant #3; dark Handsome Servant", "Cave: he repeats the brew, slips, legs sticking out of the cauldron frozen."],
       ["The frozen court", "The Snow Queen to upstage centre; Servant #1 to upstage left; Servant #2 to upstage right; Servant #3 to upstage centre; dark Goblin", "LX: court in cold blue and silver; costume change; servants rigid, faces frozen."],
       ["The medallion", "Servant #1 to upstage centre", "S1 places the medallion round her neck."],
-      ["Cottage again — the court goes dark", "Grandmother to downstage left; Gerda to downstage right; Kai to downstage centre; dark The Snow Queen; dark Servant #1; dark Servant #2; dark Servant #3; dark Goblin; dark Handsome Servant", "LX: cottage wash back; court and cave out, holding their positions in the dark."],
-      ["Bedtime", "Grandmother exits; Gerda exits", "They take the candle to the bedrooms."],
+      ["Cottage again — the court goes dark", "dark The Snow Queen; dark Servant #1; dark Servant #2; dark Servant #3; dark Goblin; dark Handsome Servant", "LX: cottage pool back to full orange; court and cave out, holding their positions in the dark."],
+      ["Bedtime", "Grandmother exits; Gerda exits", "They take the candle to the bedrooms; Kai stays lit at the fire."],
       ["Kai puts out the fire", "Kai to downstage centre", "He stays by the fireplace and banks it."],
-      ["The window", "Kai exits; The Snow Queen enters from upstage centre", "SQ: wind howls; the Snow Queen appears in the window."],
+      ["The window", "Kai exits; The Snow Queen enters from upstage centre", "SQ: wind howls; the Snow Queen appears in the window, lit cold against the orange room."],
       ["She comes for him", "The Snow Queen to downstage centre", "SQ: wind rises; the candle dies. End of scene."],
     ],
     's2': [
@@ -1586,7 +1586,7 @@ function viewStage(){
           <div class="padgrid">
             ${[['upstage',26],['centre',50],['downstage',63]].map(([rn,ry])=>[['left',-1],['centre',0],['right',1]].map(([cn,cx])=>{
               const on = padSpot.row===ry && padSpot.col===cx;
-              return `<button class="padcell${on?' on':''}" data-padspot="${ry}|${cx}">${rn==='upstage'?'US':rn==='downstage'?'DS':'CS'} ${cn==='left'?'L':cn==='right'?'R':'C'}</button>`;
+              return `<button class="padcell${on?' on':''}" data-padspot="${ry}|${cx}">${rn==='upstage'?'US':rn==='downstage'?'DS':'CS'} ${cn==='left'?'R':cn==='right'?'L':'C'}</button>`;
             }).join('')).join('')}
           </div>
           <div class="padprev">${esc(padLine('move') || 'tap names, then a place')}</div>
@@ -2884,8 +2884,10 @@ function dirIntent(text){
   let row = null;
   ROW_WORDS.forEach(([w,y])=>{ if(row == null && new RegExp('\\b' + w + '\\b').test(t)) row = y; });
   let col = 0;
-  if(/\b(stage left|house left|left)\b/.test(t)) col = -1;
-  else if(/\b(stage right|house right|right)\b/.test(t)) col = 1;
+  if(/\b(house left|audience left)\b/.test(t)) col = -1;
+  else if(/\b(house right|audience right)\b/.test(t)) col = 1;
+  else if(/\b(stage left|left)\b/.test(t)) col = 1;      /* stage left: the actor's left */
+  else if(/\b(stage right|right)\b/.test(t)) col = -1;
   return {exit, enter, row, col, any: row != null || col !== 0};
 }
 
@@ -3001,11 +3003,11 @@ function padLine(kind){
   const sp = String(UI.padSpot || '50|0').split('|');
   const row = Number(sp[0]), col = Number(sp[1]);
   const rowW = row === 26 ? 'upstage' : row === 63 ? 'downstage' : 'centre';
-  const colW = col === -1 ? ' left' : col === 1 ? ' right' : ' centre';
+  const colW = col === 1 ? ' left' : col === -1 ? ' right' : ' centre';
   const who = people.map(c=>(c.role||'').split('/')[0].trim()).join(' and ');
   if(kind === 'marks') return 'everybody to marks';
   if(kind === 'exit')  return who + ' exits';
-  if(kind === 'enter') return who + ' enters from ' + (col === -1 ? 'stage left' : col === 1 ? 'stage right' : 'upstage centre');
+  if(kind === 'enter') return who + ' enters from ' + (col === 1 ? 'stage left' : col === -1 ? 'stage right' : 'upstage centre');
   return who + ' to ' + rowW + colW;
 }
 
