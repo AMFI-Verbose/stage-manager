@@ -134,6 +134,38 @@ Space still means GO, so you can drive it by hand whenever you like.
 Crossing cues animate: the floor remembers where it stood at the previous cue and walks
 everyone from there, so a cue that moves three people looks like a move rather than a cut.
 
+## The blocking comes from the script
+
+The book is built from the licensed script (Ruth Cantrell's adaptation, the YouthPLAYS copy
+issued to Hiba Academy Shanghai) rather than from typed-in guesses. Every bracketed stage
+direction in the nine scenes became a **beat** — 108 of them — and the run board walks beats.
+
+| Scene | Beats | Scene | Beats |
+|---|---|---|---|
+| I.1 Cottage, Court & Cave | 17 | II.1 Forest Twilight | 15 |
+| I.2 The Snowy Hill | 15 | II.2 The Northern Tundra | 7 |
+| I.3 The Conjure Woman Garden | 12 | II.3 The Ice Palace | 20 |
+| I.4 The Frozen Pond, Lapland | 9 | | |
+| I.5 The Ice Wastes | 5 | | |
+| I.6 Ambush on the Plain | 8 | | |
+
+- **One beat, one sentence of blocking.** `B4 Cave — the Goblin brews` moves the Goblin to
+  downstage right; the note under it carries the light and the cauldron. The run board shows
+  the sentence, the note, the floor, and the next thing that moves.
+- **A scene opens on its first beat.** The tableau is that beat applied to an empty stage, so
+  the cottage family is in the cottage before the court lights — they are not left standing
+  over from the previous scene.
+- **The floor for B*n* is rebuilt** from that tableau plus every beat up to it. GO, back one,
+  jump scene: the same beat always gives the same picture, and nothing accumulates.
+- **Design cues stay paperwork.** The 70 sound / light / prop / screen cues live on pages 05
+  and 06 with their standby and duration; their blocking lines were removed, so no cue drives
+  the floor twice. Total book: 178 cues.
+
+Where the script says something vague — "they cross", "the others go" — the beat uses one
+default: the person the line is about goes downstage centre, the group arcs upstage. That is
+an approximation on purpose, and it is the thing to correct in prep with the blocking pad,
+never during the show.
+
 ## Buy list &amp; wardrobe
 
 Page 07 carries the production's own paperwork, typed in from the two sheets:
@@ -162,8 +194,8 @@ blocking live in one file.
 
 ## The seeded show
 
-The Snow Queen (Ruth Cantrell 1983 adaptation) — 2 acts, 9 scenes, 23 tracks, 31 props, 70 cues
-(18 sound, 10 light, 12 prop, 30 screen). Each scene's **Projection & set design** card lists the
+The Snow Queen (Ruth Cantrell 1983 adaptation) — 2 acts, 9 scenes, 23 tracks, 31 props,
+70 design cues (18 sound, 10 light, 12 prop, 30 screen) and 108 blocking beats. Each scene's **Projection & set design** card lists the
 Main backdrop PPT, side-screen content, lighting, sound and set dressing. Every
 block above can be edited in the app; the seed is just the starting book.
 

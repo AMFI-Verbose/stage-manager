@@ -295,6 +295,7 @@ nav#nav{display:flex;flex-direction:column;gap:3px}
 .lprop{position:absolute;transform:translate(-50%,-50%);font:9px/1.3 var(--sans);color:#6b6151;background:#fff;border:1px solid #e0d8c8;border-left:2px solid #9a8a6e;
   border-radius:4px;padding:1px 4px;max-width:88px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .floorwrap.small .lprop{font-size:8px;max-width:60px}
+.lprop{font-size:8px;max-width:68px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:2px 5px}
 .setrow{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
 .chipbtn{display:inline-flex;align-items:center;gap:6px;padding:8px 11px;border-radius:9px;border:1px solid var(--line2);background:#fff;
   font:11.5px/1.25 var(--sans);color:var(--ink);cursor:pointer;transition:.12s}
@@ -452,6 +453,8 @@ const LS_KEY = 'stagecraft.v2';
 const LS_UI  = 'stagecraft.ui.v2';
 
 /* legacy zone grid → free positions (percent of the stage canvas) */
+let SEED_CAST = null;
+let SEED_BEATS = null;
 const ZONE_XY = {
   USR:[26,18], USC:[50,18], USL:[74,18],
   CSR:[26,42], CS:[50,42],  CSL:[74,42],
@@ -461,10 +464,140 @@ const TRIGGERS = ['Standby / GO','Auto-follow','Cue on line','Manual / ad-lib'];
 const TYPES = {SFX:{label:'Sound',cls:'b-sfx',pfx:'SQ',dot:'var(--blue)'},
                LFX:{label:'Light',cls:'b-lfx',pfx:'LX',dot:'var(--amber)'},
                PROP:{label:'Prop',cls:'b-prop',pfx:'PQ',dot:'var(--green)'},
-               SCR:{label:'Screen',cls:'b-scr',pfx:'SC',dot:'var(--purple)'}};
+               SCR:{label:'Screen',cls:'b-scr',pfx:'SC',dot:'var(--purple)'},
+               BLK:{label:'Blocking',cls:'b-blk',pfx:'B',dot:'var(--ink)'}};
 const SCR_GROUPS = ['Main','Side L','Side R'];
 
 function seed(){
+  const BEATS = {
+    's1': [
+      ["Cottage — the lullaby", "Grandmother to downstage left; Gerda to downstage right; Kai to downstage centre", "Cottage pool DS: rocking chair by the fireplace, window DSR. Gerda at the window, Kai on the floor with the jacks."],
+      ["Court flashback — warm gold", "The Snow Queen to upstage centre; Servant #2 to upstage left; Servant #3 to upstage right", "LX: court comes up US while the cottage holds in its pool. The Queen holds the baby; S2 bows in with the scroll, S3 takes the baby."],
+      ["The hand mirror", "Servant #1 enters from stage left", "S1 brings the large mirror; the Queen looks, hands it back, takes the baby again."],
+      ["Cave — the Goblin brews", "Goblin to downstage right", "LX: the cave comes up in the SR corner; green bloodshot eyes; cauldron bubbling."],
+      ["Mirror held up", "Servant #1 to upstage left; Servant #2 to upstage right", "The Queen makes S1 hold the mirror up over the court."],
+      ["The distorted hand", "Goblin to upstage right", "Goblin pulls his hand out of the brew, warped; screams; starts the jewel frame."],
+      ["The gift arrives", "Handsome Servant enters from stage left", "A bow, a present. S2 tries to dismiss him; the Queen opens it and looks in the mirror."],
+      ["The mirror breaks", "The Snow Queen to downstage centre", "LX: flicker and distorted sound; shards into eyes, ears and heart; she falls."],
+      ["Servants rush to her", "Servant #1 to downstage centre; Servant #2 to downstage centre; Servant #3 to downstage centre", "They catch her as the court blacks out."],
+      ["The Goblin falls in", "Goblin to downstage right", "Cave: he repeats the brew, slips, legs sticking out of the cauldron frozen."],
+      ["The frozen court", "The Snow Queen to upstage centre; Servant #1 to upstage left; Servant #2 to upstage right; Servant #3 to upstage centre", "LX: court in cold blue and silver; costume change; servants rigid, faces frozen."],
+      ["The medallion", "Servant #1 to upstage centre", "S1 places the medallion round her neck."],
+      ["Cottage again — the court clears", "The Snow Queen exits; Servant #1 exits; Servant #2 exits; Servant #3 exits; Goblin exits; Handsome Servant exits; Grandmother to downstage left; Gerda to downstage right; Kai to downstage centre", "LX: warm cottage wash restored; the candle comes out."],
+      ["Bedtime", "Grandmother exits; Gerda exits", "They take the candle to the bedrooms."],
+      ["Kai puts out the fire", "Kai to downstage centre", "He stays by the fireplace and banks it."],
+      ["The window", "Kai exits; The Snow Queen enters from upstage centre", "SQ: wind howls; the Snow Queen appears in the window."],
+      ["She comes for him", "The Snow Queen to downstage centre", "SQ: wind rises; the candle dies. End of scene."],
+    ],
+    's2': [
+      ["Snowball fight", "John to downstage left; Jan to downstage right; Gerda to downstage centre; Kai to centre left", "Open snow; snowball pile on the deck. John's throw misses Gerda."],
+      ["The others run off", "John exits; Jan exits; Gerda exits; Kai to downstage centre", "Kai alone with the sled."],
+      ["The Snow Queen", "The Snow Queen enters from stage right", "SQ: wind begins to toss Kai; she breaks a piece off the mirror."],
+      ["The splinter", "The Snow Queen to downstage centre", "SQ: wind howls; Kai grabs his eyes, then his chest."],
+      ["She leaves", "The Snow Queen exits to stage right", "Wind dies down."],
+      ["Kai turns cruel", "Jan enters from stage left; Kai to downstage left", "Kai pushes Jan down."],
+      ["Gerda and John back", "Gerda enters from stage left; John enters from stage left", "Kai pushes Gerda down too."],
+      ["Kai walks off", "Kai exits to stage left", "The others stare after him."],
+      ["They go", "Gerda exits; Jan exits; John exits", "SQ: wind howls under the empty hill."],
+      ["Kai returns", "Kai enters from stage right", "He throws the muffler down."],
+      ["Bells", "The Snow Queen enters from stage right", "SQ: jingling bells from SR; the crystal sleigh."],
+      ["Into the sleigh", "Kai to upstage centre", "He climbs in; she covers him with the white blanket and kisses his forehead."],
+      ["Gerda finds the muffler", "Gerda enters from stage left", "She picks it up as the sleigh starts away; the Queen waves, Gerda waves back."],
+      ["The sleigh off", "The Snow Queen exits to stage right; Kai exits", "SQ: howling wind; Gerda is tossed about."],
+      ["Jan and John find her", "Jan enters from stage left; John enters from stage left", "The hill empties into the next scene."],
+    ],
+    's3': [
+      ["The gate", "Conjure Woman to upstage centre", "CONJUREGATE sign on the gate; she plays the panpipe."],
+      ["Tiger Lily", "Tiger Lily enters from stage left", "Roars like a tiger."],
+      ["Dandelion", "Dandelion enters from stage right", "Roars back."],
+      ["Daffodil", "Daffodil enters from stage right", "Laughing; shrugs and stops."],
+      ["Weeping Willow", "Weeping Willow enters from stage left", "Crying."],
+      ["The Woman leaves", "Conjure Woman exits to stage left", "Gerda at the locked gate."],
+      ["Gerda arrives", "Gerda enters from stage left", "Tries the gate, then walks round it."],
+      ["The spell", "Conjure Woman enters from stage right", "Conjuring; CAWS; cawing answers offstage."],
+      ["Cawtrina", "Cawtrina enters from stage right", "The crow arrives, all opinions."],
+      ["The bargain", "Gerda to downstage centre; Cawtrina to downstage right", "Cawtrina talks to Gerda, then to the flowers."],
+      ["North", "Gerda and Cawtrina exit to stage left", "They go."],
+      ["The garden empties", "Daffodil exits; Dandelion exits; Tiger Lily exits; Weeping Willow exits", "Flowers off; the gate closes."],
+    ],
+    's4': [
+      ["The pond", "Prince Erik to downstage right; Horace to downstage left", "Lapland, near the pond. Erik with the sled; Horace starts a skating lesson."],
+      ["Gerda and Cawtrina", "Gerda enters from stage left; Cawtrina enters from stage left", "Hugs, curtseys; Horace keeps teaching."],
+      ["The wind", "Horace exits to stage left", "SQ: wind starts to howl; Horace gives up on the lesson."],
+      ["Blue Norther's warning", "Prince Erik to downstage centre", "SQ: V.O. warning from Blue Norther; lights dim, wind rises."],
+      ["The maps", "Prince Erik to stage left; Gerda to stage right; Cawtrina to stage right", "Maps tossed in the air; Erik retrieves one and reads it."],
+      ["The plan", "Gerda to downstage centre", "Erik hands her Kai's muffler and points her to Aurora."],
+      ["Gerda goes", "Gerda exits to stage left", "North, on foot."],
+      ["Cawtrina goes", "Cawtrina exits to stage left", "After her."],
+      ["Horace follows", "Horace enters from stage left", "He re-enters and runs after them."],
+    ],
+    's5': [
+      ["The sleigh", "The Snow Queen to upstage centre; Kai to downstage centre", "Snow scene; the two of them sit in the sleigh."],
+      ["Blue Norther", "Blue Norther enters from stage right", "SQ: howling wind; she kisses Kai's forehead; he falls asleep."],
+      ["She goes", "Blue Norther exits to stage right", "The wind drops."],
+      ["Frostbite", "Frostbite enters from stage left", "Bows to the Queen."],
+      ["Frostbite off", "Frostbite exits to stage left", "The sleigh holds."],
+    ],
+    's6': [
+      ["Walking north", "Cawtrina to downstage left; Prince Erik to downstage right", "Another snow scene; they walk, colder now."],
+      ["Frostbite", "Frostbite enters from stage right", "SQ: winds get louder as she enters."],
+      ["Horace", "Horace enters from stage left", "Falsetto; hugs Horace."],
+      ["The bite", "Frostbite to downstage centre", "Bites Cawtrina's legs; sends up the snow flare."],
+      ["Erik freezes", "Prince Erik to downstage centre", "He shields Cawtrina, is bitten, and freezes."],
+      ["The Queen", "The Snow Queen enters from stage right", "She surveys the frozen trio."],
+      ["The muffler", "Frostbite to downstage left", "Pulls off Erik's muffler and hat; smells them and the air."],
+      ["The sweep", "The Snow Queen to upstage centre; Cawtrina exits; Horace exits; Prince Erik exits", "SQ: staff raised; howling wind sweeps the three of them away."],
+    ],
+    's7': [
+      ["Gerda in the forest", "Gerda enters from stage left", "Dusk forest; gypsy silhouettes on the stumps."],
+      ["Gladys jumps", "Gladys to downstage right", "Out from behind a stump."],
+      ["The reindeer", "Randolph enters from stage right", "Gladys snaps her fingers; Randolph stops Gerda."],
+      ["Blocked", "Randolph to downstage left", "He blocks her the other way."],
+      ["The hat", "Gerda to downstage centre", "She hands her hat to a gypsy — it is a doll."],
+      ["Frostbite", "Frostbite enters from stage right", "SQ: roar; she sniffs the air."],
+      ["The bites", "Frostbite to downstage centre", "Bites Gladys's leg, then Randolph's antlers; flare."],
+      ["The hat on the antlers", "Randolph to downstage right", "Gerda puts her hat on him."],
+      ["Gerda's hand", "Frostbite to downstage left", "Bites Gerda's hand; runs off."],
+      ["Frostbite off", "Frostbite exits to stage left", "The forest settles."],
+      ["Gloves", "Randolph to downstage centre", "He hands Gerda the gloves."],
+      ["North again", "Randolph and Gerda exit to stage left", "They leave the gypsies."],
+      ["Frozen Gladys", "Gladys to upstage centre", "She poses as one of the frozen gypsies."],
+      ["The Queen and Frostbite", "The Snow Queen enters from stage right; Frostbite enters from stage left", "Frostbite weeping; the Queen with her staff."],
+      ["The summons", "The Snow Queen to upstage centre", "SQ: staff up; howling wind; a faint high harmony underneath."],
+    ],
+    's8': [
+      ["The drifts", "Randolph to downstage left; Gerda to downstage right", "Frozen tundra; dissonant harmony; Randolph covers her ears and sleeps standing."],
+      ["Aurora", "Aurora Borealis enters from stage right", "With a shovel; the harmony fades."],
+      ["The shovel", "Aurora to downstage centre", "Holds the shovel in the air."],
+      ["Gerda wakes", "Gerda to downstage centre", "Coming to."],
+      ["Randolph asleep", "Aurora to downstage left", "She goes to Randolph; Gerda hugs him."],
+      ["Gerda goes on", "Gerda exits to stage left", "Alone toward the palace."],
+      ["The lights", "Aurora to upstage centre", "LX: northern lights flicker; she raises a hand."],
+    ],
+    's9': [
+      ["Frozen statues", "Cawtrina to upstage left; Prince Erik to upstage right; Horace to upstage centre", "Ice hall; the three stand frozen."],
+      ["Gerda", "Gerda enters from stage left", "Into the hall."],
+      ["Kai", "Kai enters from upstage centre", "Holding the red sled."],
+      ["The hug", "Gerda to downstage centre; Kai to downstage centre", "She holds him."],
+      ["Kai goes for the ax", "Kai exits to upstage centre", "He leaves to fetch it."],
+      ["The others", "Gerda to upstage left", "Hugs Cawtrina and Erik; pats Horace."],
+      ["The thaw", "Cawtrina to upstage centre; Prince Erik to upstage centre; Horace to upstage centre", "LX flicker; they thaw, then pose."],
+      ["Kai returns", "Kai enters from upstage centre", "With the ax."],
+      ["The Queen arrives", "The Snow Queen enters from stage right; Blue Norther enters from stage left; Servant #1 enters from stage left; Servant #2 enters from stage left", "The court fills the upstage."],
+      ["The staff", "The Snow Queen to upstage centre", "SQ: staff raised; Gerda is tossed about."],
+      ["Blue Norther", "Blue Norther to downstage centre", "Realises who he is; takes off the medallion."],
+      ["Erik steps in", "Prince Erik to downstage centre", "Struck by the medallion; falls."],
+      ["Gerda's coat", "Gerda to downstage right", "She takes off her coat."],
+      ["The Queen holds Erik", "The Snow Queen to downstage centre", "She rocks him; sings; LX grows warmer."],
+      ["Frostbite off", "Frostbite exits to stage left", "The cold leaves her."],
+      ["The thaw spreads", "Cawtrina to downstage left; Horace to downstage right", "LX brighter; the hall warms."],
+      ["Gladys and Randolph", "Randolph enters from stage left; Gladys enters from stage left", "The gypsies arrive."],
+      ["Aurora", "Aurora Borealis enters from stage right; Aurora Borealis to downstage centre", "Bows to Erik."],
+      ["The Queen leaves", "The Snow Queen to upstage centre; The Snow Queen exits to stage right", "Hugs Gerda and goes."],
+      ["The star", "Kai and Gerda to downstage centre", "They look at the bright star; lights fade. End of play."],
+    ],
+  };
+
   const cast = [
     {id:'c1',  name:'Sarah Shan',  role:'Gerda',                  color:'#7fd8c0', notes:'Lead — crosses every scene'},
     {id:'c2',  name:'George Wei',  role:'Kai',                    color:'#63b2ff', notes:'Mirror splinter business; frozen in the palace'},
@@ -563,17 +696,6 @@ function seed(){
   ];
 
   // scene | cast | zone  — anything not listed is in the wings for that scene
-  const APP_SEED = [
-    's1|c4|CS','s1|c1|DSL','s1|c2|DSR','s1|c3|USC','s1|c8|USR','s1|c9|CSR','s1|c7|CSL','s1|c10|USL','s1|c5|DSC',
-    's2|c1|CS','s2|c2|CSR','s2|c11|DSL','s2|c12|DSR','s2|c3|USR',
-    's3|c13|USC','s3|c1|DSC','s3|c16|USL','s3|c15|CSL','s3|c14|DSL','s3|c17|USR','s3|c18|CSR',
-    's4|c6|USL','s4|c7|CSL','s4|c19|USL','s4|c1|DSR','s4|c18|CSR',
-    's5|c3|USC','s5|c2|CS','s5|c19|USR','s5|c20|CSR',
-    's6|c20|USL','s6|c3|USL','s6|c18|CS','s6|c6|CSR','s6|c7|CSL',
-    's7|c1|DSC','s7|c21|CS','s7|c22|USR','s7|c20|USL','s7|c3|USL',
-    's8|c1|CS','s8|c22|USL','s8|c23|USC',
-    's9|c3|USC','s9|c2|CS','s9|c1|DSC','s9|c18|USR','s9|c6|CSR','s9|c7|CSL','s9|c22|USL','s9|c23|DSL','s9|c21|DSR'
-  ];
 
   const props = [
     {id:'p1',  name:'Rocking Chair', cat:'Furniture', qty:1, status:'Ready', loc:'Deck — USL', scenes:['s1'], notes:'Grandmother preset.'},
@@ -610,11 +732,11 @@ function seed(){
   ];
 
   const cues = [
-    {id:'q1',  scene:'s1', type:'LFX',  desc:'Cottage warm wash; fireplace practicals on', trig:'Standby / GO', dur:'8 s', note:'Grandmother cottage frame.', mv:'Grandmother to centre; Gerda and Kai to downstage centre'},
+    {id:'q1',  scene:'s1', type:'LFX',  desc:'Cottage warm wash; fireplace practicals on', trig:'Standby / GO', dur:'8 s', note:'Grandmother cottage frame.'},
     {id:'q2',  scene:'s1', type:'SCR',  scr:'Main', sl:'S1-M1', desc:'Main backdrop — cottage wall, falling snow through the picture window', trig:'Auto-follow', dur:'12 s', note:''},
     {id:'q3',  scene:'s1', type:'SFX',  desc:'Baby crying offstage; cave potion bubbling', trig:'Cue on line', dur:'loop', note:''},
-    {id:'q4',  scene:'s1', type:'PROP',  desc:'Cave eyes panel — green bloodshot eyes glowing in the dark cave', trig:'Cue on line', dur:'6 s', note:'', mv:'Goblin to upstage left'},
-    {id:'q5',  scene:'s1', type:'LFX',  desc:'Court flashback warm gold, then cold blue/silver transformation', trig:'Cue on line', dur:'10 s', note:'', mv:'the Snow Queen to upstage centre'},
+    {id:'q4',  scene:'s1', type:'PROP',  desc:'Cave eyes panel — green bloodshot eyes glowing in the dark cave', trig:'Cue on line', dur:'6 s', note:''},
+    {id:'q5',  scene:'s1', type:'LFX',  desc:'Court flashback warm gold, then cold blue/silver transformation', trig:'Cue on line', dur:'10 s', note:''},
     {id:'q6',  scene:'s1', type:'SCR',  scr:'Side L', sl:'S1-L1', desc:'Side screens — palace court interior (warm) and dark cave texture, switching with the flashbacks', trig:'Auto-follow', dur:'loop', note:''},
     {id:'q7',  scene:'s1', type:'PROP',  desc:'Mirrors and scroll handed among the servants; baby doll passed to Servant 3', trig:'Cue on line', dur:'—', note:''},
     {id:'q8',  scene:'s1', type:'SCR',  scr:'Main', sl:'S1-M2', desc:'Main backdrop — Snow Queen apparition appears in the cottage window', trig:'Cue on line', dur:'6 s', note:''},
@@ -625,23 +747,23 @@ function seed(){
     {id:'q12', scene:'s2', type:'SCR',  scr:'Main', sl:'S2-M1', desc:'Main backdrop — snow-covered village hill, drifting snow', trig:'Auto-follow', dur:'loop', note:''},
     {id:'q13', scene:'s2', type:'SCR',  scr:'Side L', sl:'S2-L1', desc:'Side L — snow-heavy bare birches, low drift, falling snow', trig:'Auto-follow', dur:'loop', note:''},
     {id:'q14', scene:'s2', type:'SCR',  scr:'Side R', sl:'S2-R1', desc:'Side R — open slope and treeline, sleigh entry SR', trig:'Auto-follow', dur:'loop', note:''},
-    {id:'q15', scene:'s2', type:'SFX',  desc:'Mirror splinter zip, then wind as the particles strike Kai', trig:'Cue on line', dur:'5 s', note:'', mv:'Kai crosses to downstage right; Gerda to downstage left'},
+    {id:'q15', scene:'s2', type:'SFX',  desc:'Mirror splinter zip, then wind as the particles strike Kai', trig:'Cue on line', dur:'5 s', note:''},
     {id:'q16', scene:'s2', type:'SFX',  desc:'Jingling bells approaching from SR; crystal sleigh passing', trig:'Standby / GO', dur:'8 s', note:'Doppler on the desk fader.'},
-    {id:'q17', scene:'s2', type:'PROP',  desc:'White snow-cover cloth over the sleigh; Kai muffler thrown down', trig:'Cue on line', dur:'—', note:'', mv:'the Snow Queen enters from stage right; Kai to centre'},
+    {id:'q17', scene:'s2', type:'PROP',  desc:'White snow-cover cloth over the sleigh; Kai muffler thrown down', trig:'Cue on line', dur:'—', note:''},
     {id:'q18', scene:'s2', type:'SCR',  scr:'Main', sl:'S2-M2', desc:'Main backdrop — blizzard sweep as the sleigh carries Kai off SR', trig:'Cue on line', dur:'6 s', note:''},
 
     {id:'q19', scene:'s3', type:'LFX',  desc:'Garden in bloom, saturated warm wash', trig:'Standby / GO', dur:'10 s', note:'Bees in the haze.'},
     {id:'q20', scene:'s3', type:'SFX',  desc:'Crow cawing offstage; 20-second music lead-in', trig:'Auto-follow', dur:'loop', note:''},
     {id:'q21', scene:'s3', type:'SCR',  scr:'Main', sl:'S3-M1', desc:'Main backdrop — enchanted blooming garden', trig:'Auto-follow', dur:'loop', note:''},
     {id:'q22', scene:'s3', type:'SCR',  scr:'Side L', sl:'S3-L1', desc:'Side screens — foliage and flower-colour wings', trig:'Auto-follow', dur:'loop', note:''},
-    {id:'q23', scene:'s3', type:'PROP',  desc:'Panpipe spells; large flower petals handed to each flower character', trig:'Cue on line', dur:'—', note:'', mv:'the flowers to upstage centre; Cawtrina enters from stage right'},
+    {id:'q23', scene:'s3', type:'PROP',  desc:'Panpipe spells; large flower petals handed to each flower character', trig:'Cue on line', dur:'—', note:''},
     {id:'q24', scene:'s3', type:'SFX',  desc:'Conjure Woman locating spell — muffled, blurred music', trig:'Cue on line', dur:'5 s', note:''},
 
     {id:'q25', scene:'s4', type:'LFX',  desc:'Icy pond wash; gobo-blue on the Prince', trig:'Standby / GO', dur:'7 s', note:''},
     {id:'q26', scene:'s4', type:'SCR',  scr:'Main', sl:'S4-M1', desc:'Main backdrop — frozen Lapland pond', trig:'Auto-follow', dur:'loop', note:''},
     {id:'q27', scene:'s4', type:'SCR',  scr:'Side L', sl:'S4-L1', desc:'Side wings — forest and ice reflections', trig:'Auto-follow', dur:'loop', note:''},
     {id:'q28', scene:'s4', type:'SFX',  desc:'Wind howling; Blue Norther warning voice (staged on stage)', trig:'Cue on line', dur:'6 s', note:''},
-    {id:'q29', scene:'s4', type:'PROP',  desc:'Border map retrieved and read; disguise coat and muffler swapped between Erik and Gerda', trig:'Cue on line', dur:'—', note:'', mv:'Prince Erik to stage left; Gerda and Cawtrina to stage right'},
+    {id:'q29', scene:'s4', type:'PROP',  desc:'Border map retrieved and read; disguise coat and muffler swapped between Erik and Gerda', trig:'Cue on line', dur:'—', note:''},
     {id:'q30', scene:'s4', type:'SFX',  desc:'Wind gust as the maps are tossed in the air', trig:'Cue on line', dur:'4 s', note:''},
 
     {id:'q31', scene:'s5', type:'LFX',  desc:'Barren tundra, cold white-blue; low fog', trig:'Standby / GO', dur:'9 s', note:''},
@@ -649,7 +771,7 @@ function seed(){
     {id:'q33', scene:'s5', type:'SCR',  scr:'Side L', sl:'S5-L1', desc:'Side L — wind-scoured ice ridge and fog, dark gust shadow', trig:'Auto-follow', dur:'loop', note:''},
     {id:'q34', scene:'s5', type:'SCR',  scr:'Side R', sl:'S5-R1', desc:'Side R — open southern waste, faint green-grey haze at the SR edge', trig:'Auto-follow', dur:'loop', note:''},
     {id:'q35', scene:'s5', type:'SFX',  desc:'Howling wind under the sleigh', trig:'Auto-follow', dur:'loop', note:''},
-    {id:'q36', scene:'s5', type:'PROP',  desc:'Queen staff raised; Kai wrapped in the snow cover', trig:'Cue on line', dur:'—', note:'', mv:'Kai to centre; the Snow Queen to upstage centre'},
+    {id:'q36', scene:'s5', type:'PROP',  desc:'Queen staff raised; Kai wrapped in the snow cover', trig:'Cue on line', dur:'—', note:''},
     {id:'q37', scene:'s5', type:'SCR',  scr:'Main', sl:'S5-M2', desc:'Main backdrop — steel-grey sky, denser blowing snow, palace silhouette sharpens', trig:'Cue on line', dur:'5 s', note:''},
     {id:'q38', scene:'s5', type:'SFX',  desc:'Frostbite entrance growl', trig:'Cue on line', dur:'4 s', note:''},
 
@@ -658,7 +780,7 @@ function seed(){
     {id:'q41', scene:'s6', type:'SCR',  scr:'Side L', sl:'S6-L1', desc:'Side L — gust front and snow stream entering SL', trig:'Auto-follow', dur:'loop', note:''},
     {id:'q42', scene:'s6', type:'SCR',  scr:'Side R', sl:'S6-R1', desc:'Side R — palace tower edge and snow stream exit SR', trig:'Auto-follow', dur:'loop', note:''},
     {id:'q43', scene:'s6', type:'SFX',  desc:'Wind howling; 30-second music intro', trig:'Auto-follow', dur:'loop', note:''},
-    {id:'q44', scene:'s6', type:'SFX',  desc:'Frostbite bites — stiffening freeze sounds, one by one', trig:'Cue on line', dur:'6 s', note:'', mv:'Cawtrina, Erik and Horace grouped centre; Frostbite enters from stage left'},
+    {id:'q44', scene:'s6', type:'SFX',  desc:'Frostbite bites — stiffening freeze sounds, one by one', trig:'Cue on line', dur:'6 s', note:''},
     {id:'q45', scene:'s6', type:'PROP',  desc:'Queen staff raised for the wind spell that sweeps the prisoners off', trig:'Cue on line', dur:'—', note:''},
     {id:'q46', scene:'s6', type:'SCR',  scr:'Main', sl:'S6-M2', desc:'Main backdrop — storm wall rolls SL→SR, tower looms through whiteout, snow stream drives SR', trig:'Cue on line', dur:'6 s', note:''},
 
@@ -668,14 +790,14 @@ function seed(){
     {id:'q50', scene:'s7', type:'SCR',  scr:'Side R', sl:'S7-R1', desc:'Side R — forest path opening north; exit for Randolph and Gerda', trig:'Auto-follow', dur:'loop', note:''},
     {id:'q51', scene:'s7', type:'PROP',  desc:'Tree silhouette panels stood across midstage, mixed with stumps', trig:'Auto-follow', dur:'loop', note:''},
     {id:'q52', scene:'s7', type:'SFX',  desc:'Frostbite roar; quick stiffening freeze sounds', trig:'Cue on line', dur:'5 s', note:''},
-    {id:'q53', scene:'s7', type:'PROP',  desc:'Gypsy dolls stood around the stumps; Randolph harness; gloves handed over', trig:'Cue on line', dur:'—', note:'', mv:'Gladys to centre; Randolph to upstage right; Gerda to downstage centre'},
+    {id:'q53', scene:'s7', type:'PROP',  desc:'Gypsy dolls stood around the stumps; Randolph harness; gloves handed over', trig:'Cue on line', dur:'—', note:''},
     {id:'q54', scene:'s7', type:'SFX',  desc:'Blizzard and snowdrift summoning wind, high-pitched harmony underneath', trig:'Cue on line', dur:'6 s', note:''},
 
     {id:'q55', scene:'s8', type:'LFX',  desc:'Tundra dark; lights rise gradually as Aurora walks up', trig:'Standby / GO', dur:'12 s', note:''},
     {id:'q56', scene:'s8', type:'SCR',  scr:'Main', sl:'S8-M1', desc:'Main backdrop — starry arctic night, flat ice-field horizon, dark green-black sky', trig:'Auto-follow', dur:'loop', note:''},
     {id:'q57', scene:'s8', type:'SCR',  scr:'Side L', sl:'S8-L1', desc:'Side L — ice-field horizon and drifting snow, Snow Drifts wing', trig:'Auto-follow', dur:'loop', note:''},
     {id:'q58', scene:'s8', type:'SCR',  scr:'Side R', sl:'S8-R1', desc:'Side R — ice path and palace approach; Randolph and Gladys wait SR', trig:'Auto-follow', dur:'loop', note:''},
-    {id:'q59', scene:'s8', type:'SFX',  desc:'Wind; Snow Drifts dissonant lullaby harmony', trig:'Cue on line', dur:'loop', note:'', mv:'Randolph to upstage left; Aurora to upstage centre'},
+    {id:'q59', scene:'s8', type:'SFX',  desc:'Wind; Snow Drifts dissonant lullaby harmony', trig:'Cue on line', dur:'loop', note:''},
     {id:'q60', scene:'s8', type:'PROP',  desc:'Aurora shovel used to drive off the Snow Drifts', trig:'Cue on line', dur:'—', note:''},
     {id:'q61', scene:'s8', type:'SCR',  scr:'Main', sl:'S8-M2', desc:'Main backdrop — animated aurora ribbons, green/violet/pink curtains pulsing as Aurora walks up', trig:'Cue on line', dur:'10 s', note:''},
     {id:'q62', scene:'s8', type:'SCR',  scr:'Main', sl:'S8-M3', desc:'Main backdrop — aurora fades to dawn ice field, iceberg palace revealed USR, long ice path', trig:'Cue on line', dur:'8 s', note:''},
@@ -685,15 +807,22 @@ function seed(){
     {id:'q65', scene:'s9', type:'SCR',  scr:'Side L', sl:'S9-L1', desc:'Side screens — ice pillars and mirror reflections', trig:'Auto-follow', dur:'loop', note:''},
     {id:'q66', scene:'s9', type:'SCR',  scr:'Side R', sl:'S9-R1', desc:'Side R — ice pillars and mirror reflections flanking the hall', trig:'Auto-follow', dur:'loop', note:''},
     {id:'q67', scene:'s9', type:'SFX',  desc:'Palace wind, distant blizzard', trig:'Auto-follow', dur:'loop', note:''},
-    {id:'q68', scene:'s9', type:'PROP',  desc:'Throne preset upstage centre; axe and red sled placed; medallion mirror shards', trig:'Cue on line', dur:'—', note:'', mv:'the Snow Queen to upstage centre; Kai to centre; Gerda to downstage centre'},
+    {id:'q68', scene:'s9', type:'PROP',  desc:'Throne preset upstage centre; axe and red sled placed; medallion mirror shards', trig:'Cue on line', dur:'—', note:''},
     {id:'q69', scene:'s9', type:'SFX',  desc:'Thaw — drip, then a warm chord under Gerda tears', trig:'Cue on line', dur:'6 s', note:''},
-    {id:'q70', scene:'s9', type:'PROP',  desc:'Allies gather stage right: Cawtrina, Erik, Horace, Randolph, Aurora, Gladys', trig:'Cue on line', dur:'—', note:'', mv:'everybody to marks'}
+    {id:'q70', scene:'s9', type:'PROP',  desc:'Allies gather stage right: Cawtrina, Erik, Horace, Randolph, Aurora, Gladys', trig:'Cue on line', dur:'—', note:''}
   ];
 
-  const apps = APP_SEED.map(s => {
-    const [scene, cast, zone] = s.split('|');
-    return {scene, cast, on:true, zone};
+  /* the blocking book: one beat per move, taken from the script's stage directions */
+  scenes.forEach(sc=>{
+    (BEATS[sc.id] || []).forEach((b, i)=>{
+      cues.push({id:'bk-'+sc.id+'-'+(i+1), scene:sc.id, type:'BLK', no:i+1,
+                 desc:b[0], mv:b[1], note:b[2] || '', trig:'GO', dur:'—'});
+    });
   });
+
+  SEED_BEATS = BEATS;
+  /* opening tableaux are filled in after the script is fully parsed — see hydrateTableau */
+  const apps = [];
   /* the production's own paperwork: props to buy, and the costume sheet */
   const buy = [
     ['Rocking Chair'], ['Scroll'], ['Deck of Cards'], ['Cauldron + stirring stick'],
@@ -881,6 +1010,19 @@ function applyMovesTo(pts, raw, sceneId){
 /* where everyone stands at this point in the book: every cue from the top of
    the scene up to the one you are on, replayed in order — deterministic, so
    stepping back replays exactly the same floor */
+function beatList(){ return cueList().filter(c=>c.type === 'BLK'); }
+
+/* the floor after beat `no` (1-based) of a scene: the opening tableau plus every
+   beat up to and including that one — deterministic, so stepping back replays it */
+function beatPtsFor(sceneId, no){
+  const pts = {};
+  onStage(sceneId).forEach(p=>{ pts[p.cast.id] = {x:p.x, y:p.y}; });
+  beatList().filter(c=>c.scene === sceneId).forEach(c=>{
+    if(no == null || c.no <= no) applyMovesTo(pts, c.mv, sceneId);
+  });
+  return pts;
+}
+
 function cuePtsFor(sceneId, upto){
   const list = cueList();
   const pts = {};
@@ -978,8 +1120,8 @@ function layoutProps(scene){
   marks.forEach((m,i)=>{
     const r = Math.floor(i / per);
     const cnt = Math.min(per, marks.length - r*per);
-    const y = 7.4 + r * 8;
-    const sp = Math.max(4, discHalf(y) - 12);
+    const y = 9 + r * 8.5;
+    const sp = Math.min(26, Math.max(4, discHalf(y) - 12));
     const x = cnt === 1 ? 50 : 50 - sp + (2*sp) * (i % per) / (cnt - 1);
     m.x = Math.max(50 - sp, Math.min(50 + sp, x));
     m.y = y;
@@ -1024,6 +1166,25 @@ function loadState(){
 }
 let S = loadState();
 if(!S || (S.ver || 1) < 5) S = seed();
+
+/* Once every const and helper is live, hand each scene its opening tableau: the
+   first blocking beat of that scene applied to an empty stage. */
+function hydrateTableau(){
+  sceneList().forEach(sc=>{
+    if(S.apps.some(a=>a.scene === sc.id && a.on)) return;   /* already blocked */
+    const b1 = ((SEED_BEATS||{})[sc.id] || [])[0];
+    if(!b1) return;
+    const pts = {};
+    applyMovesTo(pts, b1[1], sc.id);
+    S.cast.forEach(c=>{
+      let a = S.apps.find(x=>x.scene===sc.id && x.cast===c.id);
+      if(!a){ a = {scene:sc.id, cast:c.id}; S.apps.push(a); }
+      const q = pts[c.id];
+      a.on = !!q; a.zone = null; a.set = false;
+      a.x = q ? q.x : 50; a.y = q ? q.y : 46;
+    });
+  });
+}
 
 /* older saves still say “Kai”; the production spells it “Kai” */
 if((S.ver || 1) < 2){
@@ -1081,11 +1242,16 @@ const sceneIdx = id => sceneList().findIndex(s=>s.id===id);
 function cueList(){
   return S.cues.slice().sort((a,b)=>{
     const d = sceneIdx(a.scene)-sceneIdx(b.scene);
-    return d !== 0 ? d : S.cues.indexOf(a)-S.cues.indexOf(b);
+    if(d !== 0) return d;
+    const ta = a.type === 'BLK' ? 0 : 1, tb = b.type === 'BLK' ? 0 : 1;
+    if(ta !== tb) return ta - tb;
+    if(ta === 0) return a.no - b.no;
+    return S.cues.indexOf(a)-S.cues.indexOf(b);
   });
 }
 function cueLabel(cue){
-  const peers = cueList().filter(c=>c.type===cue.type);
+  if(cue.type === 'BLK') return 'B' + cue.no;
+  const peers = cueList().filter(c=>c.type===(cue.type||''));
   return TYPES[cue.type].pfx + String(peers.indexOf(cue)+1).padStart(2,'0');
 }
 function scrTags(c){
@@ -1797,7 +1963,7 @@ function fmtClock(ms){
 }
 
 function jumpRunScene(dir){
-  const list = cueList();
+  const list = beatList();
   if(!list.length) return;
   const cur = list[Math.min(UI.runIdx || 0, list.length - 1)];
   const scenes = sceneList();
@@ -1817,7 +1983,7 @@ function jumpRunScene(dir){
 function playTick(){
   playTimer = null;
   if(!UI.playing || UI.view !== 'run') return;
-  const list = cueList();
+  const list = beatList();
   if(!list.length || (UI.runIdx || 0) >= list.length) return;
   const c = list[UI.runIdx];
   playTimer = setTimeout(()=>{
@@ -1889,16 +2055,12 @@ function liveFloor(sceneId, small, pts, ghosts, opts){
     if(!o.codes) taken.push({x:slot.x, y:slot.y});
     return `<span class="ltok${a && a.set ? ' ok' : ''}${edge}${pos}${o.codes ? ' coded' : ''}" data-id="${p.cast.id}" style="left:${v.x}%;top:${v.y}%;--c:${p.cast.color}" title="${esc(p.cast.role)}">${o.codes ? roleTag(short) : initials(p.cast.name)}${o.codes ? '' : '<span class="llbl">' + esc(short) + '</span>'}</span>`;
   }).join('');
-  const prs = o.hideProps ? marks.map(m=>{
-    const pr = propOf(m.prop); if(!pr) return '';
-    const v = tf(m.x, m.y);
-    return `<span class="lpropdot" style="left:${v.x}%;top:${v.y}%" title="${esc(pr.name)}"></span>`;
-  }).join('') : marks.map(m=>{
+  const prs = !UI.props ? '' : marks.map(m=>{
     const pr = propOf(m.prop); if(!pr) return '';
     const v = tf(m.x, m.y);
     const anchor = v.y > 88 ? 'translate(-50%,-100%)' : (v.y < 10 ? 'translate(-50%,0)' : 'translate(-50%,-50%)');
-    const nm = pr.name.length > 14 ? pr.name.slice(0,13) + '…' : pr.name;
-    return `<span class="lprop" style="left:${v.x}%;top:${v.y}%;transform:${anchor}">${esc(nm)}</span>`;
+    const nm = pr.name.length > 11 ? pr.name.slice(0,10) + '…' : pr.name;
+    return `<span class="lprop" style="left:${v.x}%;top:${v.y}%;transform:${anchor}" title="${esc(pr.name)}">${esc(nm)}</span>`;
   }).join('');
   return `<div class="floorwrap${small?' small':''}${UI.face==='u'?' up':''}"${small?'':' id="live-main"'}>${gh}${toks}${prs}</div>`;
 }
@@ -1921,10 +2083,10 @@ function blockingDelta(fromId, toId){
 }
 
 function viewRun(){
-  const list = cueList();
+  const list = beatList();
   if(!list.length){
     return `<div class="wrap"><div class="card" style="text-align:center;padding:56px 22px">
-      <div class="h2">No cues yet</div>
+      <div class="h2">No blocking yet</div>
       <div class="dim" style="font-size:13px;margin:10px 0 20px">The run board follows the cue list. Add SFX, LFX or prop cues first.</div>
       <button class="btn primary" data-view="cues">Go to Sound &amp; Light</button>
     </div></div>`;
@@ -1951,7 +2113,7 @@ function viewRun(){
   const next = list[idx+1];
   const sc   = sceneOf(cue.scene);
   const act  = S.acts.find(a=>a.id===sc.act);
-  const pts    = cuePtsFor(cue.scene, idx);
+  const pts    = beatPtsFor(cue.scene, cue.no);
   const placed = ptsList(pts);
   const wings  = S.cast.filter(c=>!pts[c.id]);
   const checked = placed.filter(p=>{ const a = appOf(cue.scene, p.cast.id); return a && a.set; }).length;
@@ -1969,7 +2131,7 @@ function viewRun(){
   /* Look past cues that change nothing: the SM wants the next time feet move,
      not necessarily the very next cue number. */
   for(let j = idx + 1; j < list.length && list[j].scene === cue.scene; j++){
-    const np = cuePtsFor(list[j].scene, j);
+    const np = beatPtsFor(list[j].scene, list[j].no);
     const changed = Object.keys(np).some(id=>{
       const now = pts[id];
       return !now || Math.abs(now.x-np[id].x) > 2 || Math.abs(now.y-np[id].y) > 2;
@@ -2209,7 +2371,7 @@ function startRun(fromIdx){
 }
 
 function goNext(){
-  const list = cueList();
+  const list = beatList();
   if((UI.runIdx||0) >= list.length) return;
   const fromScene = list[UI.runIdx].scene;
   UI.executed.push(list[UI.runIdx].id);
@@ -2219,7 +2381,7 @@ function goNext(){
 }
 
 function goBack(){
-  const list = cueList();
+  const list = beatList();
   if(!UI.runIdx) return;
   if(UI.playing) stopPlay(true);
   const fromScene = list[UI.runIdx].scene;
@@ -2276,7 +2438,7 @@ document.addEventListener('click', e=>{
     else if(act==='import') document.getElementById('file').click();
     else if(act==='reset'){
       if(confirm('Reset everything to the demo production? Your current changes will be lost.')){
-        S = seed(); ensureApps(); save(); UI.runIdx = 0; UI.executed = []; render(); toast('Reset to the demo show.');
+        S = seed(); hydrateTableau(); ensureApps(); save(); UI.runIdx = 0; UI.executed = []; render(); toast('Reset to the demo show.');
       }
     }
     else if(act==='print'){ go('cuebook'); setTimeout(()=>window.print(), 60); }
@@ -2330,7 +2492,7 @@ document.addEventListener('click', e=>{
     const id = el.dataset.setactor;
     let a = appOf(sceneId, id);
     if(!a){
-      const p = cuePtsFor(sceneId, Math.max(0, UI.runIdx || 0))[id];
+      const p = beatPtsFor(sceneId, (beatList()[Math.max(0, UI.runIdx || 0)] || {}).no)[id];
       a = {scene:sceneId, cast:id, on:true, x:(p ? p.x : 50), y:(p ? p.y : 46), set:true};
       S.apps.push(a);
     } else {
@@ -2425,7 +2587,7 @@ document.addEventListener('change', e=>{
   }
 
   if(el.dataset.k==='cue' && el.dataset.f==='mv'){
-    const sceneId = (cueList()[UI.runIdx||0] || {}).scene;
+    const sceneId = (beatList()[UI.runIdx||0] || {}).scene;
     if(sceneId) lastRun = null;   /* replay from the top of the scene */
     render();
     return;
@@ -2685,7 +2847,7 @@ function dirMatch(text){
 
   /* every key, with the full list of people who answer to it */
   const index = new Map();
-  S.cast.forEach(c=>dirKeys(c).forEach(k=>{
+  (S && S.cast ? S.cast : (SEED_CAST || [])).forEach(c=>dirKeys(c).forEach(k=>{
     if(!index.has(k)) index.set(k, []);
     if(index.get(k).indexOf(c) < 0) index.get(k).push(c);
   }));
@@ -2945,6 +3107,7 @@ setInterval(()=>{
   if(el && UI.view==='run' && UI.started) el.textContent = fmtClock(Date.now()-UI.started);
 }, 1000);
 
+hydrateTableau();   /* needs ROW_WORDS/dirIntent, so only once everything is live */
 render();
 </script>
 </body>
