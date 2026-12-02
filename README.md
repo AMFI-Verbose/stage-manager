@@ -182,7 +182,7 @@ Page 07 carries the production's own paperwork, typed in from the two sheets:
   them (8 female, 7 male, 7 marked * for either), the performer where the paperwork names
   one, and a note of which parts already sit on a cast track. Parts with no name yet read
   *no name yet* rather than guessing. Where this production departs from the printed
-  script — Blue Northern is played by Ellen on stage, not as the script's V.O. — the part
+  script — Blue Norther is played by Ellen on stage, not as the script's V.O. — the part
   carries an **on stage** tag and a note, so the difference is recorded rather than silently
   "corrected".
 
