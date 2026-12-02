@@ -248,6 +248,8 @@ nav#nav{display:flex;flex-direction:column;gap:3px}
 .ltok{position:absolute;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;background:#fff;border:2px solid var(--c,#888);
   display:grid;place-items:center;font:600 11px/1 var(--sans);color:var(--c,#444);box-shadow:0 2px 7px rgba(40,32,24,.15)}
 .floorwrap.small .ltok{width:30px;height:30px;font-size:8.5px;border-width:1.5px}
+.ltok.dim{background:transparent;border-style:dashed;border-color:#c9bfae;box-shadow:none;opacity:.55}
+.ltok.dim .llbl{color:#a99f8e}
 .ltok.coded{font:10px/1 var(--mono);letter-spacing:.02em}
 .ltok.ok{box-shadow:0 0 0 3px #d7eee0}
 .ltok .llbl{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);margin-bottom:5px;font:9px/1.2 var(--sans);color:#4d5461;background:rgba(255,255,255,.97);border:1px solid rgba(24,29,38,.10);box-shadow:0 1px 3px rgba(24,29,38,.07);padding:1px 5px;border-radius:4px;white-space:nowrap;max-width:92px;overflow:hidden;text-overflow:ellipsis}
@@ -303,10 +305,10 @@ nav#nav{display:flex;flex-direction:column;gap:3px}
 .chipbtn i{width:7px;height:7px;border-radius:2px;background:var(--c,#888);flex:0 0 7px}
 .chipbtn.ok{background:#f1f9f4;border-color:#93c3a6;color:#2c6746}
 .chipbtn.ok .tick{font-size:10px;color:#2c6746}
-.lghost{position:absolute;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;border:1.5px dashed rgba(24,29,38,.30);display:grid;place-items:center;font:10px/1 var(--mono);color:rgba(24,29,38,.42);z-index:3;pointer-events:none}
+.lghost{position:absolute;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;border:1.5px dotted rgba(24,29,38,.34);outline:1px dashed rgba(24,29,38,.10);outline-offset:4px;display:grid;place-items:center;font:10px/1 var(--mono);color:rgba(24,29,38,.46);z-index:3;pointer-events:none}
 .floorwrap.small .lghost{width:26px;height:26px;font-size:7px}
 .lghost em{font-style:normal;font-size:13px;opacity:.5}
-.lghost.out{border-color:rgba(190,60,50,.35);color:rgba(190,60,50,.55)}
+.lghost.out{width:30px;height:30px;border-color:rgba(190,60,50,.30);color:rgba(190,60,50,.58);background:rgba(255,255,255,.75)}
 .mvread{display:flex;gap:9px;align-items:baseline;font-size:12px;line-height:1.5}
 .mvread .k{font:9px/1.5 var(--mono);letter-spacing:.14em;color:var(--dim2);flex:0 0 52px}
 .mvread .v{color:var(--ink)}
@@ -472,18 +474,18 @@ function seed(){
   const BEATS = {
     's1': [
       ["Cottage — the lullaby", "Grandmother to downstage left; Gerda to downstage right; Kai to downstage centre", "Cottage pool DS: rocking chair by the fireplace, window DSR. Gerda at the window, Kai on the floor with the jacks."],
-      ["Court flashback — warm gold", "The Snow Queen to upstage centre; Servant #2 to upstage left; Servant #3 to upstage right", "LX: court comes up US while the cottage holds in its pool. The Queen holds the baby; S2 bows in with the scroll, S3 takes the baby."],
+      ["Court flashback — warm gold", "The Snow Queen to upstage centre; Servant #2 to upstage left; Servant #3 to upstage right; dark Grandmother; dark Gerda; dark Kai", "LX: court comes up US, cottage pool goes out — the three stay where they are, in the dark, for the quick change."],
       ["The hand mirror", "Servant #1 enters from stage left", "S1 brings the large mirror; the Queen looks, hands it back, takes the baby again."],
-      ["Cave — the Goblin brews", "Goblin to downstage right", "LX: the cave comes up in the SR corner; green bloodshot eyes; cauldron bubbling."],
-      ["Mirror held up", "Servant #1 to upstage left; Servant #2 to upstage right", "The Queen makes S1 hold the mirror up over the court."],
-      ["The distorted hand", "Goblin to upstage right", "Goblin pulls his hand out of the brew, warped; screams; starts the jewel frame."],
-      ["The gift arrives", "Handsome Servant enters from stage left", "A bow, a present. S2 tries to dismiss him; the Queen opens it and looks in the mirror."],
+      ["Cave — the Goblin brews", "Goblin to downstage right; dark The Snow Queen; dark Servant #1; dark Servant #2; dark Servant #3", "LX: cave up in the SR corner, court out; green bloodshot eyes; cauldron bubbling."],
+      ["Mirror held up", "Servant #1 to upstage left; Servant #2 to upstage right; lit The Snow Queen; lit Servant #3; dark Goblin", "Court back up; the Queen makes S1 hold the mirror over the court."],
+      ["The distorted hand", "Goblin to upstage right; dark The Snow Queen; dark Servant #1; dark Servant #2; dark Servant #3", "Cave again: he pulls his hand out of the brew, warped; screams; starts the jewel frame."],
+      ["The gift arrives", "Handsome Servant enters from stage left; lit The Snow Queen; lit Servant #1; lit Servant #2; lit Servant #3; dark Goblin", "Court: a bow, a present. S2 tries to dismiss him; the Queen opens it and looks in the mirror."],
       ["The mirror breaks", "The Snow Queen to downstage centre", "LX: flicker and distorted sound; shards into eyes, ears and heart; she falls."],
       ["Servants rush to her", "Servant #1 to downstage centre; Servant #2 to downstage centre; Servant #3 to downstage centre", "They catch her as the court blacks out."],
-      ["The Goblin falls in", "Goblin to downstage right", "Cave: he repeats the brew, slips, legs sticking out of the cauldron frozen."],
-      ["The frozen court", "The Snow Queen to upstage centre; Servant #1 to upstage left; Servant #2 to upstage right; Servant #3 to upstage centre", "LX: court in cold blue and silver; costume change; servants rigid, faces frozen."],
+      ["The Goblin falls in", "Goblin to downstage right; dark The Snow Queen; dark Servant #1; dark Servant #2; dark Servant #3; dark Handsome Servant", "Cave: he repeats the brew, slips, legs sticking out of the cauldron frozen."],
+      ["The frozen court", "The Snow Queen to upstage centre; Servant #1 to upstage left; Servant #2 to upstage right; Servant #3 to upstage centre; dark Goblin", "LX: court in cold blue and silver; costume change; servants rigid, faces frozen."],
       ["The medallion", "Servant #1 to upstage centre", "S1 places the medallion round her neck."],
-      ["Cottage again — the court clears", "The Snow Queen exits; Servant #1 exits; Servant #2 exits; Servant #3 exits; Goblin exits; Handsome Servant exits; Grandmother to downstage left; Gerda to downstage right; Kai to downstage centre", "LX: warm cottage wash restored; the candle comes out."],
+      ["Cottage again — the court goes dark", "Grandmother to downstage left; Gerda to downstage right; Kai to downstage centre; dark The Snow Queen; dark Servant #1; dark Servant #2; dark Servant #3; dark Goblin; dark Handsome Servant", "LX: cottage wash back; court and cave out, holding their positions in the dark."],
       ["Bedtime", "Grandmother exits; Gerda exits", "They take the candle to the bedrooms."],
       ["Kai puts out the fire", "Kai to downstage centre", "He stays by the fireplace and banks it."],
       ["The window", "Kai exits; The Snow Queen enters from upstage centre", "SQ: wind howls; the Snow Queen appears in the window."],
@@ -971,7 +973,7 @@ function cueSeconds(c){
 function ptsList(pts){
   return Object.keys(pts || {}).map(id=>{
     const c = castOf(id);
-    return c ? {cast:c, x:pts[id].x, y:pts[id].y} : null;
+    return c ? {cast:c, x:pts[id].x, y:pts[id].y, lit:pts[id].lit !== false} : null;
   }).filter(Boolean);
 }
 
@@ -981,9 +983,11 @@ function applyMovesTo(pts, raw, sceneId){
   steps.forEach(st=>{
     if(!st.ok) return;
     if(st.mode === 'exit'){ st.ids.forEach(id=>{ delete pts[id]; }); return; }
+    if(st.mode === 'dark'){ st.ids.forEach(id=>{ if(pts[id]) pts[id].lit = false; }); return; }
+    if(st.mode === 'lit'){  st.ids.forEach(id=>{ if(pts[id]) pts[id].lit = true;  }); return; }
     if(st.mode === 'layout'){
       Object.keys(pts).forEach(k=>{ delete pts[k]; });
-      onStage(sceneId).forEach(p=>{ pts[p.cast.id] = {x:p.x, y:p.y}; });
+      onStage(sceneId).forEach(p=>{ pts[p.cast.id] = {x:p.x, y:p.y, lit:true}; });
       return;
     }
     const ids = st.ids.slice().sort((a,b)=>(pts[a] ? pts[a].x : 50) - (pts[b] ? pts[b].x : 50));
@@ -1002,7 +1006,7 @@ function applyMovesTo(pts, raw, sceneId){
         x = st.row != null ? 50 : cur.x;
       }
       const c = clampDisc(x, yy);
-      pts[id] = {x:c.x, y:c.y};
+      pts[id] = {x:c.x, y:c.y, lit:true};
     });
   });
 }
@@ -1016,7 +1020,7 @@ function beatList(){ return cueList().filter(c=>c.type === 'BLK'); }
    beat up to and including that one — deterministic, so stepping back replays it */
 function beatPtsFor(sceneId, no){
   const pts = {};
-  onStage(sceneId).forEach(p=>{ pts[p.cast.id] = {x:p.x, y:p.y}; });
+  onStage(sceneId).forEach(p=>{ pts[p.cast.id] = {x:p.x, y:p.y, lit:true}; });
   beatList().filter(c=>c.scene === sceneId).forEach(c=>{
     if(no == null || c.no <= no) applyMovesTo(pts, c.mv, sceneId);
   });
@@ -2028,14 +2032,15 @@ function liveFloor(sceneId, small, pts, ghosts, opts){
   const gh = (ghosts||[]).map(g=>{
     const v = tf(g.x, g.y);
     const c = castOf(g.id);
-    return `<span class="lghost${g.exit?' out':''}" style="left:${v.x}%;top:${v.y}%">${g.exit?'<em>✕</em>':roleTag(c?c.role:'')}</span>`;
+    const gy = g.exit ? v.y - 9 : v.y;
+    return `<span class="lghost${g.exit?' out':''}" style="left:${v.x}%;top:${gy}%">${g.exit?'<em>✕</em>':roleTag(c?c.role:'')}</span>`;
   }).join('');
   const marks  = pmarksIn(sceneId);
   const seen = [];
   const vlist = placed.map(p=>{
     const v = tf(p.x, p.y);
     let k = 0;
-    while(k < 6 && seen.some(sv=>Math.abs(sv.x - v.x) < 5.5 && Math.abs(sv.y - v.y) < 5.5)){ k++; v.x += 2.8; v.y += 1.2; }
+    while(k < 8 && seen.some(sv=>Math.abs(sv.x - v.x) < 7.5 && Math.abs(sv.y - v.y) < 7)){ k++; v.x += (k%2?4.2:-1.6); v.y += (k%2?0:3.4); }
     seen.push({x:v.x, y:v.y});
     return v;
   });
@@ -2053,7 +2058,7 @@ function liveFloor(sceneId, small, pts, ghosts, opts){
     const slot = slots.find(sl=>!taken.some(t=>Math.abs(t.x - sl.x) < 9 && Math.abs(t.y - sl.y) < 6)) || slots[0];
     const pos = o.codes ? '' : slot.cls;
     if(!o.codes) taken.push({x:slot.x, y:slot.y});
-    return `<span class="ltok${a && a.set ? ' ok' : ''}${edge}${pos}${o.codes ? ' coded' : ''}" data-id="${p.cast.id}" style="left:${v.x}%;top:${v.y}%;--c:${p.cast.color}" title="${esc(p.cast.role)}">${o.codes ? roleTag(short) : initials(p.cast.name)}${o.codes ? '' : '<span class="llbl">' + esc(short) + '</span>'}</span>`;
+    return `<span class="ltok${p.lit === false ? ' dim' : ''}${a && a.set ? ' ok' : ''}${edge}${pos}${o.codes ? ' coded' : ''}" data-id="${p.cast.id}" style="left:${v.x}%;top:${v.y}%;--c:${p.cast.color}" title="${esc(p.cast.role)}">${o.codes ? roleTag(short) : initials(p.cast.name)}${o.codes ? '' : '<span class="llbl">' + esc(short) + '</span>'}</span>`;
   }).join('');
   const prs = !UI.props ? '' : marks.map(m=>{
     const pr = propOf(m.prop); if(!pr) return '';
@@ -2154,6 +2159,9 @@ function viewRun(){
     });
   }
 
+  const litN  = placed.filter(p=>p.lit !== false).length;
+  const darkN = placed.length - litN;
+
   /* animate the floor from wherever it was standing at the previous cue */
   const runKey = cue.scene + '@' + idx;
   if(lastRun && lastRun.key !== runKey) pendingFrom = lastRun.pts;
@@ -2164,7 +2172,7 @@ function viewRun(){
       <div>
         <div class="tag">Scene ${sceneTag(cue.scene)} · ${esc(act ? act.name : '')}</div>
         <h2>${esc(sc.title)}</h2>
-        <div class="sub">${placed.length} on stage · ${wings.length} in the wings · ${cuesIn(cue.scene).length} cue${cuesIn(cue.scene).length===1?'':'s'} in this scene</div>
+        <div class="sub">${litN} lit · ${darkN?darkN+' standing dark · ':''}${wings.length} in the wings · ${cuesIn(cue.scene).length} cue${cuesIn(cue.scene).length===1?'':'s'} in this scene</div>
       </div>
       <div style="display:flex;gap:26px;align-items:flex-end">
         <div class="liveclock"><div class="k">CUE</div><div class="v">${cueLabel(cue)}</div></div>
@@ -2180,7 +2188,7 @@ function viewRun(){
     <div class="livegrid">
       <div class="card floorcard">
         <div class="sec" style="display:flex;justify-content:space-between;align-items:center;gap:10px">
-          <span>Now on stage · ${checked}/${placed.length} checked</span>
+          <span>Now on stage · ${checked}/${placed.length} checked${darkN?` · <span class="dim2">dashed = in the dark</span>`:''}</span>
           <div style="display:flex;gap:6px;flex:0 0 auto">
             <button class="sp-btn${UI.props?' on':''}" data-act="props" title="Show prop names on the floor">Props</button>
             <button class="sp-btn" data-clearset="${cue.scene}">Clear checks</button>
@@ -2191,7 +2199,7 @@ function viewRun(){
         <div class="setrow">
           ${placed.map(p=>{
             const a = appOf(cue.scene, p.cast.id);
-            return `<button class="chipbtn${a && a.set ? ' ok':''}" style="--c:${p.cast.color}" data-setactor="${p.cast.id}" data-setscene="${cue.scene}"><i></i>${esc(p.cast.role)}${a && a.set ? '<span class="tick">✓</span>' : ''}</button>`;
+            return `<button class="chipbtn${a && a.set ? ' ok':''}${p.lit===false?' off':''}" style="--c:${p.cast.color}" data-setactor="${p.cast.id}" data-setscene="${cue.scene}"><i></i>${esc(p.cast.role)}${p.lit===false?' <span class="dim2" style="font-size:9px">dark</span>':''}${a && a.set ? '<span class="tick">✓</span>' : ''}</button>`;
           }).join('') || '<span class="dim2" style="font-size:11.5px">nobody placed on this floor</span>'}
         </div>
         ${wings.length?`<div class="nextline"><span class="k">WINGS</span><span>${wings.map(c=>esc(c.role)).join(', ')}</span></div>`:''}
@@ -2901,6 +2909,10 @@ function compileDirections(raw, stageIds){
               note:'“' + near.key + '” could be ' + near.names.join(' or ') + ' — say which'};
     }
     if(!ids.length) return {line, ids:[], mode:'—', ok:false, note:'no character I recognise'};
+    if(/^\s*(dark|dim|out)\b/i.test(line) || /\b(dark|dim|to black)\b/i.test(line))
+      return {line, ids, mode:'dark', ok:true};
+    if(/^\s*(lit|light|bright|up)\b/i.test(line) && !/\b(out|dark|dim)\b/i.test(line))
+      return {line, ids, mode:'lit', ok:true};
     const it = dirIntent(line);
     if(it.exit)  return {line, ids, mode:'exit', ok:true};
     if(!it.any && !it.enter) return {line, ids, mode:'—', ok:false, note:'name a place — “to downstage left”'};

@@ -161,6 +161,20 @@ direction in the nine scenes became a **beat** — 108 of them — and the run b
   and 06 with their standby and duration; their blocking lines were removed, so no cue drives
   the floor twice. Total book: 178 cues.
 
+**People can be on stage and out of the light.** I.1 plays three areas on one set — cottage
+downstage, court upstage, cave in the corner — and they are separated by light, not by exits.
+The blocking language therefore has two more verbs:
+
+```
+dark Grandmother; dark Gerda; dark Kai        the cottage pool goes out, they hold position
+lit The Snow Queen; lit Servant #1             the court comes back up
+```
+
+Anyone standing dark draws as a **dashed hollow ring** with their code, in grey. They stay in
+the on-stage count and they stay out of the wings list, because the SM still needs to know a
+body is there for a quick change or a cross in the dark. The header reads
+`3 lit · 6 standing dark · 14 in the wings`, and each name chip carries a `dark` tag.
+
 Where the script says something vague — "they cross", "the others go" — the beat uses one
 default: the person the line is about goes downstage centre, the group arcs upstage. That is
 an approximation on purpose, and it is the thing to correct in prep with the blocking pad,
