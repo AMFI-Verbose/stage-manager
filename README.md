@@ -216,6 +216,9 @@ Three controls, no typing:
   the scene and watch who moves, who is lit, who is standing dark.
 - **The bar** — click anywhere to jump to that moment. Every beat is ticked on it.
 
+If the scene has a lead-in, the clock starts there and the floor holds still until the first
+line — press **→** once and you are past it.
+
 Then **Plan** if you want to take over by hand; that hides the player and gives you the draggable
 plan back.
 
@@ -245,6 +248,37 @@ through a scene you know.
 
 The **Run show** board is unchanged — that is still the cue-by-cue, one-hand, press-GO screen for
 calling the performance. The player is for prep and for checking, not for calling.
+
+## What the real paperwork changed
+
+The licensed script (*The Snow Queen*, Ruth Cantrell, YouthPLAYS — issued to Hiba Academy
+Shanghai), the props buy list and the costume sheet all disagree with what a stage manager would
+assume, so the app now encodes the production rather than the assumption.
+
+**Doubling is checked, not assumed.** The printed script casts twenty-three parts onto twelve
+tracks and prints the pairing. Our company does not follow it — Sophia plays Grandmother while
+Thea plays Cawtrina, Matthew plays Horace while Cynthia plays Servant #3 — but one person per
+name is now the rule, so the **Cast** page can group the parts a single performer carries and
+shout when two of them are called in the same scene. That panel reads the blocking, not the
+opening tableau, so a part counts as "in" a scene if any beat calls it.
+
+**Some scenes open before anybody speaks.** The garden plot is marked `20 secs lead in (WW)` and
+the plain is marked `30 secs music intro`; both scenes now carry a **LEAD-IN (S)** value on the
+stage bar, and the player holds on the opening tableau for exactly that long before beat 1.
+
+**The flowers do not walk on.** The garden plot says `Flowers: 4 preset on stage` — so Tiger
+Lily, Dandelion, Daffodil and Weeping Willow are planted on their marks and stand there dark, and
+each one is *lit* on the panpipe trill instead of entering. At the end of the scene they go back
+into the dark where they were; nobody crosses off.
+
+**Props grew three lines** the buy list had and the app did not: two fake candles, two hats, two
+capes. And four things the plots mark but the inventory missed: the gypsies' **banner** (forest),
+two **ice pillars** and the hand **prism** (palace), and the second **candle** that dies when the
+Queen appears at the cottage window.
+
+**Cast corrections:** Servant #2 is Maisie (she holds the scroll, then works the mirror swap),
+Servant #3 is Cynthia with the baby, Horace is his own track, and Weeping Willow is Maisie — the
+old "Maria" in the cast page was wrong.
 
 ## Buy list &amp; wardrobe
 

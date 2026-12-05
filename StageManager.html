@@ -550,24 +550,24 @@ function seed(){
       ["Jan and John find her", "Jan enters from stage left; John enters from stage left", "The hill empties into the next scene."],
     ],
     's3': [
-      ["The gate", "Conjure Woman to upstage centre", "CONJUREGATE sign on the gate; she plays the panpipe."],
-      ["Tiger Lily", "Tiger Lily enters from stage left", "Roars like a tiger."],
-      ["Dandelion", "Dandelion enters from stage right", "Roars back."],
-      ["Daffodil", "Daffodil enters from stage right", "Laughing; shrugs and stops."],
-      ["Weeping Willow", "Weeping Willow enters from stage left", "Crying."],
+      ["The gate — the flowers are already in", "Conjure Woman to upstage centre; Weeping Willow to centre left; Tiger Lily to upstage left; Dandelion to upstage right; Daffodil to downstage right; dark Tiger Lily; dark Dandelion; dark Daffodil; dark Weeping Willow", "CONJUREGATE sign on the fenceless gate. The four flowers are PRESET in their garden spots and stand there dark — they do not walk on, they grow where they are planted. Twenty-second lead-in on the garden before the Woman's first line; she plays the panpipe."],
+      ["Tiger Lily", "lit Tiger Lily", "Trill: Tiger Lily comes up out of her spot — lit, not an entrance. She roars like a tiger. Twice."],
+      ["Dandelion", "lit Dandelion", "Another trill; Dandelion lights and roars back at her."],
+      ["Daffodil", "lit Daffodil", "The comic trill; Daffodil lights, laughing, then shrugs and stops dead."],
+      ["Weeping Willow", "lit Weeping Willow", "The sad trill — Willow lights, crying. 'What a nice garden.'"],
       ["The Woman leaves", "Conjure Woman exits to stage left", "Gerda at the locked gate."],
-      ["Gerda arrives", "Gerda enters from stage left", "Tries the gate, then walks round it."],
+      ["Gerda arrives", "Gerda enters from stage left", "Tries the gate, then walks round it — there is no fence."],
       ["The spell", "Conjure Woman enters from stage right", "Conjuring; CAWS; cawing answers offstage."],
       ["Cawtrina", "Cawtrina enters from stage right", "The crow arrives, all opinions."],
       ["The bargain", "Gerda to downstage centre; Cawtrina to downstage right", "Cawtrina talks to Gerda, then to the flowers."],
       ["North", "Gerda and Cawtrina exit to stage left", "They go."],
-      ["The garden empties", "Daffodil exits; Dandelion exits; Tiger Lily exits; Weeping Willow exits", "Flowers off; the gate closes."],
+      ["The garden empties", "dark Tiger Lily; dark Dandelion; dark Daffodil; dark Weeping Willow; dark Conjure Woman", "The flowers go back into the dark where they were planted — nobody walks off; the gate closes on an empty, dark garden."],
     ],
     's4': [
       ["The pond", "Prince Erik to downstage right; Horace to downstage left", "Lapland, near the pond. Erik with the sled; Horace starts a skating lesson."],
       ["Gerda and Cawtrina", "Gerda enters from stage left; Cawtrina enters from stage left", "Hugs, curtseys; Horace keeps teaching."],
       ["The wind", "Horace exits to stage left", "SQ: wind starts to howl; Horace gives up on the lesson."],
-      ["Blue Norther's warning", "Prince Erik to downstage centre", "SQ: V.O. warning from Blue Norther; lights dim, wind rises."],
+      ["Blue Norther's warning", "Blue Norther enters from stage right; Prince Erik to downstage centre", "SQ: howling wind under her. The printed script has this as Blue Norther (V.O.) — here Ellen is on stage, so she needs a cold spot at stage right and a place to stand; she speaks up to the Queen while Erik hears it and the wind rises."],
       ["The maps", "Prince Erik to stage left; Gerda to stage right; Cawtrina to stage right", "Maps tossed in the air; Erik retrieves one and reads it."],
       ["The plan", "Gerda to downstage centre", "Erik hands her Kai's muffler and points her to Aurora."],
       ["Gerda goes", "Gerda exits to stage left", "North, on foot."],
@@ -646,25 +646,27 @@ function seed(){
     {id:'c2',  name:'George Wei',  role:'Kai',                    color:'#63b2ff', notes:'Mirror splinter business; frozen in the palace'},
     {id:'c3',  name:'Regina',      role:'The Snow Queen / Vain Queen', color:'#9aa7ff', notes:'Transformation arc; medallion of mirror shards'},
     {id:'c4',  name:'Sophia Chen', role:'Grandmother',             color:'#a3b8cc', notes:'Frames the evening from the cottage'},
-    {id:'c5',  name:'Uncast',       role:'Goblin',                 color:'#ff8f6b', notes:'Brews the distortion mirror, driven into the cave by S1+S2. Doubling CONFIRMED: same actor as the Handsome Servant — drinks the mixture, quick change in the stage-RIGHT wing, re-enters from stage right as the handsome servant'},
+    {id:'c5',  name:'Uncast',       role:'Goblin',                 color:'#ff8f6b', notes:'Brews the distortion mirror, driven into the cave by S1+S2. Doubling: same actor as the Handsome Servant — drinks the mixture, quick change in the stage-RIGHT wing, re-enters from stage right. (The printed script doubles Goblin with Prince Erik; we do not — Erik is played by Daniel.)'},
     {id:'c6',  name:'Daniel Zhang', role:'Prince Erik',            color:'#ffc94d', notes:'Lapland prince; swaps disguises with Gerda'},
-    {id:'c7',  name:'Matthew Zhuang', role:'Horace / Servant #3', color:'#7fc9c4', notes:'Court servant first, then daily outfit'},
-    {id:'c8',  name:'Emma',        role:'Servant #1',             color:'#6fe0a8', notes:'Court servant, mirror holder'},
-    {id:'c9',  name:'Uncast',       role:'Servant #2',             color:'#f2b45c', notes:'Court servant, scroll'},
-    {id:'c10', name:'Uncast',       role:'Handsome Servant',       color:'#d9a3ff', notes:'Doubling CONFIRMED: the Goblin after the quick change in the stage-RIGHT wing, delivering the mirror. He never shares the stage with himself — the caldron legs are a prop'},
+    {id:'c7',  name:'Matthew Zhuang', role:'Horace',              color:'#7fc9c4', notes:'Court servant / protocol officer. Enters with the Prince in Lapland, then frozen in the palace.'},
+    {id:'c8',  name:'Emma',        role:'Servant #1',             color:'#6fe0a8', notes:'Storyteller unit. Court: brings the LARGE hand mirror, then holds it up so the Queen can keep preening; hands it back when the baby cries.'},
+    {id:'c9',  name:'Maisie',      role:'Servant #2',             color:'#f2b45c', notes:'Storyteller unit. Court: hands the scroll, bows, picks the scroll up again and exits; then swaps the mirror across at the stage-left blackout.'},
+    {id:'c10', name:'Uncast',       role:'Handsome Servant',       color:'#d9a3ff', notes:'Doubling: the Goblin after the quick change in the stage-RIGHT wing, delivering the mirror. He never shares the stage with himself — the caldron legs are a prop.'},
     {id:'c11', name:'Jiayu',        role:'John',                   color:'#f78fa7', notes:'Village boy'},
     {id:'c12', name:'Angela',       role:'Jan',                    color:'#b58bff', notes:'Village girl'},
     {id:'c13', name:'Nicole Lu',    role:'Conjure Woman',          color:'#c9d76e', notes:'Garden magic, panpipe'},
     {id:'c14', name:'Ashley He',    role:'Daffodil',               color:'#f2b45c', notes:'Flower chorus'},
     {id:'c15', name:'Nicole Cao',   role:'Dandelion',              color:'#7fd8c0', notes:'Flower chorus'},
     {id:'c16', name:'Amy Wei',      role:'Tiger Lily',             color:'#ff8f6b', notes:'Flower chorus'},
-    {id:'c17', name:'Maisie',       role:'Weeping Willow',          color:'#63b2ff', notes:'Flower chorus, willow'},
+    {id:'c17', name:'Maisie',       role:'Weeping Willow',          color:'#63b2ff', notes:'Fairy chorus, willow. Opens the garden on her own — 20-second lead-in before anyone else enters.'},
     {id:'c18', name:'Thea Tong',    role:'Cawtrina Crow',          color:'#9aa7ff', notes:'Gerda guide north'},
     {id:'c19', name:'Ellen Qian',   role:'Blue Norther',           color:'#ffa06b', notes:'Staged on stage (script V.O.); arctic wind'},
     {id:'c20', name:'Emma He',      role:'Frostbite',              color:'#ffc94d', notes:'Freezing bite; attacks twice'},
     {id:'c21', name:'Amy Gao',      role:'Gladys',                 color:'#f78fa7', notes:'Gypsy queen of the forest'},
     {id:'c22', name:'Richard',      role:'Randolph',                color:'#a3b8cc', notes:'Reindeer guide'},
-    {id:'c23', name:'Maggie Wang',  role:'Aurora Borealis',        color:'#b58bff', notes:'Lady of the Lights'}
+    {id:'c23', name:'Maggie Wang',  role:'Aurora Borealis',        color:'#b58bff', notes:'Lady of the Lights'},
+    {id:'c24', name:'Cynthia',      role:'Servant #3',             color:'#ffb0c8', notes:'Storyteller unit. Court: holds the baby and comforts it; at the stage-left blackout she swaps the baby for the mirror with Ellen.'},
+    {id:'c25', name:'Cecilia',      role:'Storyteller',            color:'#8fd0ff', notes:'Storyteller unit (grey uniform / light blue set on the costume sheet). No scripted character — covers the court servants and the narration.'}
   ];
 
   const acts = [
@@ -687,7 +689,7 @@ function seed(){
      dLight:'Cold blue hill wash with snowfall gobo; wind gusts lift white; departure cue: cold white top and blue side wash building to whiteout.',
      dSound:'Huge wind gusts tossing Kai; wind + jingling bells Doppler from SR; mirror splinter zip; wind under the splinter strike.',
      dSet:'Half-round hill: two snow mounds on the deck, soft snowball pile; sleigh preset SR; white cloth snow cover; muffler thrown down after the ride off.'},
-    {id:'s3', act:'a1', no:'3', title:'The Conjure Woman Garden', duration:'10 min',
+    {id:'s3', act:'a1', no:'3', title:'The Conjure Woman Garden', duration:'10 min', lead:'20',
      synopsis:'Talking flowers and the Conjure Woman; Cawtrina the Crow agrees to guide Gerda north.',
      dMain:'Slide S3-M1 (loop): enchanted blooming garden, saturated warm flowers, bees in the haze.',
      dSide:'Side screens: foliage and flower-colour wings framing the gate.',
@@ -708,7 +710,7 @@ function seed(){
      dLight:'Cold white-blue wash, low fog; streaking gobo across deck; Frostbite entry brings a cold rim from SL.',
      dSound:'Howling wind under the sleigh (loop); Frostbite entrance growl.',
      dSet:'Open waste read through projection; sleigh SL, snow cover draped over Kai; preset centre group; ridges and fog projected.'},
-    {id:'s6', act:'a1', no:'6', title:'Ambush on the Plain', duration:'7 min',
+    {id:'s6', act:'a1', no:'6', title:'Ambush on the Plain', duration:'7 min', lead:'30',
      synopsis:'Frostbite freezes Cawtrina, Erik and Horace. The Queen discovers the disguise; the winds sweep the prisoners toward the palace tower.',
      dMain:'Slide S6-M1 (loop, under 30s music intro): grey-blue open plain, palace tower on the USR horizon, horizontal blowing snow, overcast. Slide S6-M2 (wind spell): storm wall rolls Main SL→SR, tower looms through whiteout; projected snow stream drives SR to match the prisoners exit.',
      dSide:'Side L: gust front and snow stream entering SL (FB + Queen entry side), dark gust shadow. Side R: palace tower edge and snow stream exit SR.',
@@ -730,12 +732,12 @@ function seed(){
      dSound:'Wind; soft mossy music; dissonant lullaby harmony under the Snow Drifts; Aurora wake chord.',
      dSet:'Spiral blocking: Gerda CS, Randolph USL, Aurora USC; three Snow Drifts DSL; shovel drives them off; lights follow her walk up.'},
     {id:'s9', act:'a2', no:'3', title:'The Ice Palace', duration:'12 min',
-     synopsis:'The Queen ice hall; Gerda reaches frozen Kai. The allies gather; tears and warmth thaw the spell. Confirm mirror / ice-letter business against the licensed script.',
+     synopsis:'The ice hall. Gerda finds Cawtrina, Horace and Erik frozen stiff, then Kai with the red sled — and he does not know her. Her hugs thaw the statues; Erik hands her Kai’s muffler; Kai comes back with the axe. The Queen’s staff, the medallion, Erik struck down, and finally the cottage song reach him; the hall warms and the star comes out.',
      dMain:'Slide S9-M1 (loop): blue crystal ice hall, icicles hanging, frozen columns behind the throne.',
      dSide:'Side screens: ice pillars and mirror reflections flanking the hall.',
      dLight:'Ice hall: cold white top, blue sides, crystal wash; thaw cue fades to warm.',
      dSound:'Palace wind, distant blizzard; thaw drip then warm chord under Gerda tears.',
-     dSet:'Throne US centre; axe, red sled and mirror shards; allies gather SR. Ice pillars and columns read through the side-screen projection — no physical pillars.'}
+     dSet:'Throne US centre; red sled and the axe; two ice pillars stand either side of the throne (✕ on the plan) and take the gobo-blue from the prism; allies gather SR; mirror shards on the deck.'}
   ];
 
   // scene | cast | zone  — anything not listed is in the wings for that scene
@@ -768,7 +770,11 @@ function seed(){
     {id:'p26', name:'Snow Mound x2', cat:'Set dressing', qty:2, status:'Ready', loc:'Deck', scenes:['s2'], notes:'Two dashed mounds on the hill plan.'},
     {id:'p27', name:'Crystal Sleigh', cat:'Set dressing', qty:1, status:'Ready', loc:'Wings — SR', scenes:['s2','s5','s9'], notes:'Ice/crystal sleigh prop.'},
     {id:'p29', name:'Tree Silhouette Panels', cat:'Set dressing', qty:4, status:'Ready', loc:'Forest deck', scenes:['s7'], notes:'Painted set panels mixed with stumps; not a screen.'},
-    {id:'p30', name:'Cave Eyes Panel', cat:'Set dressing', qty:1, status:'Ready', loc:'Cave — USL', scenes:['s1'], notes:'Practical glowing green bloodshot eyes in the dark cave.'}
+    {id:'p30', name:'Cave Eyes Panel', cat:'Set dressing', qty:1, status:'Ready', loc:'Cave — USL', scenes:['s1'], notes:'Practical glowing green bloodshot eyes in the dark cave.'},
+    {id:'p31', name:'Banner', cat:'Set dressing', qty:1, status:'Needs work', loc:'Wings — SR', scenes:['s7'], notes:'The gypsies’ banner, on the forest plan: hung on a pole downstage right, not projected.'},
+    {id:'p32', name:'Ice Pillars', cat:'Set dressing', qty:2, status:'Needs work', loc:'Wings — SL', scenes:['s9'], notes:'Marked ✕ on the palace plan: they stand on the deck either side of the throne and take the gobo-blue.'},
+    {id:'p33', name:'Prism', cat:'Hand prop', qty:1, status:'Ready', loc:'Prop table — tray A', scenes:['s9'], notes:'Marked ☆ on the palace plan — turns the gobo-blue into thrown colour across the hall.'},
+    {id:'p34', name:'Fake Candles', cat:'Hand prop', qty:2, status:'Ready', loc:'Prop table — tray B', scenes:['s1'], notes:'Bedtime: one goes off with Gerda (“exit with candle”), the other dies when the Queen appears at the window.'}
   ];
 
   const cues = [
@@ -870,7 +876,8 @@ function seed(){
     ['Large flower petals (chorus)'], ['Staff for the Snow Queen'], ['Gloves'],
     ['Mufflers ×3 (Gerda, Kai, Erik)'], ['Shovel'], ['Throne'], ['Axe'],
     ['Coat — Gerda puts it on Erik'], ['Plastic shards'],
-    ['Breakable mirror “medallion”'], ['Mound of “snowballs”'], ['Mound of snow ×2']
+    ['Breakable mirror “medallion”'], ['Mound of “snowballs”'], ['Mound of snow ×2'],
+    ['Fake candles ×2'], ['Hats ×2'], ['Capes ×2']
   ].map(([name], i)=>({id:'b'+(i+1), no:i+1, name, done:false}));
 
   const wardrobe = [
@@ -882,7 +889,7 @@ function seed(){
     ['Main','Aurora','Maggie Wang','Purple / blue gradient dress (multi-layer), gloves','Feather hair clips','Shiny necklace or ring'],
     ['Fairy','Dandelion','Nicole Cao','Light yellow fluffy dress','White pom-pom clips / flower hat / ribbon','None needed'],
     ['Fairy','Daffodil','Ashley He','Yellow and light green dress','Flower head band / leaf clips / flower hat',''],
-    ['Fairy','Weeping Willow','','Willow leaf green dress / brown trousers','Leaf crown',''],
+    ['Fairy','Weeping Willow','Maisie','Willow leaf green dress / brown trousers','Leaf crown',''],
     ['Fairy','Tiger Lily','Amy Wei','Orange flower fairy dress','Head band or clips','Orange earrings or bracelets'],
     ['Fairy','Cawtrina','Thea Tong','Grey fairy dress, shawl','Feather headbands / clips / crown','Earrings or necklaces'],
     ['Fairy','Gladys','Amy','Purple or grey-blue dress (light colour)','Ribbon in a related colour','Light purple crystal pendant'],
@@ -901,19 +908,19 @@ function seed(){
     ['Grandmother','f','Sophia Chen',0],
     ['Gerda','f','Sarah Shan',0],
     ['Kai','m','George Wei',0],
-    ['Goblin','e','',1],
+    ['Goblin','e','with the Handsome Servant',1,'','Printed doubling gives this track to Prince Erik; in this company the Goblin changes into the Handsome Servant instead.'],
     ['Vain Queen / Snow Queen','f','Regina',0],
     ['Servant #1','m','Emma',0],
-    ['Servant #2','?','',0],
-    ['Servant #3 / Horace','m','Matthew Zhuang',0],
-    ['Handsome Servant','m','',0],
-    ['John','m','',0],
+    ['Servant #2','?','Maisie',0],
+    ['Servant #3 / Horace','m','Cynthia (S3) · Matthew (Horace)',0,'','The script gives S3 and Horace to one actor; here S3 is a storyteller and Horace is separate.'],
+    ['Handsome Servant','m','same actor as the Goblin',0],
+    ['John','m','Jiayu',0],
     ['Jan','f','Angela',0],
     ['Conjure Woman','f','Nicole Lu',0],
     ['Daffodil','e','Ashley He',1],
     ['Dandelion','e','Nicole Cao',1],
     ['Tiger Lily','e','Amy Wei',1],
-    ['Weeping Willow','e','Maria',1],
+    ['Weeping Willow','e','Maisie',1],
     ['Cawtrina','f','Thea Tong',0],
     ['Prince Erik','m','Daniel Zhang',0],
     ['Blue Norther','e','Ellen Qian',1,'on','Staged as a character here, not a voice-over — the printed script has her V.O.'],
@@ -930,7 +937,7 @@ function seed(){
     show:{title:'The Snow Queen', venue:'Black Box Theatre, Hiba Academy',
           director:'Ms. R. Adeyemi', dates:'10 – 12 Dec 2026',
           notes:'Ruth Cantrell 1983 adaptation. 9 scenes, two acts. LED rig: three large screens — main backdrop and L/R side screens. Snow runs throughout.'},
-    acts, scenes, cast, apps, props, cues, buy, wardrobe, company, ver:8
+    acts, scenes, cast, apps, props, cues, buy, wardrobe, company, ver:9
   };
 }
 
@@ -1205,7 +1212,7 @@ function loadState(){
   return null;
 }
 let S = loadState();
-if(!S || (S.ver || 1) < 8) S = seed();
+if(!S || (S.ver || 1) < 9) S = seed();
 
 /* Once every const and helper is live, hand each scene its opening tableau: the
    first blocking beat of that scene applied to an empty stage. */
@@ -1222,6 +1229,7 @@ function hydrateTableau(){
       const q = pts[c.id];
       a.on = !!q; a.zone = null; a.set = false;
       a.x = q ? q.x : 50; a.y = q ? q.y : 46;
+      a.lit = q ? (q.lit !== false) : true;
     });
   });
 }
@@ -1315,7 +1323,62 @@ const sceneTag = sid => {
   return (a?a.no:'?') + '.' + s.no;
 };
 function castScenes(castId){
-  return sceneList().filter(s=> S.apps.some(a=>a.scene===s.id && a.cast===castId && a.on && a.zone));
+  const c = castOf(castId);
+  return c ? roleScenes(c) : [];
+}
+/* the parts of a role name that identify it in a blocking line — “servant #2”, “servant 2”, “servant two” */
+function roleKeysStrict(c){
+  const out = [];
+  const NOS = ['one','two','three','four','five','six','seven','eight','nine'];
+  const add = k => {
+    const t = String(k||'').toLowerCase().replace(/[’']/g,'').replace(/\s+/g,' ').trim();
+    if(t.length > 1 && out.indexOf(t) < 0) out.push(t);
+  };
+  String(c.role||'').split(/[\/,&]+|\band\b/).forEach(part=>{
+    const p = part.trim(); if(!p) return;
+    add(p);
+    add(p.replace(/#/g,' '));
+    add(p.replace(/#\s*(\d+)/g, (m,n)=>' ' + (NOS[+n-1]||n)));
+  });
+  return out;
+}
+/* which scenes this part is actually called for — read off the blocking, not off who happens to be placed */
+function roleScenes(c){
+  const keys = roleKeysStrict(c);
+  if(!keys.length) return [];
+  const norm = s => ' ' + String(s||'').toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-9#]+/g,' ').replace(/\s+/g,' ') + ' ';
+  return sceneList().filter(sc=>{
+    const hit = beatList().filter(b=>b.scene===sc.id).some(b=>{
+      const t = norm(b.mv);
+      return keys.some(k=>t.indexOf(' ' + k + ' ') >= 0);
+    });
+    if(hit) return true;
+    const a = (S.apps||[]).find(x=>x.scene===sc.id && x.cast===c.id);
+    return !!(a && a.on && a.x!=null);
+  });
+}
+/* one performer, several parts — the script's doubling page, as this company actually does it */
+function doubleBook(){
+  const by = {};
+  (S.cast||[]).forEach(c=>{
+    const n = String(c.name||'').trim();
+    if(!n || /^uncast$/i.test(n)) return;
+    (by[n] = by[n] || []).push(c);
+  });
+  return Object.keys(by).sort().map(n=>({name:n, roles:by[n]})).filter(x=>x.roles.length > 1);
+}
+/* a double only hurts when two of their parts are called in the same scene */
+function doubleClash(){
+  const out = [];
+  doubleBook().forEach(d=>{
+    const per = d.roles.map(c=>({role:c.role, sc:roleScenes(c).map(s=>s.id)}));
+    const shared = [];
+    per.forEach((r,i)=>r.sc.forEach(id=>{
+      per.forEach((o,j)=>{ if(j>i && o.sc.indexOf(id)>=0 && shared.indexOf(id)<0) shared.push(id); });
+    }));
+    if(shared.length) out.push({name:d.name, roles:per.map(r=>r.role), scenes:shared});
+  });
+  return out;
 }
 function initials(name){
   return String(name||'?').split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase();
@@ -1561,6 +1624,7 @@ function viewStage(){
 
     <div class="stagebar">
       <div class="grp"><span class="k">DURATION</span><input class="inp" style="width:104px" data-k="scene" data-i="${sc.id}" data-f="duration" value="${esc(sc.duration||'')}"></div>
+      <div class="grp"><span class="k">LEAD-IN (S)</span><input class="inp" type="number" min="0" step="5" style="width:74px" data-k="scene" data-i="${sc.id}" data-f="lead" value="${esc(String(sc.lead||0))}" title="Music or dance before the first line — the player holds on the tableau this long"></div>
       <div class="grp"><span class="k">COPY BLOCKING</span><select class="sel" style="width:196px" data-copyfrom="${sc.id}">
         <option value="">from another scene…</option>
         ${scenes.filter(x=>x.id!==sc.id).map(x=>`<option value="${x.id}">${sceneTag(x.id)} · ${esc(x.title)}</option>`).join('')}
@@ -1713,6 +1777,24 @@ function viewCast(){
     </div>`;
   }).join('');
 
+  const doubles = doubleBook();
+  const clashes = doubleClash();
+  const doubleRows = doubles.map(d=>{
+    const bad = clashes.filter(k=>k.name===d.name);
+    const cells = d.roles.map(c=>{
+      const sc = castScenes(c.id);
+      return `<span class="chip" style="text-transform:none">${esc(c.role)}<span style="color:var(--dim2);margin-left:6px">${sc.length ? sc.map(x=>sceneTag(x.id)).join(' ') : '—'}</span></span>`;
+    }).join('');
+    const note = bad.length
+      ? `<span style="color:var(--red);font-weight:600">⚠ same scene: ${bad.map(b=>b.scenes.map(id=>sceneTag(id)).join(', ')).join(' / ')}</span>`
+      : `<span style="color:var(--dim2)">clean change</span>`;
+    return `<div style="display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--line)">
+      <b style="flex:0 0 116px;font-size:12.5px">${esc(d.name)}</b>
+      <div class="pillrow" style="flex:1">${cells}</div>
+      <span style="flex:0 0 auto;font-size:10.5px;letter-spacing:.04em;text-transform:uppercase">${note}</span>
+    </div>`;
+  }).join('');
+
   return `<div class="wrap">
     <div class="pagehead">
       <div><div class="sec">Company</div><div class="h2">Cast &amp; doubling</div>
@@ -1721,6 +1803,14 @@ function viewCast(){
     <div class="card flush">
       <div style="padding:14px 16px 2px"><span class="sec" style="margin:0">Company · ${people} actors · ${S.cast.length} tracks</span></div>
       ${rows || '<div class="empty">No cast yet.</div>'}
+    </div>
+    <div class="card" style="margin-top:14px">
+      <div class="sec" style="margin-top:0">Doubles · ${doubles.length} performer${doubles.length===1?'':'s'} covering more than one part</div>
+      <div class="dim2" style="font-size:11.5px;margin:-2px 0 8px;line-height:1.55">The script prints twelve tracks for twenty-three parts. This is what our company actually doubles — and the app shouts if the same person is asked to be in two places in one scene.</div>
+      ${doubleRows || '<div class="empty" style="padding:10px 0">Nobody is doubling yet.</div>'}
+      ${clashes.length ? `<div style="margin-top:10px;padding:9px 12px;border-radius:9px;background:var(--red-soft);color:var(--red);font-size:12px;line-height:1.5">
+        ${clashes.map(k=>`${esc(k.name)} is called as both ${esc(k.roles.join(' and '))} in ${k.scenes.map(id=>sceneTag(id)).join(', ')} — that needs a cover or a rewrite of one entrance.`).join('<br>')}
+      </div>` : ''}
     </div>
     <div class="card" style="margin-top:14px">
       <div class="sec">Add a track</div>
@@ -3257,11 +3347,21 @@ function pSide(mv, id, fallbackX){
 function pBuild(sceneId){
   const list = beatList().filter(c=>c.scene === sceneId).sort((a,b)=>a.no - b.no);
   const open = {};
-  onStage(sceneId).forEach(p=>{ open[p.cast.id] = {x:p.x, y:p.y, lit:true}; });
+  S.apps.filter(a=>a.scene===sceneId && a.on && a.x!=null && castOf(a.cast))
+    .forEach(a=>{ open[a.cast] = {x:a.x, y:a.y, lit: a.lit !== false}; });
 
   const steps = [{no:0, t:0, dur:2.8, desc:'Opening tableau', note:'Everyone on their marks, house to half.',
                   mv:'', pts:open}];
   let t = 2.8;
+
+  /* a scene can open on music or a solo before anybody speaks — hold the tableau for it */
+  const lead = Number((sceneOf(sceneId) || {}).lead) || 0;
+  if(lead > 0){
+    steps.push({no:0, t:2.8, dur:lead, mv:'', pts:open,
+      desc:`Lead-in — ${lead} seconds`,
+      note:'Lights where they are, nobody moves. This is the run-up the plot calls for; the first line comes after it.'});
+    t = 2.8 + lead;
+  }
 
   list.forEach(c=>{
     const pts = beatPtsFor(sceneId, c.no);
@@ -3283,7 +3383,7 @@ function pBuild(sceneId){
 function pSig(sceneId){
   const bs = beatList().filter(c=>c.scene === sceneId);
   const op = onStage(sceneId).map(p=>p.cast.id + p.x.toFixed(0) + p.y.toFixed(0)).join(',');
-  return sceneId + '|' + op + '|' + bs.map(c=>c.no + ':' + c.mv).join('~');
+  return sceneId + '|' + op + '|' + ((sceneOf(sceneId)||{}).lead||0) + '|' + bs.map(c=>c.no + ':' + c.mv).join('~');
 }
 
 function pHost(){ return document.getElementById('stage-play'); }
