@@ -1,8 +1,8 @@
 # Stage Manager
 
 A single-file stage manager's book for backstage work — prop tracking, a half-round virtual
-stage with draggable blocking, typed movement directions the page animates itself, and a
-**run board** built to be held in one hand while you call a show.
+stage that **plays a whole scene by itself**, and a **run board** built to be held in one hand
+while you call a show.
 
 Open `StageManager.html` in any modern browser. No build step, no server, no dependencies.
 
@@ -197,6 +197,54 @@ Where the script says something vague — "they cross", "the others go" — the 
 default: the person the line is about goes downstage centre, the group arcs upstage. That is
 an approximation on purpose, and it is the thing to correct in prep with the blocking pad,
 never during the show.
+
+## A scene that plays itself
+
+**Scenes & stage** is no longer a board you arrange by hand. Pick a scene, press **▶ Start the
+scene**, and it performs: everyone walks their own beats in order, entrances come in from the
+wing they actually use, exits leave through theirs, and the lights hand over from the fireplace
+pool to the court to the cave as the script says they do.
+
+The whole of I.1 runs in **1:27**. Timings are not guessed — each beat is timed from how far
+people have to walk on that beat, so a small sidestep is quick and a cross from the cave to the
+court gets the time it needs.
+
+Three controls, no typing:
+
+- **Space** — play / pause.
+- **← →** — back and forward exactly one beat. This is the whole show in two keys: step through
+  the scene and watch who moves, who is lit, who is standing dark.
+- **The bar** — click anywhere to jump to that moment. Every beat is ticked on it.
+
+Then **Plan** if you want to take over by hand; that hides the player and gives you the draggable
+plan back.
+
+### What the floor is telling you
+
+| you see | it means |
+| --- | --- |
+| solid disc, coloured | on stage and **lit** |
+| dashed disc, faded | on stage, **standing in the dark** — a body to account for, not to cue |
+| big letters | the **role code** — GER, SQ, GOB, S1 |
+| small tag above | the **performer** — SS for Sarah Shan, MZ for Matthew Zhuang |
+| disc sliding in from an edge | an **entrance from that wing** — stage left is the right of the screen |
+| disc sliding off an edge | an **exit to that wing** |
+| ring around the disc | lit and currently the beat's subject |
+
+Nobody is ever stacked on top of anybody: overlapping discs get pushed apart a few percent so
+you can always count heads. The position on the floor is the true mark; only the drawing is
+nudged.
+
+### Why it is timed this way
+
+A stage manager watching a scene does not read a list — they watch a shape and notice when it is
+wrong. So the player shows the *shape* of the scene over time: who is where at 0:24, what the
+floor looks like when the court goes dark, how long the Goblin is actually in the cave before he
+comes back as the Handsome Servant. You can run it at 0.6× to study a handover, or 2.4× to get
+through a scene you know.
+
+The **Run show** board is unchanged — that is still the cue-by-cue, one-hand, press-GO screen for
+calling the performance. The player is for prep and for checking, not for calling.
 
 ## Buy list &amp; wardrobe
 
