@@ -507,7 +507,7 @@ const SCR_GROUPS = ['Main','Side L','Side R'];
 function seed(){
   const BEATS = {
     's1': [
-      ["Cottage — the lullaby", "Grandmother to downstage centre; Gerda to centre right; Kai to downstage right", "Cottage: fire in the grate, red sled by the fireplace, snow in the picture window. Grandmother in the rocker knitting a muffler; Kai and Gerda on the floor with the jacks. LX: orange fireplace pool on all three — it stays up until the end of the scene."],
+      ["Cottage — the lullaby", "Grandmother to downstage centre; Gerda to centre right; Kai to downstage right", "The cottage is one rocking chair and one candle — that is all. Grandmother lit in the chair, knitting a muffler; Gerda and Kai beside her on the floor with the jacks. LX: warm pool on the three of them only, and it stays up until the end of the scene."],
       ["Grandmother tells it — the court comes up", "The Snow Queen to upstage centre; Servant #2 to upstage left; Servant #3 to upstage right", "LX flickers, then court up in warm gold. Queen holds the baby; S2 enters, bows, hands her the scroll; she passes the baby to S3 and preens in a small mirror, drops the scroll, S2 picks it up and exits. Cottage pool holds in orange."],
       ["A larger mirror", "Servant #1 enters from stage left", "S1 brings the larger hand mirror; the Queen takes it; the baby cries, S3 comforts it, the Queen hands the mirror back and takes the baby."],
       ["S1 holds the mirror up", "Servant #1 to upstage centre", "The Queen makes S1 hold the mirror up so she can keep preening. LX: lights out on the court."],
@@ -519,11 +519,11 @@ function seed(){
       ["The distorted hand", "Goblin to downstage left", "He puts his hand into the silver mixture and pulls it out hideous and cold — no feeling in it at all."],
       ["The mirror forms", "Goblin to centre left", "The cooled mixture has become a mirror showing only the cold, ugly side of life; he looks in it and screams."],
       ["The jewel frame", "Goblin to downstage left", "He starts to fashion a jewelled frame for it — the perfect gift for a vain Queen."],
-      ["The disguise", "Goblin exits to stage right", "He cannot hand it to her himself: his looks repulsed her. He drinks the mixture — flash — and lights out on the cave; he crosses in the blackout behind the cottage pool to the stage-right wing. Quick change there."],
-      ["The gift arrives — the Handsome Servant", "Handsome Servant enters from stage right; lit The Snow Queen; lit Servant #1; lit Servant #2; lit Servant #3", "LX: court up. The Handsome Servant (the Goblin, changed) bows and hands S1 the gift; S2 starts to dismiss him, the Queen stops him because he is so handsome."],
+      ["The mask comes off", "Goblin exits to stage right", "He cannot hand it to her himself: his looks repulsed her. He drinks the mixture — flash — and the cave goes out. In the stage-right dark he pulls the goblin mask off and drops it; that is the whole transformation, Harold's own face underneath. Coat on, back in."],
+      ["The gift arrives — the Handsome Servant", "Handsome Servant enters from stage right; lit The Snow Queen; lit Servant #1; lit Servant #2; lit Servant #3", "LX: court up. The Handsome Servant — the Goblin with the mask off — bows and hands S1 the gift; S2 starts to dismiss him, the Queen stops him because he is so handsome."],
       ["The mirror breaks", "Handsome Servant to upstage left; The Snow Queen to centre stage", "The Queen hands the baby to S3, opens the present, looks in the mirror. LX: flicker and distorted sound. She drops it; pieces land in her eyes, ears and heart; she falls."],
       ["Servants rush to her", "Servant #1 to centre left; Servant #2 to centre stage; Servant #3 to centre right", "They catch her as the lights go out on the court."],
-      ["The legs in the caldron", "dark The Snow Queen; dark Servant #1; dark Servant #2; dark Servant #3; dark Handsome Servant", "LX: cave up, empty of the Goblin — he is already in the stage-left wing changing. The legs in the caldron are the prop gag, frozen solid. Lights out."],
+      ["The legs in the caldron", "dark The Snow Queen; dark Servant #1; dark Servant #2; dark Servant #3; dark Handsome Servant", "LX: cave up and empty of him — Harold is out at stage right getting the mask off. The legs in the caldron are the prop gag, frozen solid. Lights out."],
       ["The frozen court", "The Snow Queen to upstage centre; Servant #1 to upstage left; Servant #2 to upstage right; Servant #3 to upstage centre; dark Goblin", "LX: court up in cold blue and silver; the Queen is in the same pose, chest grabbed, costume now blue and silver. She has become the Snow Queen."],
       ["She flings the mirror", "The Snow Queen to centre stage", "She takes a piece of the mirror and flings it at her subjects off stage; those touched turn cold-hearted."],
       ["Cottage again — the court goes dark", "dark The Snow Queen; dark Servant #1; dark Servant #2; dark Servant #3; dark Goblin; dark Handsome Servant", "LX: cottage pool back to full orange; court and cave out, holding their positions in the dark."],
@@ -646,12 +646,12 @@ function seed(){
     {id:'c2',  name:'George Wei',  role:'Kai',                    color:'#63b2ff', notes:'Mirror splinter business; frozen in the palace'},
     {id:'c3',  name:'Regina',      role:'The Snow Queen / Vain Queen', color:'#9aa7ff', notes:'Transformation arc; medallion of mirror shards'},
     {id:'c4',  name:'Sophia Chen', role:'Grandmother',             color:'#a3b8cc', notes:'Frames the evening from the cottage'},
-    {id:'c5',  name:'Uncast',       role:'Goblin',                 color:'#ff8f6b', notes:'Brews the distortion mirror, driven into the cave by S1+S2. Doubling: same actor as the Handsome Servant — drinks the mixture, quick change in the stage-RIGHT wing, re-enters from stage right. (The printed script doubles Goblin with Prince Erik; we do not — Erik is played by Daniel.)'},
+    {id:'c5',  name:'Harold',       role:'Goblin',                 color:'#ff8f6b', notes:'Double-cast with the Handsome Servant — one actor, one goblin mask. He brews the distortion mirror, is driven into the cave by S1+S2, then the transformation is simply taking the mask off: the handsome servant was the goblin all along.'},
     {id:'c6',  name:'Daniel Zhang', role:'Prince Erik',            color:'#ffc94d', notes:'Lapland prince; swaps disguises with Gerda'},
     {id:'c7',  name:'Matthew Zhuang', role:'Horace',              color:'#7fc9c4', notes:'Court servant / protocol officer. Enters with the Prince in Lapland, then frozen in the palace.'},
     {id:'c8',  name:'Emma',        role:'Servant #1',             color:'#6fe0a8', notes:'Storyteller unit. Court: brings the LARGE hand mirror, then holds it up so the Queen can keep preening; hands it back when the baby cries.'},
     {id:'c9',  name:'Maisie',      role:'Servant #2',             color:'#f2b45c', notes:'Storyteller unit. Court: hands the scroll, bows, picks the scroll up again and exits; then swaps the mirror across at the stage-left blackout.'},
-    {id:'c10', name:'Uncast',       role:'Handsome Servant',       color:'#d9a3ff', notes:'Doubling: the Goblin after the quick change in the stage-RIGHT wing, delivering the mirror. He never shares the stage with himself — the caldron legs are a prop.'},
+    {id:'c10', name:'Harold',       role:'Handsome Servant',       color:'#d9a3ff', notes:'Harold with the goblin mask off. Delivers the mirror to the court. Change is the mask (plus the coat) in the stage-RIGHT dark — he never shares the stage with the Goblin, the caldron legs are a prop.'},
     {id:'c11', name:'Jiayu',        role:'John',                   color:'#f78fa7', notes:'Village boy'},
     {id:'c12', name:'Angela',       role:'Jan',                    color:'#b58bff', notes:'Village girl'},
     {id:'c13', name:'Nicole Lu',    role:'Conjure Woman',          color:'#c9d76e', notes:'Garden magic, panpipe'},
@@ -660,12 +660,12 @@ function seed(){
     {id:'c16', name:'Amy Wei',      role:'Tiger Lily',             color:'#ff8f6b', notes:'Flower chorus'},
     {id:'c17', name:'Maisie',       role:'Weeping Willow',          color:'#63b2ff', notes:'Fairy chorus, willow. Opens the garden on her own — 20-second lead-in before anyone else enters.'},
     {id:'c18', name:'Thea Tong',    role:'Cawtrina Crow',          color:'#9aa7ff', notes:'Gerda guide north'},
-    {id:'c19', name:'Ellen Qian',   role:'Blue Norther',           color:'#ffa06b', notes:'Staged on stage (script V.O.); arctic wind'},
+    {id:'c19', name:'Ellen Qian',   role:'Blue Norther',           color:'#ffa06b', notes:'Staged on stage (the script has her V.O.). Also swaps in for Cynthia as Servant #3 at the blackout at the end of I.1, then comes back as Blue Norther for I.4–I.5.'},
     {id:'c20', name:'Emma He',      role:'Frostbite',              color:'#ffc94d', notes:'Freezing bite; attacks twice'},
     {id:'c21', name:'Amy Gao',      role:'Gladys',                 color:'#f78fa7', notes:'Gypsy queen of the forest'},
     {id:'c22', name:'Richard',      role:'Randolph',                color:'#a3b8cc', notes:'Reindeer guide'},
     {id:'c23', name:'Maggie Wang',  role:'Aurora Borealis',        color:'#b58bff', notes:'Lady of the Lights'},
-    {id:'c24', name:'Cynthia',      role:'Servant #3',             color:'#ffb0c8', notes:'Storyteller unit. Court: holds the baby and comforts it; at the stage-left blackout she swaps the baby for the mirror with Ellen.'},
+    {id:'c24', name:'Cynthia',      role:'Servant #3',             color:'#ffb0c8', notes:'Storyteller unit. Court: holds the baby and comforts it, then works the baby-and-mirror exchange; at the blackout on stage right she swaps out with Ellen, who carries the part to the end of the scene.'},
     {id:'c25', name:'Cecilia',      role:'Storyteller',            color:'#8fd0ff', notes:'Storyteller unit (grey uniform / light blue set on the costume sheet). No scripted character — covers the court servants and the narration.'}
   ];
 
@@ -908,12 +908,12 @@ function seed(){
     ['Grandmother','f','Sophia Chen',0],
     ['Gerda','f','Sarah Shan',0],
     ['Kai','m','George Wei',0],
-    ['Goblin','e','with the Handsome Servant',1,'','Printed doubling gives this track to Prince Erik; in this company the Goblin changes into the Handsome Servant instead.'],
+    ['Goblin','e','Harold',1,'','Double-cast with the Handsome Servant. The transformation is the goblin mask coming off, not a different actor. The printed doubling page would give this track to Prince Erik.'],
     ['Vain Queen / Snow Queen','f','Regina',0],
     ['Servant #1','m','Emma',0],
     ['Servant #2','?','Maisie',0],
     ['Servant #3 / Horace','m','Cynthia (S3) · Matthew (Horace)',0,'','The script gives S3 and Horace to one actor; here S3 is a storyteller and Horace is separate.'],
-    ['Handsome Servant','m','same actor as the Goblin',0],
+    ['Handsome Servant','m','Harold',0,'','Same actor as the Goblin, mask off.'],
     ['John','m','Jiayu',0],
     ['Jan','f','Angela',0],
     ['Conjure Woman','f','Nicole Lu',0],
@@ -1367,19 +1367,28 @@ function doubleBook(){
   });
   return Object.keys(by).sort().map(n=>({name:n, roles:by[n]})).filter(x=>x.roles.length > 1);
 }
-/* a double only hurts when two of their parts are called in the same scene */
-function doubleClash(){
-  const out = [];
-  doubleBook().forEach(d=>{
-    const per = d.roles.map(c=>({role:c.role, sc:roleScenes(c).map(s=>s.id)}));
-    const shared = [];
-    per.forEach((r,i)=>r.sc.forEach(id=>{
-      per.forEach((o,j)=>{ if(j>i && o.sc.indexOf(id)>=0 && shared.indexOf(id)<0) shared.push(id); });
-    }));
-    if(shared.length) out.push({name:d.name, roles:per.map(r=>r.role), scenes:shared});
+/* two of their parts in the same scene is normal if they are never on the floor together — that
+   is a change. It is only impossible when a beat leaves both of them standing on stage. */
+function doubleCheck(){
+  return doubleBook().map(d=>{
+    const both = [], change = [];
+    const scIds = [];
+    d.roles.forEach(c=>roleScenes(c).forEach(x=>{ if(scIds.indexOf(x.id) < 0) scIds.push(x.id); }));
+    scIds.forEach(sid=>{
+      const beats = beatList().filter(b=>b.scene===sid);
+      let hit = null;
+      for(let k = 0; k < beats.length && !hit; k++){
+        const pts = beatPtsFor(sid, beats[k].no) || {};
+        const on = d.roles.filter(c=>pts[c.id]);
+        if(on.length > 1) hit = {scene:sid, beat:beats[k].no, a:on[0].role, b:on[1].role};
+      }
+      if(hit) both.push(hit);
+      else if(d.roles.filter(c=>roleScenes(c).some(x=>x.id===sid)).length > 1) change.push(sid);
+    });
+    return {name:d.name, roles:d.roles.map(c=>c.role), both, change};
   });
-  return out;
 }
+
 function initials(name){
   return String(name||'?').split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase();
 }
@@ -1778,20 +1787,23 @@ function viewCast(){
   }).join('');
 
   const doubles = doubleBook();
-  const clashes = doubleClash();
-  const doubleRows = doubles.map(d=>{
-    const bad = clashes.filter(k=>k.name===d.name);
-    const cells = d.roles.map(c=>{
-      const sc = castScenes(c.id);
-      return `<span class="chip" style="text-transform:none">${esc(c.role)}<span style="color:var(--dim2);margin-left:6px">${sc.length ? sc.map(x=>sceneTag(x.id)).join(' ') : '—'}</span></span>`;
+  const checks = doubleCheck();
+  const clashes = checks.filter(k=>k.both.length);
+  const doubleRows = checks.map(d=>{
+    const cells = d.roles.map(r=>{
+      const c = S.cast.find(x=>x.role===r);
+      const sc = c ? castScenes(c.id) : [];
+      return `<span class="chip" style="text-transform:none">${esc(r)}<span style="color:var(--dim2);margin-left:6px">${sc.length ? sc.map(x=>sceneTag(x.id)).join(' ') : '—'}</span></span>`;
     }).join('');
-    const note = bad.length
-      ? `<span style="color:var(--red);font-weight:600">⚠ same scene: ${bad.map(b=>b.scenes.map(id=>sceneTag(id)).join(', ')).join(' / ')}</span>`
-      : `<span style="color:var(--dim2)">clean change</span>`;
+    const note = d.both.length
+      ? `<span style="color:var(--red);font-weight:600">⚠ both at once: ${d.both.map(b=>sceneTag(b.scene)+' B'+b.beat).join(', ')}</span>`
+      : d.change.length
+        ? `<span style="color:var(--amber)">changes inside ${d.change.map(id=>sceneTag(id)).join(', ')} — no wing trip needed</span>`
+        : `<span style="color:var(--dim2)">clean change</span>`;
     return `<div style="display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--line)">
       <b style="flex:0 0 116px;font-size:12.5px">${esc(d.name)}</b>
       <div class="pillrow" style="flex:1">${cells}</div>
-      <span style="flex:0 0 auto;font-size:10.5px;letter-spacing:.04em;text-transform:uppercase">${note}</span>
+      <span style="flex:0 0 auto;font-size:10.5px;letter-spacing:.04em;text-transform:uppercase;max-width:250px;text-align:right">${note}</span>
     </div>`;
   }).join('');
 
@@ -1806,10 +1818,10 @@ function viewCast(){
     </div>
     <div class="card" style="margin-top:14px">
       <div class="sec" style="margin-top:0">Doubles · ${doubles.length} performer${doubles.length===1?'':'s'} covering more than one part</div>
-      <div class="dim2" style="font-size:11.5px;margin:-2px 0 8px;line-height:1.55">The script prints twelve tracks for twenty-three parts. This is what our company actually doubles — and the app shouts if the same person is asked to be in two places in one scene.</div>
+      <div class="dim2" style="font-size:11.5px;margin:-2px 0 8px;line-height:1.55">The script prints twelve tracks for twenty-three parts. This is what our company actually doubles. A part in the same scene is fine as long as they are never on the floor together — that is a change. Two parts on one beat is impossible, and the app says so.</div>
       ${doubleRows || '<div class="empty" style="padding:10px 0">Nobody is doubling yet.</div>'}
       ${clashes.length ? `<div style="margin-top:10px;padding:9px 12px;border-radius:9px;background:var(--red-soft);color:var(--red);font-size:12px;line-height:1.5">
-        ${clashes.map(k=>`${esc(k.name)} is called as both ${esc(k.roles.join(' and '))} in ${k.scenes.map(id=>sceneTag(id)).join(', ')} — that needs a cover or a rewrite of one entrance.`).join('<br>')}
+        ${clashes.map(k=>`${esc(k.name)} is asked to be ${esc(k.roles.join(' and '))} on the same beat — ${k.both.map(b=>sceneTag(b.scene)+' B'+b.beat).join(', ')}. One of those has to go, or somebody covers it.`).join('<br>')}
       </div>` : ''}
     </div>
     <div class="card" style="margin-top:14px">

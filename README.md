@@ -258,9 +258,14 @@ assume, so the app now encodes the production rather than the assumption.
 **Doubling is checked, not assumed.** The printed script casts twenty-three parts onto twelve
 tracks and prints the pairing. Our company does not follow it — Sophia plays Grandmother while
 Thea plays Cawtrina, Matthew plays Horace while Cynthia plays Servant #3 — but one person per
-name is now the rule, so the **Cast** page can group the parts a single performer carries and
-shout when two of them are called in the same scene. That panel reads the blocking, not the
-opening tableau, so a part counts as "in" a scene if any beat calls it.
+name is now the rule, so the **Cast** page can group the parts a single performer carries.
+
+It then asks the only question that matters: are they ever on the floor as both? Harold is
+Goblin and Handsome Servant in the same scene, which is *not* a problem — he takes the goblin
+mask off and the change is done, so the page marks it "changes inside I.1 — no wing trip
+needed". A red warning is reserved for a beat that leaves the same person standing on stage
+twice, which no amount of running will fix. The panel reads the blocking, not the opening
+tableau, so a part counts as "in" a scene if any beat calls it.
 
 **Some scenes open before anybody speaks.** The garden plot is marked `20 secs lead in (WW)` and
 the plain is marked `30 secs music intro`; both scenes now carry a **LEAD-IN (S)** value on the
