@@ -301,6 +301,12 @@ corner; she recoils where she stands and the palace goes dark around her. The co
 smallest footprint of the three: chair, candle, two children at her knees, one pool. The eyes are an image on
 the back LED wall, not a separate panel, so the prop list no longer carries a "cave eyes panel".
 
+**Downstage means the apron.** `downstage` used to resolve to a mark only a third of the way
+down the half-disc, which is why anyone put "at the front" still looked mid-stage. The row words
+now go apron (86) → downstage (76) → centre (50) → upstage (24) → back (24), so the cottage sits
+on the front edge of the curve and the palace can be a proper block with depth in it: the Queen
+stands at the front of that block and her servants are ranked behind her, never in front.
+
 **Three beats were missing from the end of I.1.** The script has Horace leave with the baby, the
 servants come back in silver and blue with the medallion, and the Queen send them north to find a
 more suitable climate. All three now run before the cottage comes back up: *Horace takes the
