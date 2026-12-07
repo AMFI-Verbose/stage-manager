@@ -343,6 +343,8 @@ nav#nav{display:flex;flex-direction:column;gap:3px}
 .floorwrap.small .lghost{padding:1px 5px;font-size:7px}
 .lghost em{font-style:normal;font-size:11px;opacity:.62}
 .lghost.out{border-color:rgba(190,60,50,.32);color:rgba(190,60,50,.62);background:rgba(255,255,255,.8)}
+.lghost.through{border-style:solid;border-color:rgba(190,60,50,.5);background:rgba(255,246,244,.95)}
+.lghost b.lghouse{font-weight:600;font-size:8px;letter-spacing:.12em;opacity:.72}
 .mvread{display:flex;gap:9px;align-items:baseline;font-size:12px;line-height:1.5}
 .mvread .k{font:9px/1.5 var(--mono);letter-spacing:.14em;color:var(--dim2);flex:0 0 52px}
 .mvread .v{color:var(--ink)}
@@ -529,13 +531,17 @@ function seed(){
       ["She flings the mirror", "The Snow Queen to centre left", "She stays exactly where she is and flings a piece of the mirror off into the house; those it touches turn cold-hearted."],
       ["Horace takes the baby", "Horace to upstage left", "Horace comes on from the stage-left wing and takes the baby off S3 at the back of the palace — the only time he is in this scene — and turns with it."],
       ["Horace runs", "Horace exits to stage right", "He goes left to right, clean across the back of the stage and off through the stage-right wing with the baby. That is why the Queen never finds her son again, and why the search goes north instead."],
-      ["Silver and blue — the medallion", "Evil Servant to centre left; lit The Snow Queen; lit Servant #1; lit Servant #2; lit Evil Servant", "The court comes up in silver and blue, movements rigid, faces frozen. Ellen — already in the scene since the swap — steps to the Queen and puts the medallion round her neck."],
-      ["The order north", "Evil Servant to upstage left; dark The Snow Queen; dark Servant #1; dark Servant #2; dark Evil Servant", "No son anywhere — gone with Horace. The Queen orders her new subjects north to find her a more suitable climate. LX: the court goes out with all of them still standing in it."],
-      ["Cottage again — the court goes dark", "dark The Snow Queen; dark Servant #1; dark Servant #2; dark Goblin; dark Handsome Servant; dark Evil Servant", "LX: cottage pool back to full orange at the front; court and cave out, everyone holding their positions in the dark."],
+      ["Sent for a better climate — three ways out", "lit The Snow Queen; lit Servant #1; lit Servant #2; lit Evil Servant; Servant #2 exits to stage right; Evil Servant exits to stage left; Servant #1 exits through the house", "No son anywhere — gone with Horace. She sends all three out to find her a colder climate, and each takes a different way: Maisie through the stage-right wing, Ellen through the stage-left wing, Emma straight out through the audience and up the centre aisle. LX: court holds while they go."],
+      ["Maisie and Ellen are straight back", "Servant #2 enters from stage right; Evil Servant enters from stage left; Servant #2 to upstage left; Evil Servant to upstage left", "They only reach their wings and turn round — no touring, no time lost. Both are back on their marks behind the Queen before Emma is anywhere near the room."],
+      ["Emma comes back in through the house", "Servant #1 enters through the house", "She went out through the audience, so she comes back the same way: in at the back of the house, down the centre aisle, onto the apron."],
+      ["Emma back on her mark", "Servant #1 to upstage left", "Up the apron and in behind the Queen. Three servants back, nothing to report."],
+      ["The medallion goes on", "Evil Servant to centre left; lit The Snow Queen; lit Servant #1; lit Servant #2; lit Evil Servant", "Ellen steps in front of the other two — the Queen still leading her court — and puts the medallion round her neck. From here it never comes off."],
+      ["All go off", "Servant #1 exits through the house; Servant #2 exits to stage right; Evil Servant exits to stage left; The Snow Queen exits to stage left", "The court clears the way it came in: Emma back out through the house, Maisie to the stage-right wing, Ellen to the stage left — and the Queen last through the stage-left wing, with nobody in front of her and nobody crossing her. LX: court out, cave out, black on the back half."],
+      ["Cottage again — the court is gone", "dark Goblin; dark Handsome Servant", "LX: cottage pool back to full orange at the front. The palace and the cave are empty and dark behind them."],
       ["Bedtime", "Grandmother exits; Gerda exits", "They take the candle to the bedrooms; Kai stays lit at the fire."],
       ["Kai puts out the fire", "Kai to downstage centre", "He stays by the fireplace and banks it."],
-      ["The window", "Kai exits; The Snow Queen to centre stage", "SQ: the wind howls. The Snow Queen is in the window behind the empty pool — not walking into the room, just there, lit cold against the orange."],
-      ["She comes for him", "The Snow Queen to centre stage", "SQ: the wind rises; the candle dies. She never takes a step. End of scene."],
+      ["The window", "Kai exits; The Snow Queen enters from stage left; The Snow Queen to centre stage", "SQ: the wind howls. She is back in at the stage-left wing, in the window behind the empty pool — not walking into the room, just there, lit cold against the orange."],
+      ["She comes for him", "The Snow Queen to centre stage", "SQ: the wind rises; the candle dies. She never takes another step. End of scene."],
     ],
     's2': [
       ["Snowball fight", "John to downstage left; Jan to downstage right; Gerda to downstage centre; Kai to centre left", "Open snow; snowball pile on the deck. John's throw misses Gerda."],
@@ -1043,7 +1049,8 @@ function applyMovesTo(pts, raw, sceneId){
     const n = ids.length;
     ids.forEach((id, k)=>{
       const cur = pts[id] || {x:50, y:46};
-      const y = st.row != null ? st.row : (st.mode === 'enter' ? 46 : cur.y);
+      const fromHouse = st.mode === 'enter' && st.house && st.row == null;
+      const y = st.row != null ? st.row : (st.mode === 'enter' ? (fromHouse ? 88 : 46) : cur.y);
       const sp = discSpan(y);
       let x, yy = y;
       if(st.col){
@@ -2200,8 +2207,9 @@ function liveFloor(sceneId, small, pts, ghosts, opts){
   const gh = (ghosts||[]).map(g=>{
     const v = tf(g.x, g.y);
     const c = castOf(g.id);
-    const gy = g.exit ? v.y - 9 : v.y;
-    return `<span class="lghost${g.exit?' out':''}" style="left:${v.x}%;top:${gy}%"><em>${g.exit?'✕':'→'}</em>${roleTag(c?c.role:'')}</span>`;
+    const gy = (g.exit && !g.house) ? v.y - 9 : v.y;
+    const tag = g.house ? roleTag(c?c.role:'') + ' <b class="lghouse">HOUSE</b>' : roleTag(c?c.role:'');
+    return `<span class="lghost${g.exit?' out':''}${g.house?' through':''}" style="left:${v.x}%;top:${gy}%"><em>${g.exit?'✕':'→'}</em>${tag}</span>`;
   }).join('');
   const marks  = pmarksIn(sceneId);
   const seen = [];
@@ -2240,6 +2248,20 @@ function liveFloor(sceneId, small, pts, ghosts, opts){
     return `<span class="lprop" style="left:${v.x}%;top:${v.y}%;transform:${anchor}" title="${esc(pr.name)}">${esc(nm)}</span>`;
   }).join('');
   return `<div class="floorwrap${small?' small':''}${UI.face==='u'?' up':''}"${small?'':' id="live-main"'}>${gh}${toks}${prs}</div>`;
+}
+
+/* for everyone off the floor: did they leave into a wing, or out through the house? */
+function offStageWhere(sceneId, upto){
+  const where = {};
+  beatList().filter(c=>c.scene === sceneId && (upto == null || c.no <= upto)).forEach(c=>{
+    compileDirections(String(c.mv||''), Object.keys(where)).forEach(st=>{
+      if(!st.ok) return;
+      if(st.mode === 'exit') st.ids.forEach(id=>{ where[id] = st.house ? 'house' : (st.col > 0 ? 'L' : st.col < 0 ? 'R' : null); });
+      else if(st.mode === 'layout') Object.keys(where).forEach(k=>{ delete where[k]; });
+      else if(st.mode === 'enter' || st.mode === 'move') st.ids.forEach(id=>{ delete where[id]; });
+    });
+  });
+  return where;
 }
 
 function deltaFromPts(pts, toId){
@@ -2293,6 +2315,8 @@ function viewRun(){
   const pts    = beatPtsFor(cue.scene, cue.no);
   const placed = ptsList(pts);
   const wings  = S.cast.filter(c=>!pts[c.id]);
+  const whereOff = offStageWhere(cue.scene, cue.no);
+  const houseN = Object.keys(whereOff).filter(id=>whereOff[id] === 'house').length;
   const checked = placed.filter(p=>{ const a = appOf(cue.scene, p.cast.id); return a && a.set; }).length;
   const nScene = sceneList()[sceneIdx(cue.scene) + 1];
   const delta = nScene ? deltaFromPts(pts, nScene.id) : null;
@@ -2318,10 +2342,13 @@ function viewRun(){
 
   const wingFor = (role, fallbackX)=>{
     const esc2 = String(role||'').replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+    /* out through the house leaves at the front, not into a wing */
+    if(new RegExp(esc2 + '\\s+exits?\\s+(?:out\\s+)?through\\s+(?:the\\s+)?(?:house|audience|auditorium|aisle)','i').test(ghostRaw))
+      return {x:50, y:96, house:true};
     const m = ghostRaw.match(new RegExp(esc2 + '\\s+exits?\\s+(?:to\\s+)?stage\\s+(left|right)','i'))
            || ghostRaw.match(new RegExp(esc2 + '\\s+exits?\\s+(?:to\\s+)?(left|right)','i'));
-    if(m) return /left/i.test(m[1]) ? 97 : 3;
-    return fallbackX >= 50 ? 97 : 3;
+    if(m) return {x: /left/i.test(m[1]) ? 97 : 3};
+    return {x: fallbackX >= 50 ? 97 : 3};
   };
 
   if(ghostPts){
@@ -2335,7 +2362,11 @@ function viewRun(){
       }
     });
     Object.keys(pts).forEach(id=>{
-      if(!ghostPts[id]){ ghosts.push({id, x:wingFor((castOf(id)||{}).role, pts[id].x), y:pts[id].y, exit:true}); nextMoves.push((castOf(id)||{}).role + ' exits'); }
+      if(!ghostPts[id]){
+        const w = wingFor((castOf(id)||{}).role, pts[id].x);
+        ghosts.push({id, x:w.x, y:w.house ? w.y : pts[id].y, exit:true, house:w.house});
+        nextMoves.push((castOf(id)||{}).role + (w.house ? ' exits — through the house' : ' exits'));
+      }
     });
   }
 
@@ -2352,7 +2383,7 @@ function viewRun(){
       <div>
         <div class="tag">Scene ${sceneTag(cue.scene)} · ${esc(act ? act.name : '')}</div>
         <h2>${esc(sc.title)}</h2>
-        <div class="sub">${litN} lit · ${darkN?darkN+' standing dark · ':''}${wings.length} in the wings · ${cuesIn(cue.scene).length} cue${cuesIn(cue.scene).length===1?'':'s'} in this scene</div>
+        <div class="sub">${litN} lit · ${darkN?darkN+' standing dark · ':''}${wings.length} off stage${houseN?` · <b style="color:#b8402f">${houseN} out front</b>`:''} · ${cuesIn(cue.scene).length} cue${cuesIn(cue.scene).length===1?'':'s'} in this scene</div>
       </div>
       <div style="display:flex;gap:26px;align-items:flex-end">
         <div class="liveclock"><div class="k">CUE</div><div class="v">${cueLabel(cue)}</div></div>
@@ -2382,7 +2413,7 @@ function viewRun(){
             return `<button class="chipbtn${a && a.set ? ' ok':''}${p.lit===false?' off':''}" style="--c:${p.cast.color}" data-setactor="${p.cast.id}" data-setscene="${cue.scene}"><i></i>${esc(p.cast.role)}${p.lit===false?' <span class="dim2" style="font-size:9px">dark</span>':''}${a && a.set ? '<span class="tick">✓</span>' : ''}</button>`;
           }).join('') || '<span class="dim2" style="font-size:11.5px">nobody placed on this floor</span>'}
         </div>
-        ${wings.length?`<div class="nextline"><span class="k">WINGS</span><span>${wings.map(c=>esc(c.role)).join(', ')}</span></div>`:''}
+        ${wings.length?`<div class="nextline"><span class="k">OFF STAGE</span><span>${wings.map(c=>esc(c.role) + (whereOff[c.id] === 'house' ? ' <b style="color:#b8402f">(in the house)</b>' : '')).join(', ')}</span></div>`:''}
       </div>
 
       <div style="display:flex;flex-direction:column;gap:16px;min-width:0">
@@ -3082,12 +3113,13 @@ function dirIntent(text){
   const enter = /\b(enter|enters|entrance|come on|comes on|come in|comes in)\b/.test(t);
   let row = null;
   ROW_WORDS.forEach(([w,y])=>{ if(row == null && new RegExp('\\b' + w + '\\b').test(t)) row = y; });
+  const house = /\b(through (the )?(house|audience|auditorium)|out through (the )?(house|audience)|via (the )?(house|audience)|down the aisle|up the aisle|the aisle|vomitory|vom)\b/.test(t);
   let col = 0;
   if(/\b(house left|audience left)\b/.test(t)) col = -1;
   else if(/\b(house right|audience right)\b/.test(t)) col = 1;
   else if(/\b(stage left|left)\b/.test(t)) col = 1;      /* stage left: the actor's left */
   else if(/\b(stage right|right)\b/.test(t)) col = -1;
-  return {exit, enter, row, col, any: row != null || col !== 0};
+  return {exit, enter, row, col, house, any: row != null || col !== 0 || house};
 }
 
 function compileDirections(raw, stageIds){
@@ -3098,9 +3130,9 @@ function compileDirections(raw, stageIds){
     if(whole){
       const it = dirIntent(line);
       const ids = stageIds ? stageIds.slice() : onStage(UI.scene).map(p=>p.cast.id);
-      if(it.exit) return {line, ids, mode:'exit', ok:true};
+      if(it.exit) return {line, ids, mode:'exit', ok:true, house:it.house, col:it.col};
       if(/\b(marks|mark|places|reset|arrange|tidy|line up)\b/.test(lower)) return {line, ids, mode:'layout', ok:true};
-      return {line, ids, mode:'move', row: it.row != null ? it.row : 46, col: it.col, ok:true};
+      return {line, ids, mode:'move', row: it.row != null ? it.row : 46, col: it.col, house:it.house, ok:true};
     }
     const m = dirMatch(line);
     const ids = m.ids;
@@ -3115,9 +3147,9 @@ function compileDirections(raw, stageIds){
     if(/^\s*(lit|light|bright|up)\b/i.test(line) && !/\b(out|dark|dim)\b/i.test(line))
       return {line, ids, mode:'lit', ok:true};
     const it = dirIntent(line);
-    if(it.exit)  return {line, ids, mode:'exit', ok:true};
+    if(it.exit)  return {line, ids, mode:'exit', ok:true, house:it.house, col:it.col};
     if(!it.any && !it.enter) return {line, ids, mode:'—', ok:false, note:'name a place — “to downstage left”'};
-    return {line, ids, mode: it.enter ? 'enter' : 'move', row:it.row, col:it.col, ok:true};
+    return {line, ids, mode: it.enter ? 'enter' : 'move', row:it.row, col:it.col, house:it.house, ok:true};
   });
 }
 
