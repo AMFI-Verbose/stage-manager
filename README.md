@@ -292,12 +292,12 @@ HOUSE toggle — and the blocking pad is laid out to match, so tapping `DS L` pu
 `DS L` is on your drawing. The two small buttons next to HOUSE flip either axis back to a
 house-view plan if you ever want to read it that way.
 
-**A ground plan is three pools of light, not three exits.** I.1 keeps everybody on stage: the
-cottage is the orange pool down centre, the court is the gold pool at centre, and the cave is the
-far stage-right corner where the cauldron and the workbench stand. The Goblin enters from stage L,
-tugs the Queen's sleeve at the court, and is walked the whole width of the stage into that corner.
-The eyes are an image on the back LED wall, not a separate panel, so the prop list no longer
-carries a "cave eyes panel".
+**Three areas, not three scenes.** I.1 is one set divided by light and never struck: the cottage
+takes the whole front of the stage, the Queen's palace sits back-left, the Goblin's cave sits at
+the stage-right corner. Nobody walks a wall on. The Goblin enters from stage L, tugs the Queen's
+sleeve at the palace, and is walked the width of the stage into the cave; the Queen does not
+follow him — she stays in her palace and the palace goes dark around her. The eyes are an image on
+the back LED wall, not a separate panel, so the prop list no longer carries a "cave eyes panel".
 
 **Three beats were missing from the end of I.1.** The script has Horace leave with the baby, the
 servants come back in silver and blue with the medallion, and the Queen send them north to find a
