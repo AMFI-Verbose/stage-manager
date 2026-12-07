@@ -295,8 +295,10 @@ house-view plan if you ever want to read it that way.
 **Three areas, not three scenes.** I.1 is one set divided by light and never struck: the cottage
 takes the whole front of the stage, the Queen's palace sits back-left, the Goblin's cave sits at
 the stage-right corner. Nobody walks a wall on. The Goblin enters from stage L, tugs the Queen's
-sleeve at the palace, and is walked the width of the stage into the cave; the Queen does not
-follow him — she stays in her palace and the palace goes dark around her. The eyes are an image on
+sleeve at the palace edge, and is walked the width of the stage into the cave by S1 and S2 — who
+turn round and are back inside the palace on the very next beat. The Queen never leaves her
+corner; she recoils where she stands and the palace goes dark around her. The cottage is the
+smallest footprint of the three: chair, candle, two children at her knees, one pool. The eyes are an image on
 the back LED wall, not a separate panel, so the prop list no longer carries a "cave eyes panel".
 
 **Three beats were missing from the end of I.1.** The script has Horace leave with the baby, the
