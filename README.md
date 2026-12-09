@@ -365,6 +365,27 @@ README.md
 .gitattributes      keeps line endings LF so the file opens the same everywhere
 ```
 
+## I.2, taken from the script line by line
+
+The hill was the second scene rebuilt against the printed text, and it went from fifteen beats
+to thirty. What the old version had skipped: the white flag that Jan holds up as John's trick,
+the race up the hill and the four lines of cruelty afterwards, the empty stage under the wind
+between Kai leaving and coming back, and the whole last movement — the bells, the sleigh, the
+snow cover, the wave Gerda returns, and the conversation about Blue Norther, Frostbite and the
+Snow Drifts that sends her north.
+
+Two of the production's own choices are now fixed in the data, because the plan and the script
+disagree with what the app had guessed:
+
+- **The crystal sleigh comes on and goes off stage left**, with the jingling bells following it.
+  The red sled waits downstage right where Kai takes it, and it goes off with him.
+- **Everyone leaves stage left.** Gerda, Jan and John run that way for the hill; Kai follows
+  them; he comes back the same way with the muffler, drops it on the deck near the sled, and
+  Gerda picks it up as the sleigh pulls away.
+
+The muffler is a prop again rather than a line of description, the white handkerchief is on the
+prop table, and the sled is a real record because it comes back with Kai in the ice palace.
+
 ## Working on it — GitHub Desktop
 
 The repo is `https://github.com/AMFI-Verbose/stage-manager` and `main` tracks `origin/main`.
