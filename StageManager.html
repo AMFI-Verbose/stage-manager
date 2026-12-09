@@ -745,10 +745,10 @@ function seed(){
     {id:'s9', act:'a2', no:'3', title:'The Ice Palace', duration:'12 min',
      synopsis:'The ice hall. Gerda finds Cawtrina, Horace and Erik frozen stiff, then Kai with the red sled — and he does not know her. Her hugs thaw the statues; Erik hands her Kai’s muffler; Kai comes back with the axe. The Queen’s staff, the medallion, Erik struck down, and finally the cottage song reach him; the hall warms and the star comes out.',
      dMain:'Slide S9-M1 (loop): blue crystal ice hall, icicles hanging, frozen columns behind the throne.',
-     dSide:'Side screens: ice pillars and mirror reflections flanking the hall.',
+     dSide:'Side screens: mirror reflections flanking the hall — no built pillars, the height comes from the projection.',
      dLight:'Ice hall: cold white top, blue sides, crystal wash; thaw cue fades to warm.',
      dSound:'Palace wind, distant blizzard; thaw drip then warm chord under Gerda tears.',
-     dSet:'Throne US centre; red sled and the axe; two ice pillars stand either side of the throne (✕ on the plan) and take the gobo-blue from the prism; allies gather SR; mirror shards on the deck.'}
+     dSet:'Throne US centre; red sled and the axe; nothing built either side of the throne — the hall reads through the projection and the prism gobo; allies gather SR; mirror shards on the deck.'}
   ];
 
   // scene | cast | zone  — anything not listed is in the wings for that scene
@@ -776,14 +776,13 @@ function seed(){
     {id:'p21', name:'Axe', cat:'Hand prop', qty:1, status:'Ready', loc:'Palace deck', scenes:['s9'], notes:''},
     {id:'p22', name:'Disguise Coat (Gerda to Erik)', cat:'Costume prop', qty:1, status:'Ready', loc:'Wardrobe', scenes:['s4'], notes:'Swapped in the disguise exchange.'},
     {id:'p23', name:'Mirror Shards (plastic)', cat:'Set dressing', qty:1, status:'Needs work', loc:'Prop tray', scenes:['s1','s2'], notes:'Breakaway shards; spare panels in the bay.'},
-    {id:'p24', name:'Breakable Mirror Medallion', cat:'Costume prop', qty:1, status:'Needs work', loc:'Palace — Ellen carries it on', scenes:['s1','s9'], notes:'Remains of the magic mirror.'},
+    {id:'p24', name:'Breakable Mirror Medallion', cat:'Costume prop', qty:1, status:'Needs work', loc:'Palace — BN (Ellen) carries it on', scenes:['s1','s9'], notes:'Remains of the magic mirror.'},
     {id:'p25', name:'Snowballs (mound)', cat:'Set dressing', qty:1, status:'Ready', loc:'Deck — SR / SL', scenes:['s2'], notes:'Soft snowball pile.'},
     {id:'p26', name:'Snow Mound x2', cat:'Set dressing', qty:2, status:'Ready', loc:'Deck', scenes:['s2'], notes:'Two dashed mounds on the hill plan.'},
     {id:'p27', name:'Crystal Sleigh', cat:'Set dressing', qty:1, status:'Ready', loc:'Wings — SR', scenes:['s2','s5','s9'], notes:'Ice/crystal sleigh prop.'},
     {id:'p29', name:'Tree Silhouette Panels', cat:'Set dressing', qty:4, status:'Ready', loc:'Forest deck', scenes:['s7'], notes:'Painted set panels mixed with stumps; not a screen.'},
     {id:'p30', name:'Cave eyes (LED image)', cat:'Projection', qty:1, status:'Ready', loc:'Back LED wall — stage right', scenes:['s1'], notes:'A still of greenish bloodshot eyes, cued onto the back screen when the Goblin is first mentioned. No separate panel, no body.'},
     {id:'p31', name:'Banner', cat:'Set dressing', qty:1, status:'Needs work', loc:'Wings — SR', scenes:['s7'], notes:'The gypsies’ banner, on the forest plan: hung on a pole downstage right, not projected.'},
-    {id:'p32', name:'Ice Pillars', cat:'Set dressing', qty:2, status:'Needs work', loc:'Wings — SL', scenes:['s9'], notes:'Marked ✕ on the palace plan: they stand on the deck either side of the throne and take the gobo-blue.'},
     {id:'p33', name:'Prism', cat:'Hand prop', qty:1, status:'Ready', loc:'Prop table — tray A', scenes:['s9'], notes:'Marked ☆ on the palace plan — turns the gobo-blue into thrown colour across the hall.'},
     {id:'p34', name:'Fake Candles', cat:'Hand prop', qty:2, status:'Ready', loc:'Cottage — rocking chair', scenes:['s1'], notes:'Bedtime: one goes off with Gerda (“exit with candle”), the other dies when the Queen appears at the window.'}
   ];
@@ -859,8 +858,8 @@ function seed(){
 
     {id:'q63', scene:'s9', type:'LFX',  desc:'Ice hall — cold white top, blue sides, crystal wash', trig:'Standby / GO', dur:'12 s', note:''},
     {id:'q64', scene:'s9', type:'SCR',  scr:'Main', sl:'S9-M1', desc:'Main backdrop — blue crystal ice hall, icicles, frozen columns', trig:'Auto-follow', dur:'loop', note:''},
-    {id:'q65', scene:'s9', type:'SCR',  scr:'Side L', sl:'S9-L1', desc:'Side screens — ice pillars and mirror reflections', trig:'Auto-follow', dur:'loop', note:''},
-    {id:'q66', scene:'s9', type:'SCR',  scr:'Side R', sl:'S9-R1', desc:'Side R — ice pillars and mirror reflections flanking the hall', trig:'Auto-follow', dur:'loop', note:''},
+    {id:'q65', scene:'s9', type:'SCR',  scr:'Side L', sl:'S9-L1', desc:'Side screens — mirror reflections', trig:'Auto-follow', dur:'loop', note:''},
+    {id:'q66', scene:'s9', type:'SCR',  scr:'Side R', sl:'S9-R1', desc:'Side R — mirror reflections flanking the hall', trig:'Auto-follow', dur:'loop', note:''},
     {id:'q67', scene:'s9', type:'SFX',  desc:'Palace wind, distant blizzard', trig:'Auto-follow', dur:'loop', note:''},
     {id:'q68', scene:'s9', type:'PROP',  desc:'Throne preset upstage centre; axe and red sled placed; medallion mirror shards', trig:'Cue on line', dur:'—', note:''},
     {id:'q69', scene:'s9', type:'SFX',  desc:'Thaw — drip, then a warm chord under Gerda tears', trig:'Cue on line', dur:'6 s', note:''},
