@@ -648,14 +648,22 @@ function seed(){
       ["The sleigh pulls away", "The Snow Queen exits to stage left; Kai exits", "The sleigh goes off stage left with the two of them still in it."],
     ],
     's6': [
-      ["Walking north", "Cawtrina to downstage left; Prince Erik to downstage right", "Another snow scene; they walk, colder now."],
-      ["Frostbite", "Frostbite enters from stage right", "SQ: winds get louder as she enters."],
-      ["Horace", "Horace enters from stage left", "Falsetto; hugs Horace."],
-      ["The bite", "Frostbite to downstage centre", "Bites Cawtrina's legs; sends up the snow flare."],
-      ["Erik freezes", "Prince Erik to downstage centre", "He shields Cawtrina, is bitten, and freezes."],
-      ["The Queen", "The Snow Queen enters from stage right", "She surveys the frozen trio."],
-      ["The muffler", "Frostbite to downstage left", "Pulls off Erik's muffler and hat; smells them and the air."],
-      ["The sweep", "The Snow Queen to upstage centre; Cawtrina exits; Horace exits; Prince Erik exits", "SQ: staff raised; howling wind sweeps the three of them away."],
+      ["The plain", "Cawtrina to centre left; Prince Erik to centre right", "Thirty-second music intro under a howling wind. Another snow scene: the two of them walking, colder now. 'We must be getting closer — it's getting colder.'"],
+      ["Frostbite", "Frostbite enters from stage left; Frostbite to centre", "The winds get louder. 'The name's Bite, Frostbite.' — 'I'm not so sure about whatever this is.'"],
+      ["Fingers and noses", "Frostbite to centre", "'I love to munch on fingers and noses.' — 'You're out of luck, Mr Bite, I haven't any fingers or a nose. I'm a crow.'"],
+      ["Run", "Prince Erik to centre left; Cawtrina to centre left", "'Cawtrina, run.' — 'Not so fast, little birdie.' He bites her legs; she stiffens where she stands."],
+      ["Horace", "Horace enters from stage left; Horace to centre left", "'Run, Your Grace.' — 'Horace, what are you doing here?' — 'I followed you.'"],
+      ["Her name isn't Grace", "Frostbite to centre", "Frostbite: 'Her name isn't Grace, it's Gerda.' Erik, in falsetto: 'Yes. That's right. I'm Gerda.' Horace is sent to help Mrs Crow."],
+      ["Only one left", "Frostbite to centre left", "He hugs Horace and freezes him, then sends up the snow flare. 'There. Only one is left.'"],
+      ["The last bite", "Frostbite to centre left; Prince Erik to centre left", "'You cold-hearted shmoe.' Erik tries to shield Cawtrina; Frostbite bites him and he freezes mid-step."],
+      ["The Queen comes on", "The Snow Queen enters from stage left; The Snow Queen to downstage left", "Staff in hand. 'I see you have succeeded.' — 'Yes, Your Coldness.'"],
+      ["Tricked", "Frostbite to downstage left", "She asks who the third one is; Frostbite pulls the muffler and hat off Erik. 'But this isn't a girl. We've been tricked.'"],
+      ["Her scent", "Frostbite to downstage left", "He smells the muffler and the air. 'She's over that direction.'"],
+      ["Not my sleigh", "The Snow Queen to downstage left", "'I thought I'd load these three into your sleigh.' — 'Do you think I would let those warm-hearted creatures into my beautiful crystal sleigh?'"],
+      ["The spell", "The Snow Queen to downstage left", "Staff raised: 'Come winds from across the snow, toss away this dreaded foe... carry them to my palace's tower.'"],
+      ["Swept away", "Cawtrina exits to stage left; Horace exits to stage left; Prince Erik exits to stage left", "A howling wind takes all three off stage left, frozen stiff. 'You see how I gave the winds a command and they followed.'"],
+      ["Find that girl", "The Snow Queen to downstage left", "'Find that girl. Don't fail me again, Frostbite, or you'll be back on the ground freezing pansies.'"],
+      ["They go", "The Snow Queen exits to stage left; Frostbite exits to stage left", "The plain is left empty under the wind."],
     ],
     's7': [
       ["Gerda in the forest", "Gerda enters from stage left", "Dusk forest; gypsy silhouettes on the stumps."],
@@ -778,11 +786,11 @@ function seed(){
      dSet:'Open waste read through projection; the crystal sleigh preset downstage left with Kai in it under the snow cover; ridges and fog projected. Nothing built.'},
     {id:'s6', act:'a1', no:'6', title:'Ambush on the Plain', duration:'7 min', lead:'30',
      synopsis:'Frostbite freezes Cawtrina, Erik and Horace. The Queen discovers the disguise; the winds sweep the prisoners toward the palace tower.',
-     dMain:'Slide S6-M1 (loop, under 30s music intro): grey-blue open plain, palace tower on the USR horizon, horizontal blowing snow, overcast. Slide S6-M2 (wind spell): storm wall rolls Main SL→SR, tower looms through whiteout; projected snow stream drives SR to match the prisoners exit.',
-     dSide:'Side L: gust front and snow stream entering SL (FB + Queen entry side), dark gust shadow. Side R: palace tower edge and snow stream exit SR.',
+     dMain:'Slide S6-M1 (loop, under 30s music intro): grey-blue open plain, palace tower on the USR horizon, horizontal blowing snow, overcast. Slide S6-M2 (wind spell): storm wall rolls Main SL→SR, tower looms through whiteout; projected snow stream drives stage left to match the prisoners exit.',
+     dSide:'Side L: gust front and snow stream, the wing Frostbite and the Queen come in from and the three are swept out through. Side R: palace tower edge, holding still behind the whiteout.',
      dLight:'Heavy grey-blue blizzard wash; each freeze cue adds a blue rim on the victim; wind spell cuts a low white sweep across the deck.',
      dSound:'Wind howling under a 30-second music intro; stiffening freeze sounds one by one; wind-spell sweep.',
-     dSet:'Open plain read through projection; Queen staff; prisoners grouped centre, FB/Queen enter SL, sweep off SR toward the tower.'},
+     dSet:'Open plain read through projection; nothing built. Queen staff carried on; the three of them frozen in a group centre; Frostbite and the Queen both come on stage left, and the wind sweeps everyone off stage left toward the tower.'},
     {id:'s7', act:'a2', no:'1', title:'Forest Twilight', duration:'10 min',
      synopsis:'Gladys the gypsy queen and Randolph the reindeer; the doll gypsies. Frostbite attacks; Randolph guides Gerda toward Aurora.',
      dMain:'Slide S7-M1 (loop): dark twilight forest, deep blue-green, tree silhouettes across the back, fading dusk motes. After the Frostbite attack the Main darkens and snow mist creeps up from the bottom edge.',
@@ -891,11 +899,11 @@ function seed(){
     {id:'q39', scene:'s6', type:'LFX',  desc:'Heavier blizzard plain, grey-blue', trig:'Standby / GO', dur:'8 s', note:''},
     {id:'q40', scene:'s6', type:'SCR',  scr:'Main', sl:'S6-M1', desc:'Main backdrop — blizzard plain, palace tower on the USR horizon', trig:'Auto-follow', dur:'loop', note:''},
     {id:'q41', scene:'s6', type:'SCR',  scr:'Side L', sl:'S6-L1', desc:'Side L — gust front and snow stream entering SL', trig:'Auto-follow', dur:'loop', note:''},
-    {id:'q42', scene:'s6', type:'SCR',  scr:'Side R', sl:'S6-R1', desc:'Side R — palace tower edge and snow stream exit SR', trig:'Auto-follow', dur:'loop', note:''},
+    {id:'q42', scene:'s6', type:'SCR',  scr:'Side R', sl:'S6-R1', desc:'Side R — palace tower edge, holding still behind the whiteout', trig:'Auto-follow', dur:'loop', note:''},
     {id:'q43', scene:'s6', type:'SFX',  desc:'Wind howling; 30-second music intro', trig:'Auto-follow', dur:'loop', note:''},
     {id:'q44', scene:'s6', type:'SFX',  desc:'Frostbite bites — stiffening freeze sounds, one by one', trig:'Cue on line', dur:'6 s', note:''},
     {id:'q45', scene:'s6', type:'PROP',  desc:'Queen staff raised for the wind spell that sweeps the prisoners off', trig:'Cue on line', dur:'—', note:''},
-    {id:'q46', scene:'s6', type:'SCR',  scr:'Main', sl:'S6-M2', desc:'Main backdrop — storm wall rolls SL→SR, tower looms through whiteout, snow stream drives SR', trig:'Cue on line', dur:'6 s', note:''},
+    {id:'q46', scene:'s6', type:'SCR',  scr:'Main', sl:'S6-M2', desc:'Main backdrop — storm wall rolls SR→SL, tower looms through whiteout, snow stream drives stage left with the prisoners', trig:'Cue on line', dur:'6 s', note:''},
 
     {id:'q47', scene:'s7', type:'LFX',  desc:'Dusk forest, deep blue-green shadow wash', trig:'Standby / GO', dur:'10 s', note:''},
     {id:'q48', scene:'s7', type:'SCR',  scr:'Main', sl:'S7-M1', desc:'Main backdrop — dark twilight forest, tree silhouettes, dusk motes', trig:'Auto-follow', dur:'loop', note:''},
@@ -3742,7 +3750,7 @@ function pSetPlan(on){
 }
 
 /* v11: I.2 was rebuilt from the script, so its old opening tableau is void */
-if((S.ver||0) < 15){ S.apps = S.apps.filter(a=>!['s2','s3','s4','s5'].includes(a.scene)); S.ver = 15; }
+if((S.ver||0) < 16){ S.apps = S.apps.filter(a=>!['s2','s3','s4','s5','s6'].includes(a.scene)); S.ver = 16; }
 hydrateTableau();   /* needs ROW_WORDS/dirIntent, so only once everything is live */
 render();
 </script>
