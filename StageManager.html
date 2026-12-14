@@ -845,13 +845,13 @@ function seed(){
     {id:'s8', act:'a2', no:'2', title:'The Northern Tundra', duration:'8 min',
      synopsis:'The Snow Drifts lullaby; Aurora Borealis wakes them. She lights the sky and sends Gerda across the ice field to the iceberg palace.',
      dMain:'One continuous arctic panorama spanning all three screens (slide S8-P1): flat ice-field horizon, starry green-black sky, green/violet/pink aurora ribbons across the whole span, iceberg palace on the right horizon with a long ice path DS→palace. No seams between screens; the Main shows the centre third.',
-     dSide:'Same panorama continued across the seam: Side L = left ice-field/drift wing (Snow Drifts side); Side R = right path and palace approach (Randolph and Gladys wait SR). Identical image, no cut or separate artwork on the sides.',
+     dSide:'Same panorama continued across the seam: Side L = left ice-field/drift wing (Snow Drifts side); Side R = right path and palace approach toward the iceberg. Identical image, no cut or separate artwork on the sides.',
      dLight:'Tundra dark; upstage lights rise gradually as Aurora walks the spiral; aurora wash matches ribbon colours; the wake chord brings a cold-warm top.',
      dSound:'Wind; soft mossy music; dissonant lullaby harmony under the Snow Drifts; Aurora wake chord.',
      dSet:'Gerda and Randolph in from stage right; Randolph goes down asleep centre left and stays there; Aurora in from stage right with the shovel and stays to the end; Gerda out alone to stage left. The Snow Drifts are voices only — nothing on the deck.'},
     {id:'s9', act:'a2', no:'3', title:'The Ice Palace', duration:'12 min',
      synopsis:'The ice hall. Gerda finds Cawtrina, Horace and Erik frozen stiff, then Kai with the red sled — and he does not know her. Her hugs thaw the statues; Erik hands her Kai’s muffler; Kai comes back with the axe. The Queen’s staff, the medallion, Erik struck down, and finally the cottage song reach him; the hall warms and the star comes out.',
-     dMain:'Slide S9-M1 (loop): blue crystal ice hall, icicles hanging, gone gobo-blue through the prism on the frozen three. Warms out in the last third of the scene, then a single star.',
+     dMain:'Slide S9-M1 (loop): blue crystal ice hall, icicles hanging, gobo-blue through the prism on the frozen three. Warms out in the last third of the scene, then a single star.',
      dSide:'Side screens: mirror reflections flanking the hall — no built pillars, the height comes from the projection.',
      dLight:'Ice hall: cold white top, blue sides, crystal wash; thaw cue fades to warm.',
      dSound:'Palace wind, distant blizzard; thaw drip then warm chord under Gerda tears.',
@@ -877,7 +877,7 @@ function seed(){
     {id:'p15', name:'Large Flower Petals', cat:'Costume prop', qty:4, status:'Ready', loc:'Flower actors', scenes:['s3'], notes:'One petal set per flower character.'},
     {id:'p16', name:'Queen Staff', cat:'Hand prop', qty:1, status:'Ready', loc:'Prop table — tray A', scenes:['s6','s9'], notes:'Raised for the wind spells.'},
     {id:'p17', name:'Gloves', cat:'Costume prop', qty:1, status:'Ready', loc:'Gerda coat', scenes:['s7'], notes:'Handed over in the forest deal.'},
-    {id:'p18', name:'Mufflers x3', cat:'Costume prop', qty:3, status:'Ready', loc:'Wardrobe — rail', scenes:['s2','s4'], notes:'Gerda, Kai, Erik.'},
+    {id:'p18', name:'Mufflers x3', cat:'Costume prop', qty:3, status:'Ready', loc:'Wardrobe — rail', scenes:['s2','s4','s9'], notes:'Gerda, Kai, Erik — Erik hands Gerda Kai’s muffler in the palace.'},
     {id:'p19', name:'Shovel', cat:'Hand prop', qty:1, status:'Ready', loc:'Wings — SL', scenes:['s8'], notes:'Aurora shovel diplomacy.'},
     {id:'p20', name:'Throne', cat:'Furniture', qty:1, status:'Ready', loc:'Palace — downstage centre, a little left', scenes:['s9'], notes:'Queen ice throne. Drawn just left of centre near the front, in front of the frozen three.'},
     {id:'p21', name:'Axe', cat:'Hand prop', qty:1, status:'Ready', loc:'Palace — stage left wing', scenes:['s9'], notes:'Kai comes back in with it from stage left.'},
@@ -886,7 +886,7 @@ function seed(){
     {id:'p24', name:'Breakable Mirror Medallion', cat:'Costume prop', qty:1, status:'Needs work', loc:'Palace — BN (Ellen) carries it on', scenes:['s1','s9'], notes:'Remains of the magic mirror.'},
     {id:'p25', name:'Snowballs (mound)', cat:'Set dressing', qty:1, status:'Ready', loc:'Deck — SR / SL', scenes:['s2'], notes:'Soft snowball pile.'},
     {id:'p26', name:'Snow Mound x2', cat:'Set dressing', qty:2, status:'Ready', loc:'Deck', scenes:['s2'], notes:'Two dashed mounds on the hill plan.'},
-    {id:'p27', name:'Crystal Sleigh', cat:'Set dressing', qty:1, status:'Ready', loc:'Wings — SL', scenes:['s2','s5','s9'], notes:'Ice/crystal sleigh prop; comes on and goes off stage left in I.2.'},
+    {id:'p27', name:'Crystal Sleigh', cat:'Set dressing', qty:1, status:'Ready', loc:'Wings — SL', scenes:['s2','s5'], notes:'Ice/crystal sleigh prop; comes on and goes off stage left in I.2.'},
     {id:'p29', name:'Tree Silhouette Panels', cat:'Set dressing', qty:4, status:'Ready', loc:'Forest deck', scenes:['s7'], notes:'Painted set panels mixed with stumps; not a screen.'},
     {id:'p30', name:'Cave eyes (LED image)', cat:'Projection', qty:1, status:'Ready', loc:'Back LED wall — stage right', scenes:['s1'], notes:'A still of greenish bloodshot eyes, cued onto the back screen when the Goblin is first mentioned. No separate panel, no body.'},
     {id:'p33', name:'Prism', cat:'Hand prop', qty:1, status:'Ready', loc:'Prop table — tray A', scenes:['s9'], notes:'Marked ☆ on the palace plan — turns the gobo-blue into thrown colour across the hall.'},
@@ -960,16 +960,16 @@ function seed(){
     {id:'q55', scene:'s8', type:'LFX',  desc:'Tundra dark; lights rise gradually as Aurora walks up', trig:'Standby / GO', dur:'12 s', note:''},
     {id:'q56', scene:'s8', type:'SCR',  scr:'Main', sl:'S8-P1', desc:'Panorama centre third (Main backdrop) — flat ice-field horizon, starry green-black sky, aurora ribbons across the span, iceberg palace on the right horizon with long ice path', trig:'Auto-follow', dur:'loop', note:''},
     {id:'q57', scene:'s8', type:'SCR',  scr:'Side L', sl:'S8-P1', desc:'Panorama left third (Side L) — ice-field horizon and drifting snow, Snow Drifts wing, continuous with the Main backdrop', trig:'Auto-follow', dur:'loop', note:''},
-    {id:'q58', scene:'s8', type:'SCR',  scr:'Side R', sl:'S8-P1', desc:'Panorama right third (Side R) — ice path and palace approach, Randolph and Gladys wait SR, continuous with the Main backdrop', trig:'Auto-follow', dur:'loop', note:''},
+    {id:'q58', scene:'s8', type:'SCR',  scr:'Side R', sl:'S8-P1', desc:'Panorama right third (Side R) — ice path and palace approach toward the iceberg, continuous with the Main backdrop', trig:'Auto-follow', dur:'loop', note:''},
     {id:'q59', scene:'s8', type:'SFX',  desc:'Wind; Snow Drifts dissonant lullaby harmony', trig:'Cue on line', dur:'loop', note:''},
     {id:'q60', scene:'s8', type:'PROP',  desc:'Aurora shovel used to drive off the Snow Drifts', trig:'Cue on line', dur:'—', note:''},
 
     {id:'q63', scene:'s9', type:'LFX',  desc:'Ice hall — cold white top, blue sides, crystal wash', trig:'Standby / GO', dur:'12 s', note:''},
-    {id:'q64', scene:'s9', type:'SCR',  scr:'Main', sl:'S9-M1', desc:'Main backdrop — blue crystal ice hall, icicles, frozen columns', trig:'Auto-follow', dur:'loop', note:''},
+    {id:'q64', scene:'s9', type:'SCR',  scr:'Main', sl:'S9-M1', desc:'Main backdrop — blue crystal ice hall, icicles, no built pillars; the height comes from the projection', trig:'Auto-follow', dur:'loop', note:''},
     {id:'q65', scene:'s9', type:'SCR',  scr:'Side L', sl:'S9-L1', desc:'Side screens — mirror reflections', trig:'Auto-follow', dur:'loop', note:''},
     {id:'q66', scene:'s9', type:'SCR',  scr:'Side R', sl:'S9-R1', desc:'Side R — mirror reflections flanking the hall', trig:'Auto-follow', dur:'loop', note:''},
     {id:'q67', scene:'s9', type:'SFX',  desc:'Palace wind, distant blizzard', trig:'Auto-follow', dur:'loop', note:''},
-    {id:'q68', scene:'s9', type:'PROP',  desc:'Throne preset upstage centre; axe and red sled placed; medallion mirror shards', trig:'Cue on line', dur:'—', note:''},
+    {id:'q68', scene:'s9', type:'PROP',  desc:'Throne preset downstage centre, a little left; axe and red sled placed; medallion mirror shards', trig:'Cue on line', dur:'—', note:''},
     {id:'q69', scene:'s9', type:'SFX',  desc:'Thaw — drip, then a warm chord under Gerda tears', trig:'Cue on line', dur:'6 s', note:''},
     {id:'q70', scene:'s9', type:'PROP',  desc:'Allies gather stage right: Cawtrina, Erik, Horace, Randolph, Aurora, Gladys', trig:'Cue on line', dur:'—', note:''}
   ];
@@ -1335,6 +1335,7 @@ function loadState(){
 }
 let S = loadState();
 if(!S || (S.ver || 1) < 9) S = seed();
+const SEED = seed();   /* canonical demo show, used to restore rebuilt blocking on upgrade */
 
 /* Once every const and helper is live, hand each scene its opening tableau: the
    first blocking beat of that scene applied to an empty stage. */
@@ -2726,7 +2727,8 @@ function goNext(){
 
 function goBack(){
   const list = beatList();
-  if(!UI.runIdx) return;
+  if(!list.length || UI.runIdx == null || UI.runIdx <= 0) return;
+  if(UI.runIdx >= list.length) UI.runIdx = list.length - 1;
   if(UI.playing) stopPlay(true);
   const fromScene = list[UI.runIdx].scene;
   UI.runIdx--;
@@ -3500,7 +3502,11 @@ document.addEventListener('keydown', e=>{
 
 document.addEventListener('keydown', e=>{
   if(UI.view!=='run') return;
-  if(e.code==='Space' && !(document.activeElement && document.activeElement.tagName==='BUTTON')){ e.preventDefault(); goNext(); }
+  const tag = (document.activeElement && document.activeElement.tagName) || '';
+  if(/INPUT|TEXTAREA|SELECT/.test(tag)) return;
+  if(e.code==='Space' && tag!=='BUTTON'){ e.preventDefault(); goNext(); return; }
+  if(e.key==='ArrowRight'){ e.preventDefault(); goNext(); return; }
+  if(e.key==='ArrowLeft'){  e.preventDefault(); goBack(); return; }
   if(e.key==='Escape'){ go('cuebook'); }
 });
 
@@ -3792,8 +3798,19 @@ function pSetPlan(on){
   if(ro){ ro.textContent = on ? 'plan mode · drag anybody' : 'script driving'; ro.style.opacity = '.75'; }
 }
 
-/* v11: I.2 was rebuilt from the script, so its old opening tableau is void */
-if((S.ver||0) < 18){ S.apps = S.apps.filter(a=>!['s2','s3','s4','s5','s6','s7','s8','s9'].includes(a.scene)); S.ver = 18; }
+/* v18: all nine scenes were rebuilt from the script and plot plans. Restore the
+   rebuilt cues/blocking, keep any cue the house added by hand, and void the old
+   placements and prop marks for the rebuilt scenes. */
+if((S.ver||0) < 18){
+  const built = ['s1','s2','s3','s4','s5','s6','s7','s8','s9'];
+  const seedIds = new Set(SEED.cues.map(c=>c.id));
+  const extraCues = S.cues.filter(c=>!seedIds.has(c.id));
+  S.cues = SEED.cues.concat(extraCues);
+  S.apps   = S.apps.filter(a=>!built.includes(a.scene));
+  S.pmarks = (S.pmarks||[]).filter(m=>!built.includes(m.scene));
+  ensurePmarks();
+  S.ver = 18;
+}
 hydrateTableau();   /* needs ROW_WORDS/dirIntent, so only once everything is live */
 render();
 </script>
