@@ -1606,7 +1606,7 @@ function viewOverview(){
   const running = scenes.map(s=>{
     const act = S.acts.find(a=>a.id===s.act);
     return `<div class="srow" data-view="stage" data-scene="${s.id}">
-      <span class="num">${act.no}.${s.no}</span>
+      <span class="num">${act?act.no:'?'}.${s.no}</span>
       <span class="tt"><b>${esc(s.title)}</b><span>${pl(onStage(s.id).length,'person')} on stage · ${pl(propsIn(s.id).length,'prop')} · ${pl(cuesIn(s.id).length,'cue')} · ${esc(s.duration||'—')}</span></span>
       <span class="dim2" style="font-size:11px">›</span>
     </div>`;
@@ -1614,7 +1614,7 @@ function viewOverview(){
   // insert act headers
   let lastAct = null, orderHTML = '';
   scenes.forEach((s,i)=>{
-    if(s.act!==lastAct){ orderHTML += `<div class="act">${esc(S.acts.find(a=>a.id===s.act).name)}</div>`; lastAct = s.act; }
+    if(s.act!==lastAct){ const a=S.acts.find(x=>x.id===s.act); orderHTML += `<div class="act">${esc(a?a.name:'—')}</div>`; lastAct = s.act; }
     orderHTML += running[i];
   });
 
@@ -2222,7 +2222,7 @@ function viewCueBook(){
       <td style="width:130px" class="dim" >${esc(c.trig)}</td>
       <td style="width:64px" class="mono dim2">${esc(c.dur||'—')}</td>
       <td style="width:52px" class="mono dim2">${String(i+1).padStart(2,'0')}/${S.cues.length}</td>
-      <td style="width:56px"><button class="btn sm ghost" data-jump="${i}" title="Call from this cue">▸</button></td>
+      <td style="width:56px"><button class="btn sm ghost" data-jump="${c.id}" title="Call from this cue">▸</button></td>
     </tr>`;
   }).join('');
 
@@ -2420,8 +2420,8 @@ function viewRun(){
 
   const cue  = list[idx];
   const next = list[idx+1];
-  const sc   = sceneOf(cue.scene);
-  const act  = S.acts.find(a=>a.id===sc.act);
+  const sc   = sceneOf(cue.scene) || {title:'—', act:null, no:'—'};
+  const act  = sc.act ? S.acts.find(a=>a.id===sc.act) : null;
   const pts    = beatPtsFor(cue.scene, cue.no);
   const placed = ptsList(pts);
   const wings  = S.cast.filter(c=>!pts[c.id]);
@@ -2914,7 +2914,16 @@ document.addEventListener('click', e=>{
     return;
   }
   if(el.dataset.jump){
-    startRun(Number(el.dataset.jump));
+    /* the cue sheet lists every cue, but the run board walks only the BLK beats —
+       resolve the cue id to the matching beat, or the nearest beat before it */
+    const cid = el.dataset.jump;
+    const bl = beatList();
+    let idx = bl.findIndex(b=>b.id===cid);
+    if(idx < 0){
+      const cl = cueList(), pos = cl.findIndex(c=>c.id===cid);
+      for(let i=pos;i>=0;i--){ const b = bl.findIndex(b=>b.id===cl[i].id); if(b>=0){ idx=b; break; } }
+    }
+    startRun(Math.max(0, idx));
     return;
   }
 });
@@ -2928,7 +2937,7 @@ document.addEventListener('input', e=>{
   if(!k || !f) return;
   const o = objFor(k, el.dataset.i);
   if(!o) return;
-  o[f] = el.type==='number' ? Number(el.value) : el.value;
+  o[f] = el.type==='number' ? (Number.isFinite(Number(el.value)) ? Number(el.value) : 0) : el.value;
   if(k==='show' && f==='title'){
     document.getElementById('show-title').textContent = el.value || 'Untitled production';
   }
@@ -2966,7 +2975,13 @@ document.addEventListener('change', e=>{
       try{
         const data = JSON.parse(reader.result);
         if(!data.scenes || !data.cast || !data.props || !data.cues) throw new Error('shape');
-        S = data; ensureApps(); save(); UI.runIdx = 0; UI.executed = []; render();
+        S = data;
+        if(!Array.isArray(S.acts)) S.acts = [];
+        ensureLogistics(); ensureApps(); ensurePmarks(); normalise(); hydrateTableau();
+        S.ver = 18;
+        save(); UI.runIdx = 0; UI.executed = [];
+        UI.scene = sceneList()[0] ? sceneList()[0].id : null;
+        render();
         toast('Production imported.');
       }catch(err){ toast('That file is not a stage management backup.'); }
     };
@@ -3011,7 +3026,7 @@ document.addEventListener('change', e=>{
   if(!k || !f) return;
   const o = objFor(k, el.dataset.i);
   if(!o) return;
-  o[f] = el.type==='number' ? Number(el.value) : el.value;
+  o[f] = el.type==='number' ? (Number.isFinite(Number(el.value)) ? Number(el.value) : 0) : el.value;
   save();
   if(el.tagName==='SELECT') render();
 });
@@ -3407,7 +3422,8 @@ function padAct(kind){
 
 function runDirections(text){
   if(dirRunning){ toast('Still moving — give it a second.'); return; }
-  const box = { value: text != null ? text : '', focus(){} };
+  const input = document.getElementById('dir-input');
+  const box = { value: text != null ? text : (input ? input.value : ''), focus(){} };
   if(!box || !box.value.trim()){
     toast('Write a direction first, e.g. “Puck crosses to downstage left”.');
     if(box) box.focus();
